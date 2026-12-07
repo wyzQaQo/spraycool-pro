@@ -21,11 +21,12 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         href={`/products/${product.slug}`}
         className="glass-card-strong rounded-2xl overflow-hidden group block h-full hover:border-spray-500/30 transition-all duration-300"
       >
-        <div className="relative h-56 bg-deep-900 overflow-hidden">
+        <div className="relative aspect-square bg-deep-900 overflow-hidden">
+          <div className="pointer-events-none absolute inset-0" style={{backgroundImage:"radial-gradient(ellipse at center, rgba(148,163,184,0.18), rgba(15,27,45,0) 70%)"}} />
           {product.mainImage ? (
-            <img src={product.mainImage} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img src={product.mainImage} alt={product.name} className="relative w-full h-full object-contain group-hover:scale-105 transition-transform duration-700" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center">
               <Package size={48} weight="duotone" className="text-spray-500/30" />
             </div>
           )}
