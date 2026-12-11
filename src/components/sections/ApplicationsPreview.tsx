@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import {
   Buildings,
@@ -12,50 +14,52 @@ import {
 import { Link } from "@/i18n/navigation";
 import BlurText from "@/components/effects/BlurText";
 
-const applicationCategories = [
+const applicationCategories_ = (t: any) => [
   {
-    title: "Commercial & Hospitality",
-    description: "Hotels, resorts, restaurants, beach clubs, and theme parks.",
+    title: t("commercialHospitality"),
+    description: t("hotelsResortsRestaurantsBeach"),
     icon: <Buildings size={28} weight="duotone" />,
     href: "/applications/commercial-hospitality",
-    items: ["Hotel Cooling", "Resort Cooling", "Restaurant Patio", "Beach Club", "Theme Park"],
+    items: [t("hotelCooling"), t("resortCooling"), t("restaurantPatio"), t("beachClub"), t("themePark")],
     color: "spray",
   },
   {
-    title: "Residential",
-    description: "Backyards, patios, gardens, and outdoor living spaces.",
+    title: t("residential"),
+    description: t("backyardsPatiosGardensAnd"),
     icon: <House size={28} weight="duotone" />,
     href: "/applications/residential",
-    items: ["Backyard Misting", "Patio Cooling", "Garden Cooling"],
+    items: [t("backyardMisting"), t("patioCooling"), t("gardenCooling")],
     color: "teal",
   },
   {
-    title: "Agriculture",
-    description: "Greenhouses, livestock cooling, and poultry farms.",
+    title: t("agriculture"),
+    description: t("greenhousesLivestockCoolingAnd"),
     icon: <Barn size={28} weight="duotone" />,
     href: "/applications/agriculture",
-    items: ["Greenhouse Misting", "Livestock Cooling", "Poultry Farm Cooling"],
+    items: [t("greenhouseMisting"), t("livestockCooling"), t("poultryFarmCooling")],
     color: "emerald",
   },
   {
-    title: "Industrial",
-    description: "Dust suppression, construction sites, and warehouse cooling.",
+    title: t("industrial"),
+    description: t("dustSuppressionConstructionSites"),
     icon: <Factory size={28} weight="duotone" />,
     href: "/applications/industrial",
-    items: ["Dust Suppression", "Construction Site", "Warehouse Cooling"],
+    items: [t("dustSuppression"), t("constructionSite"), t("warehouseCooling")],
     color: "amber",
   },
   {
-    title: "Events & Sports",
-    description: "Stadiums, outdoor events, and golf courses.",
+    title: t("eventsSports"),
+    description: t("stadiumsOutdoorEventsAnd"),
     icon: <Trophy size={28} weight="duotone" />,
     href: "/applications/events-sports",
-    items: ["Stadium Cooling", "Outdoor Events", "Golf Course Cooling"],
+    items: [t("stadiumCooling"), t("outdoorEvents"), t("golfCourseCooling")],
     color: "violet",
   },
 ];
 
 export default function ApplicationsPreview() {
+  const tu = useTranslations("comp.applicationsPreview");
+  const applicationCategories = applicationCategories_(tu);
   return (
     <section id="applications" className="relative py-28 md:py-36 overflow-hidden">
       <div className="absolute inset-0 bg-deep-950" />
@@ -64,7 +68,8 @@ export default function ApplicationsPreview() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <BlurText
-            text="Applications"
+            as="h2"
+            text={tu("applications")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />
@@ -73,9 +78,7 @@ export default function ApplicationsPreview() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto"
-          >
-            From luxury resorts to industrial facilities — engineered for every outdoor environment.
-          </motion.p>
+          >{tu("fromLuxuryResortsTo")}</motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

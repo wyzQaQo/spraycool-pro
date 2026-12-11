@@ -5,37 +5,43 @@ import { Link } from "@/i18n/navigation";
 import { Drop, LinkedinLogo, Envelope, Phone, MapPin } from "@phosphor-icons/react";
 
 export default function Footer() {
+  const tu = useTranslations("comp.footer");
   const t = useTranslations();
   const year = new Date().getFullYear();
 
   const footerLinks = {
     [t("footer.products")]: [
-      { label: "Complete Systems", href: "/products/complete-systems" as const },
-      { label: "Pump Stations", href: "/products/pump-stations" as const },
-      { label: "Nozzles & Accessories", href: "/products/nozzles-accessories" as const },
-      { label: "Control Systems", href: "/products/control-systems" as const },
-      { label: "Mosquito Systems", href: "/products/mosquito-systems" as const },
+      { label: tu("completeSystems"), href: "/products/complete-systems" as const },
+      { label: tu("pumpStations"), href: "/products/pump-stations" as const },
+      { label: tu("nozzlesAccessories"), href: "/products/nozzles-accessories" as const },
+      { label: tu("controlSystems"), href: "/products/control-systems" as const },
+      { label: tu("mosquitoSystems"), href: "/products/mosquito-systems" as const },
+      // The only product hub with zero inbound internal links: it was in the nav
+      // dropdown but not the footer, and nothing else linked to it.
+      { label: tu("waterTreatment"), href: "/products/water-treatment" as const },
     ],
-    "Applications": [
-      { label: "Commercial & Hospitality", href: "/applications/commercial-hospitality" as const },
-      { label: "Residential", href: "/applications/residential" as const },
-      { label: "Agriculture", href: "/applications/agriculture" as const },
-      { label: "Industrial", href: "/applications/industrial" as const },
-      { label: "Events & Sports", href: "/applications/events-sports" as const },
+    // A computed key: it was the bare string `"Applications"`, and a
+    // translator call is only legal as a key inside brackets.
+    [tu("applications")]: [
+      { label: tu("commercialHospitality"), href: "/applications/commercial-hospitality" as const },
+      { label: tu("residential"), href: "/applications/residential" as const },
+      { label: tu("agriculture"), href: "/applications/agriculture" as const },
+      { label: tu("industrial"), href: "/applications/industrial" as const },
+      { label: tu("eventsSports"), href: "/applications/events-sports" as const },
     ],
     [t("footer.company")]: [
-      { label: "About Us", href: "/about" as const },
-      { label: "Our Factory", href: "/factory" as const },
-      { label: "Quality Control", href: "/quality" as const },
-      { label: "Certifications", href: "/certificates" as const },
+      { label: tu("aboutUs"), href: "/about" as const },
+      { label: tu("ourFactory"), href: "/factory" as const },
+      { label: tu("qualityControl"), href: "/quality" as const },
+      { label: tu("certifications"), href: "/certificates" as const },
       { label: "Blog", href: "/blog" as const },
     ],
     [t("footer.support")]: [
-      { label: "Contact Us", href: "/contact" as const },
+      { label: tu("contactUs"), href: "/contact" as const },
       { label: "FAQ", href: "/faq" as const },
-      { label: "Resource Center", href: "/resources" as const },
-      { label: "Privacy Policy", href: "/privacy-policy" as const },
-      { label: "Terms of Service", href: "/terms-of-service" as const },
+      { label: tu("resourceCenter"), href: "/resources" as const },
+      { label: tu("privacyPolicy"), href: "/privacy-policy" as const },
+      { label: tu("termsOfService"), href: "/terms-of-service" as const },
     ],
   };
 
@@ -74,10 +80,10 @@ export default function Footer() {
                   +86 178 4380 3954
                 </span>
               </a>
-              <a href="mailto:info@100cooling.com" className="flex items-center gap-2.5 group">
+              <a href="mailto:sales@100mist.com" className="flex items-center gap-2.5 group">
                 <Envelope size={15} className="text-spray-400 shrink-0" weight="fill" />
                 <span className="text-gray-500 text-xs group-hover:text-spray-400 transition-colors">
-                  info@100cooling.com
+                  sales@100mist.com
                 </span>
               </a>
             </div>
@@ -93,7 +99,7 @@ export default function Footer() {
                 <LinkedinLogo size={16} weight="fill" />
               </a>
               <a
-                href="mailto:info@100cooling.com"
+                href="mailto:sales@100mist.com"
                 className="w-8 h-8 rounded-lg bg-spray-500/10 border border-spray-500/20 flex items-center justify-center text-gray-400 hover:text-spray-400 hover:border-spray-500/40 transition-all"
               >
                 <Envelope size={16} weight="fill" />
@@ -104,7 +110,8 @@ export default function Footer() {
           {/* Navigation Links */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="text-white font-semibold text-sm mb-4">{title}</h4>
+              {/* Column labels, not document sections — see dome-vault footer. */}
+              <p className="text-white font-semibold text-sm mb-4">{title}</p>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.label}>

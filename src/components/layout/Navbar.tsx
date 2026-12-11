@@ -20,6 +20,7 @@ interface NavItem {
 }
 
 export default function Navbar() {
+  const tu = useTranslations("comp.navbar");
   const t = useTranslations();
   const locale = useLocale();
   const pathname = usePathname();
@@ -36,28 +37,28 @@ export default function Navbar() {
   }, []);
 
   const applicationsDropdown: DropdownItem[] = [
-    { label: t("navDropdown.applications.commercial"), href: "/applications/commercial-hospitality", description: "Hotels, Resorts, Restaurants, Beach Clubs" },
-    { label: t("navDropdown.applications.residential"), href: "/applications/residential", description: "Backyards, Patios, Gardens" },
-    { label: t("navDropdown.applications.agriculture"), href: "/applications/agriculture", description: "Greenhouses, Livestock, Poultry" },
-    { label: t("navDropdown.applications.industrial"), href: "/applications/industrial", description: "Dust Suppression, Warehouses, Construction" },
-    { label: t("navDropdown.applications.events"), href: "/applications/events-sports", description: "Stadiums, Outdoor Events, Golf Courses" },
+    { label: t("navDropdown.applications.commercial"), href: "/applications/commercial-hospitality", description: tu("hotelsResortsRestaurantsBeach") },
+    { label: t("navDropdown.applications.residential"), href: "/applications/residential", description: tu("backyardsPatiosGardens") },
+    { label: t("navDropdown.applications.agriculture"), href: "/applications/agriculture", description: tu("greenhousesLivestockPoultry") },
+    { label: t("navDropdown.applications.industrial"), href: "/applications/industrial", description: tu("dustSuppressionWarehousesConstruction") },
+    { label: t("navDropdown.applications.events"), href: "/applications/events-sports", description: tu("stadiumsOutdoorEventsGolf") },
   ];
 
   const problemsDropdown: DropdownItem[] = [
-    { label: t("navDropdown.problems.heat"), href: "/problems/high-outdoor-temperature", description: "Hotels, Restaurants, Patios" },
-    { label: t("navDropdown.problems.mosquito"), href: "/problems/mosquito-problems", description: "Resorts, Villas, Outdoor Venues" },
-    { label: t("navDropdown.problems.dust"), href: "/problems/dust-control", description: "Construction Sites, Mines, Ports" },
-    { label: t("navDropdown.problems.livestock"), href: "/problems/livestock-heat-stress", description: "Dairy Farms, Poultry Operations" },
-    { label: t("navDropdown.problems.greenhouse"), href: "/problems/greenhouse-humidity", description: "Greenhouse Growing Operations" },
+    { label: t("navDropdown.problems.heat"), href: "/problems/high-outdoor-temperature", description: tu("hotelsRestaurantsPatios") },
+    { label: t("navDropdown.problems.mosquito"), href: "/problems/mosquito-problems", description: tu("resortsVillasOutdoorVenues") },
+    { label: t("navDropdown.problems.dust"), href: "/problems/dust-control", description: tu("constructionSitesMinesPorts") },
+    { label: t("navDropdown.problems.livestock"), href: "/problems/livestock-heat-stress", description: tu("dairyFarmsPoultryOperations") },
+    { label: t("navDropdown.problems.greenhouse"), href: "/problems/greenhouse-humidity", description: tu("greenhouseGrowingOperations") },
   ];
 
   const productsDropdown: DropdownItem[] = [
-    { label: t("navDropdown.products.complete"), href: "/products/complete-systems", description: "All-in-one cooling & mosquito systems" },
-    { label: t("navDropdown.products.pumps"), href: "/products/pump-stations", description: "High-pressure pump stations" },
-    { label: t("navDropdown.products.nozzles"), href: "/products/nozzles-accessories", description: "Ceramic nozzles & fittings" },
-    { label: t("navDropdown.products.controls"), href: "/products/control-systems", description: "IoT control hubs" },
-    { label: t("navDropdown.products.mosquito"), href: "/products/mosquito-systems", description: "Automated mosquito control" },
-    { label: t("navDropdown.products.water"), href: "/products/water-treatment", description: "Filtration & water treatment" },
+    { label: t("navDropdown.products.complete"), href: "/products/complete-systems", description: tu("allInOneCooling") },
+    { label: t("navDropdown.products.pumps"), href: "/products/pump-stations", description: tu("highPressurePumpStations") },
+    { label: t("navDropdown.products.nozzles"), href: "/products/nozzles-accessories", description: tu("ceramicNozzlesFittings") },
+    { label: t("navDropdown.products.controls"), href: "/products/control-systems", description: tu("ioTControlHubs") },
+    { label: t("navDropdown.products.mosquito"), href: "/products/mosquito-systems", description: tu("automatedMosquitoControl") },
+    { label: t("navDropdown.products.water"), href: "/products/water-treatment", description: tu("filtrationWaterTreatment") },
   ];
 
   const navItems: NavItem[] = [
@@ -91,7 +92,8 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link href="/" className="flex items-center gap-2.5 group"><img src="/logo.svg" alt="Site logo" width={28} height={28} style={{width:28,height:28,marginRight:8,borderRadius:6}} data-site-logo />
+            
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-spray-500 to-spray-600 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-spray-500/30 transition-shadow duration-300">
               <Drop size={20} weight="fill" className="text-white" />
             </div>
@@ -214,7 +216,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden text-gray-300 hover:text-spray-400 transition-colors"
-            aria-label="Toggle menu"
+            aria-label={tu("toggleMenu")}
           >
             {mobileOpen ? <X size={24} /> : <List size={24} />}
           </button>

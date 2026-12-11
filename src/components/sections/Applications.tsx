@@ -1,10 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import { Image as ImageIcon } from "@phosphor-icons/react";
 import BlurText from "@/components/effects/BlurText";
 
 export default function Applications() {
+  const tu = useTranslations("comp.applications");
   return (
     <section id="applications" className="relative py-32 md:py-40">
       <div className="absolute inset-0 bg-deep-950" />
@@ -12,14 +15,11 @@ export default function Applications() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <BlurText
-            text="Complete Climate Control Ecosystem"
+            text={tu("completeClimateControlEcosystem")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />
-          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">
-            Every component engineered to work in perfect synchronization,
-            delivering reliable performance in the harshest conditions.
-          </p>
+          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">{tu("everyComponentEngineeredTo")}</p>
         </div>
 
         {/* Bento Grid */}
@@ -36,17 +36,9 @@ export default function Applications() {
               <ImageIcon size={120} weight="duotone" className="text-spray-500" />
             </div>
             <div className="relative z-10">
-              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">
-                CORE SYSTEM
-              </span>
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                High-Pressure Pump Station
-              </h3>
-              <p className="text-gray-400 text-sm max-w-lg">
-                150 bar rated, stainless steel construction with VFD motor
-                control. Delivers consistent pressure across up to 200
-                nozzle arrays. IP65 weatherproof enclosure.
-              </p>
+              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">{tu("cORESystem")}</span>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">{tu("highPressurePumpStation")}</h3>
+              <p className="text-gray-400 text-sm max-w-lg">{tu("150BarRatedStainless")}</p>
             </div>
           </motion.div>
 
@@ -62,15 +54,9 @@ export default function Applications() {
               <ImageIcon size={60} weight="duotone" className="text-spray-500" />
             </div>
             <div className="relative z-10">
-              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">
-                PRECISION
-              </span>
-              <h3 className="text-xl font-bold text-white mb-1">
-                Ceramic Nozzle Arrays
-              </h3>
-              <p className="text-gray-400 text-xs">
-                0.15mm orifice, anti-clog design. 5-year warranty.
-              </p>
+              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">{tu("pRECISION")}</span>
+              <h3 className="text-xl font-bold text-white mb-1">{tu("ceramicNozzleArrays")}</h3>
+              <p className="text-gray-400 text-xs">{tu("015mmOrificeAnti")}</p>
             </div>
           </motion.div>
 
@@ -86,15 +72,9 @@ export default function Applications() {
               <ImageIcon size={60} weight="duotone" className="text-teal-500" />
             </div>
             <div className="relative z-10">
-              <span className="text-teal-400 text-xs font-mono tracking-widest mb-2 block">
-                SMART
-              </span>
-              <h3 className="text-xl font-bold text-white mb-1">
-                IoT Control Hub
-              </h3>
-              <p className="text-gray-400 text-xs">
-                Remote monitoring, scheduling, and analytics dashboard.
-              </p>
+              <span className="text-teal-400 text-xs font-mono tracking-widest mb-2 block">{tu("sMART")}</span>
+              <h3 className="text-xl font-bold text-white mb-1">{tu("ioTControlHub")}</h3>
+              <p className="text-gray-400 text-xs">{tu("remoteMonitoringSchedulingAnd")}</p>
             </div>
           </motion.div>
 
@@ -110,16 +90,9 @@ export default function Applications() {
               <ImageIcon size={80} weight="duotone" className="text-spray-500" />
             </div>
             <div className="relative z-10">
-              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">
-                PURIFICATION
-              </span>
-              <h3 className="text-xl font-bold text-white mb-1">
-                5-Stage Water Filtration
-              </h3>
-              <p className="text-gray-400 text-xs">
-                Sediment, carbon, reverse osmosis, UV sterilization, and
-                micron filtration. Protects nozzles and ensures pure mist.
-              </p>
+              <span className="text-spray-400 text-xs font-mono tracking-widest mb-2 block">{tu("pURIFICATION")}</span>
+              <h3 className="text-xl font-bold text-white mb-1">{tu("5StageWaterFiltration")}</h3>
+              <p className="text-gray-400 text-xs">{tu("sedimentCarbonReverseOsmosis")}</p>
             </div>
           </motion.div>
 
@@ -136,17 +109,9 @@ export default function Applications() {
               <ImageIcon size={80} weight="duotone" className="text-teal-500" />
             </div>
             <div className="relative z-10">
-              <span className="text-teal-400 text-xs font-mono tracking-widest mb-2 block">
-                DEFENSE
-              </span>
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Repellent Injection
-              </h3>
-              <p className="text-gray-400 text-sm">
-                Precision dosing pump injects botanical or synthetic repellent
-                into the mist line. Programmable schedules with zone control
-                for targeted protection.
-              </p>
+              <span className="text-teal-400 text-xs font-mono tracking-widest mb-2 block">{tu("dEFENSE")}</span>
+              <h3 className="text-2xl font-bold text-white mb-2">{tu("repellentInjection")}</h3>
+              <p className="text-gray-400 text-sm">{tu("precisionDosingPumpInjects")}</p>
             </div>
           </motion.div>
         </div>

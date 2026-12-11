@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import {
   Storefront,
@@ -13,46 +15,48 @@ import BlurText from "@/components/effects/BlurText";
 import BounceCards from "@/components/effects/BounceCards";
 import Particles from "@/components/effects/Particles";
 
-const solutions = [
+const solutions_ = (t: any) => [
   {
-    title: "Resorts & Hotels",
+    title: t("resortsHotels"),
     description:
-      "Transform poolside areas, outdoor restaurants, and guest walkways into cool, comfortable environments. Enhance guest experience and extend outdoor seating seasons.",
+      t("transformPoolsideAreasOutdoor"),
     icon: <Buildings size={28} weight="duotone" />,
   },
   {
-    title: "Industrial Facilities",
+    title: t("industrialFacilities"),
     description:
-      "Cool factory floors, warehouses, and production lines. Reduce heat stress on workers and equipment. Suppress airborne dust for cleaner operations.",
+      t("coolFactoryFloorsWarehouses"),
     icon: <Factory size={28} weight="duotone" />,
   },
   {
-    title: "Sports Venues",
+    title: t("sportsVenues"),
     description:
-      "Keep athletes and spectators cool during outdoor events. Our systems cover stadium seating, training grounds, and outdoor courts with precision cooling.",
+      t("keepAthletesAndSpectators"),
     icon: <SoccerBall size={28} weight="duotone" />,
   },
   {
-    title: "Commercial Outdoor",
+    title: t("commercialOutdoor"),
     description:
-      "Restaurant patios, shopping promenades, and outdoor event spaces. Create comfortable microclimates that keep customers coming back, even in peak summer.",
+      t("restaurantPatiosShoppingPromenades"),
     icon: <Storefront size={28} weight="duotone" />,
   },
   {
-    title: "Agricultural & Greenhouse",
+    title: t("agriculturalGreenhouse"),
     description:
-      "Regulate temperature and humidity for optimal growing conditions. Our fine mist systems prevent heat stress on crops without over-wetting foliage.",
+      t("regulateTemperatureAndHumidity"),
     icon: <Warehouse size={28} weight="duotone" />,
   },
   {
-    title: "Municipal & Public Spaces",
+    title: t("municipalPublicSpaces"),
     description:
-      "Cool public plazas, bus stops, and outdoor waiting areas. Combine cooling with mosquito control for public health in tropical and subtropical regions.",
+      t("coolPublicPlazasBus"),
     icon: <ShoppingCart size={28} weight="duotone" />,
   },
 ];
 
 export default function Solutions() {
+  const tu = useTranslations("comp.solutions");
+  const solutions = solutions_(tu);
   return (
     <section id="solutions" className="relative py-32 md:py-40 overflow-hidden">
       <div className="absolute inset-0 bg-deep-950" />
@@ -67,7 +71,7 @@ export default function Solutions() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <BlurText
-            text="Engineered for Every Environment"
+            text={tu("engineeredForEveryEnvironment")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />
@@ -76,10 +80,7 @@ export default function Solutions() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto"
-          >
-            From luxury resorts to heavy industry, our modular systems scale to
-            any outdoor space with precision climate control.
-          </motion.p>
+          >{tu("fromLuxuryResortsTo")}</motion.p>
         </div>
 
         <BounceCards

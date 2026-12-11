@@ -1,0 +1,91 @@
+{
+  "about": {
+    "projectsCompleted": "Projetos Concluídos",
+    "countriesServed": "Países Atendidos",
+    "industryExperience": "Experiência no Setor",
+    "clientRetention": "Retenção de Clientes",
+    "iP65Rated": "Classificação IP65",
+    "todayOurSystemsCool": "Hoje, nossos sistemas resfriam pisos de fábricas em Shenzhen, piscinas de resorts em Phuket, arquibancadas de estádios em Dubai e praças públicas em Singapura. Expandimos para o controle de mosquitos e a supressão de poeira, sempre com o mesmo rigor de engenharia que deu início a tudo.",
+    "certificationsCompliance": "Certificações e Conformidade",
+    "requestAQuote": "Solicitar Orçamento"
+  },
+  "agriculture": {
+    "moreMilk": "Mais Leite",
+    "tempDrop": "Queda de Temperatura",
+    "lessWater": "Menos Água",
+    "operation": "Operação",
+    "applications": "Aplicações",
+    "agriculture": "Agricultura",
+    "aGRICULTURE": "AGRICULTURA",
+    "requestAFarmAssessment": "Solicitar Avaliação da Fazenda"
+  },
+  "commercial": {
+    "temperatureReduction": "Redução de Temperatura",
+    "dropletSize": "Tamanho das Gotículas",
+    "surfaceWetting": "Umidade nas Superfícies",
+    "continuousOperation": "Operação Contínua",
+    "applications": "Aplicações",
+    "commercialHospitality": "Comercial e Hospitalidade",
+    "cOMMERCIALHospitality": "COMERCIAL E HOSPITALIDADE",
+    "requestAQuote": "Solicitar Orçamento"
+  },
+  "events": {
+    "cooler": "Mais Fresco",
+    "portable": "Portátil",
+    "options": "Opções",
+    "mCoverage": "Cobertura em m²",
+    "fast": "Rápido",
+    "setup": "Montagem",
+    "applications": "Aplicações",
+    "eventsSports": "Eventos e Esportes",
+    "eVENTSSports": "EVENTOS E ESPORTES",
+    "requestEventCoolingQuote": "Solicitar Orçamento de Resfriamento para Eventos"
+  },
+  "residential": {
+    "cooler": "Mais Fresco",
+    "wetness": "Umidade",
+    "warranty": "Garantia",
+    "support": "Suporte",
+    "applications": "Aplicações",
+    "residential": "Residencial",
+    "rESIDENTIAL": "RESIDENCIAL"
+  },
+  "industrial": {
+    "6mStandard": "6m (Padrão)",
+    "6mStandard2": "6m Padrão",
+    "8mOption": "Opção 8m",
+    "10mOption": "Opção 10m",
+    "requestAQuote": "Solicitar Orçamento"
+  },
+  "restaurantGuide": {
+    "revenueIncrease": "Aumento de Receita",
+    "24Hrs": "2-4 horas",
+    "extendedHours": "Horas Ampliadas",
+    "lessEnergyVsAc": "Menos Energia vs. Ar-Condicionado",
+    "612Mo": "6-12 meses",
+    "rOIPayback": "Retorno do Investimento",
+    "blog": "Blog",
+    "applications": "Aplicações",
+    "24CoversNight": "24 clientes/noite",
+    "challenge": "Desafio",
+    "solution": "Solução",
+    "result": "Resultado"
+  },
+  "contact": {
+    "monFri8am6pm": "Seg-Sex, 8h às 18h (GMT+8)",
+    "monFri800": "Seg-Sex: 8:00 - 18:00 (GMT+8)"
+  },
+  "factory": {
+    "120EngineersTechnicians": "120+ Engenheiros e Técnicos",
+    "6Lines247": "6 linhas, operação 24/7",
+    "environmentalSimulationChamber20": "Câmara de simulação ambiental (-20°C a 65°C)"
+  },
+  "productsIndex": {
+    "5YearWarranty": "Garantia de 5 Anos",
+    "allPumpStationsCovered": "Todas as estações de bomba cobertas por uma garantia abrangente de 5 anos, com rede de serviços global.",
+    "globalDelivery": "Entrega Global",
+    "shippingTo60Countries": "Envio para mais de 60 países, com parceiros locais de instalação em 25 mercados.",
+    "bulkPricing": "Preço por Volume",
+    "volumeDiscountsForProjects": "Descontos por volume para projetos acima de $25,000. Gerente de projeto dedicado designado."
+  }
+}

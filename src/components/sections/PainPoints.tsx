@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import {
   Fan,
@@ -14,39 +16,40 @@ import {
 import BlurText from "@/components/effects/BlurText";
 
 export default function PainPoints() {
+  const tu = useTranslations("comp.painPoints");
   const painItems = [
     {
       icon: <Fan size={24} weight="duotone" />,
-      title: "AC & Fans Are Useless Outdoors",
-      desc: "Open-air spaces constantly pull in hot air. Air conditioning dissipates instantly. Fans just blow hot air around — zero net cooling effect in outdoor environments.",
+      title: tu("aCFansAreUseless"),
+      desc: tu("openAirSpacesConstantly"),
     },
     {
       icon: <Warning size={24} weight="duotone" />,
-      title: "Wet Clothes, Wet Tables, Angry Guests",
-      desc: "Conventional spray systems produce large droplets that soak clothing, ruin table settings, and create slip hazards. Terrible guest experience, serious liability risk.",
+      title: tu("wetClothesWetTables"),
+      desc: tu("conventionalSpraySystemsProduce"),
     },
     {
       icon: <Warning size={24} weight="duotone" />,
-      title: "Mosquitoes Are Killing Your Revenue",
-      desc: "Summer evenings are peak outdoor dining hours — and peak mosquito hours. Traditional control methods have limited range, short duration, and high labor costs.",
+      title: tu("mosquitoesAreKillingYour"),
+      desc: tu("summerEveningsArePeak"),
     },
   ];
 
   const solutionItems = [
     {
       icon: <Sparkle size={24} weight="duotone" />,
-      title: "Micron-Level Cold Mist — Instant 5-10 degrees C Cooling",
-      desc: "Our 150-bar pump shatters water into 5-15 micron droplets. These flash-evaporate in mid-air, absorbing heat before touching any surface. No wet clothes. No wet tables. Just cool, dry comfort.",
+      title: tu("micronLevelColdMist"),
+      desc: tu("our150BarPump"),
     },
     {
       icon: <ShieldCheck size={24} weight="duotone" />,
-      title: "Zero Wet Surfaces. Zero Complaints.",
-      desc: "Precision ceramic nozzles + 150-bar pressure atomize water to the micron level. Droplets evaporate completely before reaching skin or surfaces. Guests feel only the cooling effect, never moisture.",
+      title: tu("zeroWetSurfacesZero"),
+      desc: tu("precisionCeramicNozzles150"),
     },
     {
       icon: <Leaf size={24} weight="duotone" />,
-      title: "Eco-Friendly Mosquito Repellent — Automatic, Timed, High-Altitude Spray",
-      desc: "Our system integrates botanical repellent injection through the same misting lines. 6-meter spray height creates an impenetrable mosquito barrier. Fully automated scheduling. Zero daily maintenance.",
+      title: tu("ecoFriendlyMosquitoRepellent"),
+      desc: tu("ourSystemIntegratesBotanical"),
     },
   ];
 
@@ -70,7 +73,7 @@ export default function PainPoints() {
         {/* Section header */}
         <div className="text-center mb-20">
           <BlurText
-            text="Why Traditional Solutions Fail Outdoors"
+            text={tu("whyTraditionalSolutionsFail")}
             className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tighter text-white mb-4"
             duration={0.5}
           />
@@ -79,11 +82,7 @@ export default function PainPoints() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="text-gray-400 text-lg max-w-2xl mx-auto"
-          >
-            There&apos;s a reason restaurants lose 40% of summer outdoor
-            revenue. The physics of open-air cooling demands a fundamentally
-            different approach.
-          </motion.p>
+          >{tu("thereSAReason")}</motion.p>
         </div>
 
         {/* Two columns: Pain vs Solution */}
@@ -99,9 +98,7 @@ export default function PainPoints() {
               <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
                 <Warning size={20} weight="fill" className="text-red-400" />
               </div>
-              <h3 className="text-xl font-bold text-white">
-                The Problem
-              </h3>
+              <h3 className="text-xl font-bold text-white">{tu("theProblem")}</h3>
             </motion.div>
 
             <div className="space-y-6">
@@ -142,10 +139,7 @@ export default function PainPoints() {
               <div className="flex items-center gap-3 text-red-400/80 text-sm">
                 <Clock size={18} weight="fill" />
                 <span>
-                  <strong className="text-red-300">Result:</strong> Lost
-                  revenue, uncomfortable guests, seasonal business
-                  limitations.
-                </span>
+                  <strong className="text-red-300">Result:</strong>{tu("lostRevenueUncomfortableGuests")}</span>
               </div>
             </motion.div>
           </div>
@@ -161,9 +155,7 @@ export default function PainPoints() {
               <div className="w-10 h-10 rounded-xl bg-spray-500/10 border border-spray-500/20 flex items-center justify-center">
                 <Drop size={20} weight="fill" className="text-spray-400" />
               </div>
-              <h3 className="text-xl font-bold text-white">
-                The 100Cooling Solution
-              </h3>
+              <h3 className="text-xl font-bold text-white">{tu("the100coolingSolution")}</h3>
             </motion.div>
 
             <div className="space-y-6">
@@ -204,10 +196,7 @@ export default function PainPoints() {
               <div className="flex items-center gap-3 text-spray-400 text-sm">
                 <Wind size={18} weight="fill" />
                 <span>
-                  <strong className="text-spray-300">Result:</strong> 30%+
-                  revenue increase from outdoor spaces, 99% guest
-                  satisfaction, year-round outdoor operation.
-                </span>
+                  <strong className="text-spray-300">Result:</strong>{tu("30RevenueIncreaseFrom")}</span>
               </div>
             </motion.div>
           </div>
@@ -221,21 +210,11 @@ export default function PainPoints() {
           transition={{ delay: 0.3 }}
           className="mt-16 glass-card-strong rounded-2xl p-8 md:p-10 max-w-3xl mx-auto text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-mono tracking-wider mb-4">
-            THE SCIENCE
-          </div>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-mono tracking-wider mb-4">{tu("tHEScience")}</div>
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
             1 Liter of Water Absorbs{" "}
-            <span className="text-gradient-spray">2,257 kJ</span> of Heat
-          </h3>
-          <p className="text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            That&apos;s the latent heat of vaporization. When our 150-bar
-            pump forces water through 0.15mm ceramic nozzles, it creates 5-15
-            micron droplets with enormous surface area. These droplets
-            flash-evaporate before touching any surface, instantly absorbing
-            ambient heat. The physics is simple — the engineering is not.
-            That&apos;s where 100Cooling comes in.
-          </p>
+            <span className="text-gradient-spray">{tu("2257Kj")}</span>{tu("ofHeat")}</h3>
+          <p className="text-gray-400 leading-relaxed max-w-2xl mx-auto">{tu("thatSTheLatent")}</p>
         </motion.div>
       </div>
     </section>
