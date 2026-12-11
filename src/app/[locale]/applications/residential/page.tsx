@@ -1,51 +1,60 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FAQSection from "@/components/sections/FAQSection";
-import { residentialFAQs } from "@/lib/seo-faqs";
 import {
   House, ArrowRight, Thermometer, CheckCircle, Sun, TreePalm,
 } from "@phosphor-icons/react/dist/ssr";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Residential Outdoor Cooling Systems | Backyard & Patio Misting | 100Cooling",
-    description: "Patio misting systems and backyard cooling solutions. Install high-pressure outdoor misting on pergolas, pool decks, and fences. 8-15°C cooling, zero wet surfaces, smart app control.",
-    alternates: {
-      canonical: `/${locale}/applications/residential`,
-      languages: {
-        en: "/en/applications/residential",
-        ar: "/ar/applications/residential",
-        es: "/es/applications/residential",
-        fr: "/fr/applications/residential",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions. The copy now lives in the `seo` namespace of each catalog.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/applications/residential",
+    title: t.appResidentialTitle,
+    description: t.appResidentialDesc,
+  });
 }
 
-const subApplications = [
+const subApplications_ = (t: any) => [
   {
-    title: "Backyard Misting Systems",
-    description: "Turn your backyard into a cool retreat for family gatherings, BBQs, and poolside relaxation. Our discreet stainless steel tubing runs along fences, pergolas, or hidden in landscaping.",
-    benefits: ["Invisible installation options", "Cool zones up to 200m²", "Mosquito control add-on available"],
+    title: t("backyardMistingSystems"),
+    description: t("turnYourBackyardInto"),
+    benefits: [t("invisibleInstallationOptions"), t("coolZonesUpTo"), t("mosquitoControlAddOn")],
   },
   {
-    title: "Patio Cooling Systems",
-    description: "Enjoy your patio even on the hottest days. High-pressure misting creates a comfortable microclimate over dining and seating areas without any moisture on furniture.",
-    benefits: ["Zero wet surfaces", "Works in open and covered patios", "Smart scheduling via app"],
+    title: t("patioCoolingSystems"),
+    description: t("enjoyYourPatioEven"),
+    benefits: [t("zeroWetSurfaces"), t("worksInOpenAnd"), t("smartSchedulingViaApp")],
   },
   {
-    title: "Garden Cooling Solutions",
-    description: "Create a refreshing garden experience. Our systems can be integrated with existing irrigation and landscape lighting for a unified outdoor living solution.",
-    benefits: ["Subtle misting along pathways", "Plant-safe water quality", "Custom zone control"],
+    title: t("gardenCoolingSolutions"),
+    description: t("createARefreshingGarden"),
+    benefits: [t("subtleMistingAlongPathways"), t("plantSafeWaterQuality"), t("customZoneControl")],
   },
 ];
 
 export default async function ResidentialPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const tz = await getTranslations({ locale, namespace: "resid2.residential" });
+  const tc = await getTranslations({ locale, namespace: "pages.applications.residential" });
+  const tx = await getTranslations({ locale, namespace: "jx.residential" });
+  const tf = await getTranslations({ locale, namespace: "libfaq.residential" });
+  // Built from the catalog: the shared English array rendered verbatim
+  // on /ar, /es and /fr under a translated heading.
+  const faqs = Array.from({ length: 4 }, (_, i) => ({
+    question: tf(`q${i + 1}`),
+    answer: tf(`a${i + 1}`),
+  }));
+  const subApplications = subApplications_(tc);
   setRequestLocale(locale);
+  const h1 = await getTranslations({ locale, namespace: "applications.h1" });
 
   return (
     <>
@@ -53,37 +62,29 @@ export default async function ResidentialPage({ params }: { params: Promise<{ lo
       <main className="min-h-screen bg-deep-950 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-            <Link href="/applications" className="hover:text-spray-400 transition-colors">Applications</Link>
+            <Link href="/applications" className="hover:text-spray-400 transition-colors">{tz("applications")}</Link>
             <ArrowRight size={14} />
-            <span className="text-gray-400">Residential</span>
+            <span className="text-gray-400">{tz("residential")}</span>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-medium tracking-wider mb-6">
-                <House size={14} weight="fill" />
-                RESIDENTIAL
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">
-                Your Backyard, <span className="text-gradient-spray">Cooler</span> Than Ever
-              </h1>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                Transform your outdoor living spaces into comfortable retreats. From backyard BBQs to poolside lounging, enjoy the outdoors even in peak summer heat.
-              </p>
+                <House size={14} weight="fill" />{tz("rESIDENTIAL")}</div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("residential")}</h1>
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("transformYourOutdoorLiving")}</p>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors"
-              >
-                Get a Free Quote
-                <ArrowRight size={18} weight="bold" />
+              >{tx("getAFreeQuote")}<ArrowRight size={18} weight="bold" />
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "8-15°C", label: "Cooler" },
-                { value: "0%", label: "Wetness" },
-                { value: "5yr", label: "Warranty" },
-                { value: "24/7", label: "Support" },
+                { value: "8-15°C", label: tz("cooler") },
+                { value: "0%", label: tz("wetness") },
+                { value: "5yr", label: tz("warranty") },
+                { value: "24/7", label: tz("support") },
               ].map((s) => (
                 <div key={s.label} className="glass-card-strong rounded-2xl p-6 text-center">
                   <div className="text-3xl font-bold text-spray-400 mb-1">{s.value}</div>
@@ -94,9 +95,7 @@ export default async function ResidentialPage({ params }: { params: Promise<{ lo
           </div>
 
           <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">
-              Residential Solutions
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">{tx("residentialSolutions")}</h2>
             <div className="space-y-6">
               {subApplications.map((app, i) => (
                 <div key={app.title} className="glass-card rounded-2xl p-6 md:p-8 border-spray-500/10">
@@ -119,35 +118,32 @@ export default async function ResidentialPage({ params }: { params: Promise<{ lo
             </div>
           </div>
 
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">{tx("whyHomeownersChoose100cooling")}</h2>
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             <div className="glass-card rounded-2xl p-6 text-center">
               <Sun size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Heat Relief</h3>
-              <p className="text-gray-400 text-sm">Enjoy your outdoor spaces even when temperatures exceed 35°C.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("heatRelief")}</h3>
+              <p className="text-gray-400 text-sm">{tx("enjoyYourOutdoorSpaces")}</p>
             </div>
             <div className="glass-card rounded-2xl p-6 text-center">
               <TreePalm size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Discreet Design</h3>
-              <p className="text-gray-400 text-sm">Stainless steel lines blend into fences, pergolas, and landscaping.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("discreetDesign")}</h3>
+              <p className="text-gray-400 text-sm">{tx("stainlessSteelLinesBlend")}</p>
             </div>
             <div className="glass-card rounded-2xl p-6 text-center">
               <Thermometer size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Smart Control</h3>
-              <p className="text-gray-400 text-sm">App-based scheduling and weather-responsive automation.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("smartControl")}</h3>
+              <p className="text-gray-400 text-sm">{tx("appBasedSchedulingAnd")}</p>
             </div>
           </div>
 
           {/* FAQ Section */}
-          <FAQSection title="Residential Misting System FAQs" faqs={residentialFAQs} accentColor="spray" />
+          <FAQSection title={tc("residentialMistingSystemFaqs")} faqs={faqs} accentColor="spray" />
 
           {/* CTA */}
           <div className="text-center glass-card-strong rounded-2xl p-10 border-spray-500/20">
-            <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">
-              Ready to Cool Your Outdoor Space?
-            </h2>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">
-              Request a Free Quote
-              <ArrowRight size={18} weight="bold" />
+            <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">{tx("readyToCoolYour")}</h2>
+            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tx("requestAFreeQuote")}<ArrowRight size={18} weight="bold" />
             </Link>
           </div>
         </div>

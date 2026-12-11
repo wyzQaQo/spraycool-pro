@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "motion/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight, Funnel, Package, Clock, ShieldCheck } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -10,7 +10,14 @@ import type { Product } from "@/lib/products";
 import Aurora from "@/components/effects/Aurora";
 import { useTranslations } from "next-intl";
 
-function ProductCard({ product, index }: { product: Product; index: number }) {
+function ProductCard({ product, index, categoryLabel }: {
+  product: Product;
+  index: number;
+  categoryLabel: string;
+}) {
+  // ProductCard is its own component, so it needs its own hook — `tx` from the
+  // page component below is not in scope here.
+  const tp = useTranslations("jx.productsIndex");
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -31,7 +38,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           )}
           <div className="absolute top-3 left-3">
             <span className="px-2.5 py-1 rounded-full bg-deep-950/80 backdrop-blur-sm border border-spray-500/20 text-spray-400 text-xs font-medium">
-              {product.category}
+              {categoryLabel}
             </span>
           </div>
         </div>
@@ -42,7 +49,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           <div className="flex items-center justify-between pt-4 border-t border-spray-500/10">
             <span className="text-white font-semibold text-sm">{product.priceRange}</span>
             <div className="flex items-center gap-1 text-spray-400 text-sm font-medium group-hover:gap-2 transition-all">
-              Details <ArrowRight size={14} weight="bold" />
+              {tp("details")} <ArrowRight size={14} weight="bold" />
             </div>
           </div>
         </div>
@@ -58,6 +65,7 @@ export default function ProductsClient({
   products: Product[];
   categories: readonly { key: string; label: string }[];
 }) {
+  const tx = useTranslations("jx.productsIndex");
   const t = useTranslations();
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
@@ -82,8 +90,9 @@ export default function ProductsClient({
         </div>
       </section>
 
-      <section className="relative py-16 bg-deep-950">
+      <section className="relative py-16 bg-deep-950" aria-labelledby="product-catalogue">
         <div className="max-w-7xl mx-auto px-6">
+          <h2 id="product-catalogue" className="sr-only">{tx("productCatalogue")}</h2>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-10 overflow-x-auto pb-2">
             <Funnel size={18} weight="fill" className="text-spray-400 shrink-0" />
             {categories.map((cat) => (
@@ -94,13 +103,13 @@ export default function ProductsClient({
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProducts.map((product, i) => (<ProductCard key={product.slug} product={product} index={i} />))}
+            {filteredProducts.map((product, i) => (<ProductCard key={product.slug} product={product} index={i} categoryLabel={categories.find(c => c.key === product.category)?.label ?? product.category} />))}
           </div>
 
           {filteredProducts.length === 0 && (
             <div className="text-center py-20">
               <Package size={48} weight="duotone" className="text-gray-600 mx-auto mb-4" />
-              <p className="text-gray-500">No products in this category yet.</p>
+              <p className="text-gray-500">{tx("noProductsInThis")}</p>
             </div>
           )}
         </div>
@@ -108,10 +117,11 @@ export default function ProductsClient({
 
       <section className="relative py-24 bg-deep-950 border-t border-spray-500/5">
         <div className="max-w-7xl mx-auto px-6">
+          <h2 className="sr-only">{tx("purchaseSupport")}</h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {[{ icon: <ShieldCheck size={28} weight="duotone" />, title: "5-Year Warranty", desc: "All pump stations covered by comprehensive 5-year warranty with global service network." },
-              { icon: <Clock size={28} weight="duotone" />, title: "Global Delivery", desc: "Shipping to 60+ countries with local installation partners in 25 markets." },
-              { icon: <Package size={28} weight="duotone" />, title: "Bulk Pricing", desc: "Volume discounts for projects above $25,000. Dedicated project manager assigned." }].map((item) => (
+            {[{ icon: <ShieldCheck size={28} weight="duotone" />, title: tx("warrantyTitle"), desc: tx("warrantyDesc") },
+              { icon: <Clock size={28} weight="duotone" />, title: tx("deliveryTitle"), desc: tx("deliveryDesc") },
+              { icon: <Package size={28} weight="duotone" />, title: tx("pricingTitle"), desc: tx("pricingDesc") }].map((item) => (
               <div key={item.title} className="glass-card rounded-2xl p-6 text-center">
                 <div className="w-14 h-14 rounded-xl bg-spray-500/10 border border-spray-500/20 flex items-center justify-center mx-auto mb-4 text-spray-400">{item.icon}</div>
                 <h3 className="text-white font-semibold mb-2">{item.title}</h3>

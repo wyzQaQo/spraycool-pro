@@ -1,0 +1,64 @@
+# 100Cooling (100mist.com)
+
+> 100Cooling manufactures high-pressure misting systems (70-150 bar) for outdoor cooling, dust suppression, and mosquito control. Pump stations, ceramic nozzles, and IoT controllers are made in-house in Shenzhen and installed through a certified partner network in 25+ countries. Misting systems cool open-air spaces by 8-15°C without wetting surfaces.
+
+100Cooling is the brand of Yangguo Trade LLC. Product data below is the manufacturer's own specification: pressure ratings, flow rates, nozzle orifice sizes, coverage areas, and price ranges. All systems use 316L stainless steel wetted parts and 0.15 mm zirconia-ceramic nozzles producing 5-15 micron droplets.
+
+## Products
+
+- [MG-PRO 1500 High-Pressure Pump Station](https://100mist.com/en/products/mg-pro-1500): 150 bar, 5.5 kW VFD motor, 8-25 L/min, up to 200 nozzles. $8,500-$12,000.
+- [MG-MIST PRO X200 Complete Misting System](https://100mist.com/en/products/mg-mist-pro-x200): Turn-key package with 200 ceramic nozzles, 500 m tubing, 8-zone IoT controller. Covers 5,000 m². $15,000-$25,000.
+- [MG-NOZZLE C150 Ceramic Misting Nozzle Set](https://100mist.com/en/products/mg-nozzle-c150): 0.15 mm zirconia orifice with anti-drip check valve, 0.04-0.06 L/min per nozzle. $18-$35 per nozzle.
+- [MG-IOT HUB Smart Control System](https://100mist.com/en/products/mg-iot-hub): Cloud controller, 8 zones, weather API, Modbus RTU/TCP, MQTT, 4G backup. $2,500-$4,500.
+- [MG-REPEL Mosquito Repellent Injection Kit](https://100mist.com/en/products/mg-repellent-kit): Peristaltic dosing 0.1-10 mL/min, 20 L reservoir, 6 m barrier height. $1,200-$2,000.
+- [MG-INDUSTRIAL Complete Factory Cooling System](https://100mist.com/en/products/mg-industrial-complete): Dual N+1 pump stations, 400 nozzles, 10,000 m² coverage, dust-suppression mode, 65°C ambient rating. $35,000-$55,000.
+
+## Product categories
+
+- [Complete Misting Systems](https://100mist.com/en/products/complete-systems): Turn-key outdoor cooling and mosquito control packages.
+- [High-Pressure Pump Stations](https://100mist.com/en/products/pump-stations): 150 bar industrial pump units with VFD control.
+- [Misting Nozzles & Accessories](https://100mist.com/en/products/nozzles-accessories): Ceramic nozzles, stainless fittings, high-pressure tubing.
+- [Smart Control Systems](https://100mist.com/en/products/control-systems): IoT controllers with cloud monitoring and weather scheduling.
+- [Mosquito Repellent Systems](https://100mist.com/en/products/mosquito-systems): Automated botanical repellent injection for 6 m protective barriers.
+- [Water Treatment & Filtration](https://100mist.com/en/products/water-treatment): Multi-stage filtration, reverse osmosis, UV sterilization.
+
+## Applications
+
+- [Commercial & Hospitality](https://100mist.com/en/applications/commercial-hospitality): Hotels, resorts, restaurants, beach clubs, theme parks.
+- [Residential](https://100mist.com/en/applications/residential): Backyards, patios, gardens, outdoor living spaces.
+- [Agriculture](https://100mist.com/en/applications/agriculture): Greenhouses, dairy barns, poultry operations.
+- [Industrial](https://100mist.com/en/applications/industrial): Dust suppression, construction sites, mining, warehouse cooling.
+- [Events & Sports](https://100mist.com/en/applications/events-sports): Stadiums, outdoor events, golf courses.
+
+## Problems solved
+
+- [High Outdoor Temperature](https://100mist.com/en/problems/high-outdoor-temperature): Restoring outdoor seating revenue when temperatures exceed 32°C.
+- [Mosquito Problems](https://100mist.com/en/problems/mosquito-problems): Automated repellent barriers for resorts, villas, and outdoor venues.
+- [Dust Control](https://100mist.com/en/problems/dust-control): Suppressing airborne dust at construction sites, mines, and ports.
+- [Livestock Heat Stress](https://100mist.com/en/problems/livestock-heat-stress): Protecting milk yield and reducing mortality in dairy and poultry.
+- [Greenhouse Humidity](https://100mist.com/en/problems/greenhouse-humidity): Holding the optimal humidity band without oversaturating foliage.
+
+## Technical resources
+
+- [How Misting Systems Work](https://100mist.com/en/blog/how-misting-systems-work): Evaporative cooling physics, droplet size, and 2,257 kJ/kg latent heat.
+- [High-Pressure vs Low-Pressure Misting](https://100mist.com/en/blog/high-pressure-vs-low-pressure-misting): Pressure ranges, droplet sizes, and cooling efficiency compared.
+- [How to Choose a Misting System](https://100mist.com/en/blog/how-to-choose-misting-system): 10-point buyer checklist for commercial procurement.
+- [Misting System Cost Breakdown](https://100mist.com/en/blog/misting-system-cost-breakdown): Component pricing, operating costs, and ROI timeline.
+- [Restaurant Outdoor Cooling Guide](https://100mist.com/en/blog/restaurant-outdoor-cooling-guide): Patio cooling design, nozzle placement, and revenue impact.
+- [Factory Floor Cooling](https://100mist.com/en/blog/factory-floor-cooling-productivity): Heat stress productivity loss and industrial misting ROI.
+
+## Company
+
+- [About 100Cooling](https://100mist.com/en/about): Manufacturer history, in-house production, and global installation partners.
+- [Factory](https://100mist.com/en/factory): 8,000 m² facility, 120+ engineers, 6 production lines.
+- [Quality Control](https://100mist.com/en/quality): Five QC stages, 150% pressure testing, defect rate below 0.3%.
+- [Certifications](https://100mist.com/en/certificates): ISO 9001:2015, CE, RoHS, UL, IP65, FDA food-grade, ISO 14001.
+- [Resource Center](https://100mist.com/en/resources): Datasheets, CAD files, installation guides, certification documents.
+- [FAQ](https://100mist.com/en/faq): Product, installation, and maintenance questions.
+- [Contact](https://100mist.com/en/contact): Sales inquiry form and regional contact details.
+
+## Other languages
+
+- Arabic: https://100mist.com/ar
+- Spanish: https://100mist.com/es
+- French: https://100mist.com/fr

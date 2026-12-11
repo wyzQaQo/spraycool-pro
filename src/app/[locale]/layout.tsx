@@ -1,10 +1,12 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { locales, defaultLocale, localeDirections, type Locale } from "@/i18n/config";
 import { OrganizationSchema } from "@/lib/schema";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
+import GoogleAnalytics from '../components/GoogleAnalytics';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -35,12 +37,11 @@ export async function generateMetadata({
   return {
     title: titles[validLocale] || titles.en,
     description: descriptions[validLocale] || descriptions.en,
-    alternates: {
-      canonical: "/",
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `/${l === defaultLocale ? "" : l}`])
-      ),
-    },
+    // Canonical is NOT set here. A layout-level canonical applies to every
+    // route below it, which made every sub-page declare itself a duplicate of
+    // the homepage. Each page sets its own via buildPageMetadata; the homepage
+    // sets it in src/app/[locale]/page.tsx.
+    metadataBase: new URL("https://100mist.com"),
   };
 }
 
@@ -54,6 +55,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(locales, locale)) notFound();
 
+  // Static rendering opt-in. Without it the pages are dynamic, Cloudflare gets
+  // no-store, and every crawl pays a full Worker invocation (~1.1 s TTFB).
+  setRequestLocale(locale);
+
   const messages = (await import(`../../../messages/${locale}/common.json`)).default;
   const dir = localeDirections[locale as Locale];
 
@@ -63,6 +68,7 @@ export default async function LocaleLayout({
         <OrganizationSchema />
       </head>
       <body className="min-h-full bg-deep-950 text-gray-200 overflow-x-hidden">
+        <GoogleAnalytics />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <main className="relative w-full max-w-full overflow-x-hidden">
             {children}

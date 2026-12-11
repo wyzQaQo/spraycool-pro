@@ -1,19 +1,23 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import { Gauge, Thermometer, Shield, Tote } from "@phosphor-icons/react";
 import CountUp from "@/components/effects/CountUp";
 import BlurText from "@/components/effects/BlurText";
 import Waves from "@/components/effects/Waves";
 
-const stats = [
-  { value: 15, suffix: "\u00B0C", label: "Temperature Reduction", icon: Thermometer },
-  { value: 150, suffix: " bar", label: "Pump Pressure Rating", icon: Gauge },
-  { value: 99.9, suffix: "%", label: "Mosquito Elimination", icon: Shield },
-  { value: 10000, suffix: " m\u00B2", label: "Max Coverage Area", icon: Tote },
+const stats_ = (t: any) => [
+  { value: 15, suffix: "\u00B0C", label: t("temperatureReduction"), icon: Thermometer },
+  { value: 150, suffix: " bar", label: t("pumpPressureRating"), icon: Gauge },
+  { value: 99.9, suffix: "%", label: t("mosquitoElimination"), icon: Shield },
+  { value: 10000, suffix: " m\u00B2", label: t("maxCoverageArea"), icon: Tote },
 ];
 
 export default function Technology() {
+  const tu = useTranslations("comp.technology");
+  const stats = stats_(tu);
   return (
     <section id="technology" className="relative py-32 md:py-40 overflow-hidden">
       {/* Waves background */}
@@ -34,15 +38,12 @@ export default function Technology() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <BlurText
-            text="Engineering That Redefines Outdoor Comfort"
+            as="h2"
+            text={tu("engineeringThatRedefinesOutdoor")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />
-          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">
-            Our proprietary high-pressure atomization technology delivers
-            microscopic water droplets that flash-evaporate, absorbing heat and
-            creating a cooling envelope.
-          </p>
+          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">{tu("ourProprietaryHighPressure")}</p>
         </div>
 
         {/* Stats grid */}
@@ -81,17 +82,10 @@ export default function Technology() {
             transition={{ duration: 0.6 }}
             className="glass-card-strong rounded-2xl p-8 md:p-10"
           >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              High-Pressure Atomization
-            </h3>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Water is pressurized to 70-150 bar and forced through precision
-              nozzles with 0.1-0.3mm orifices. The resulting 5-15 micron
-              droplets create a fine mist that evaporates instantly, absorbing
-              up to 2,257 kJ of heat per liter of water.
-            </p>
+            <h3 className="text-2xl font-bold text-white mb-4">{tu("highPressureAtomization")}</h3>
+            <p className="text-gray-400 leading-relaxed mb-6">{tu("waterIsPressurizedTo")}</p>
             <div className="flex flex-wrap gap-3">
-              {["Stainless Steel 316L", "Ceramic Nozzles", "IP65 Rated", "Smart IoT Control"].map(
+              {[tu("stainlessSteel316l"), tu("ceramicNozzles"), tu("iP65Rated"), tu("smartIotControl")].map(
                 (tag) => (
                   <span
                     key={tag}
@@ -111,18 +105,10 @@ export default function Technology() {
             transition={{ duration: 0.6 }}
             className="glass-card-strong rounded-2xl p-8 md:p-10"
           >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Dual-Action Mosquito Defense
-            </h3>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Our integrated system combines physical barrier misting with
-              optional botanical or synthetic repellent injection. The fine
-              mist creates a protective perimeter that mosquitoes cannot
-              penetrate, with coverage reaching heights up to 6 meters for
-              complete aerial protection.
-            </p>
+            <h3 className="text-2xl font-bold text-white mb-4">{tu("dualActionMosquitoDefense")}</h3>
+            <p className="text-gray-400 leading-relaxed mb-6">{tu("ourIntegratedSystemCombines")}</p>
             <div className="flex flex-wrap gap-3">
-              {["Botanical Formula", "Synthetic Option", "6m Height Coverage", "Timer Controlled"].map(
+              {[tu("botanicalFormula"), tu("syntheticOption"), tu("6mHeightCoverage"), tu("timerControlled")].map(
                 (tag) => (
                   <span
                     key={tag}

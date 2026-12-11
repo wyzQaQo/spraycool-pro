@@ -76,6 +76,7 @@ export default function ProductDetailClient({ product, allProducts }: { product:
                 <img
                   src={product.mainImage}
                   alt={product.name}
+                  title={`${product.name} product image`}
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -130,6 +131,20 @@ export default function ProductDetailClient({ product, allProducts }: { product:
                 </Link>
               </div>
             </motion.div>
+
+            {product.images.length > 1 && (
+              <div className="lg:col-span-2 grid grid-cols-3 md:grid-cols-6 gap-3">
+                {product.images.map((image, index) => (
+                  <img
+                    key={image}
+                    src={image}
+                    alt={`${product.name} ${index + 1}`}
+                    title={`${product.name} product image ${index + 1}`}
+                    className="aspect-square w-full rounded-xl object-cover bg-white"
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

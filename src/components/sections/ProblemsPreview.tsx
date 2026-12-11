@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { motion } from "motion/react";
 import {
   Thermometer,
@@ -12,50 +14,52 @@ import {
 import { Link } from "@/i18n/navigation";
 import BlurText from "@/components/effects/BlurText";
 
-const problems = [
+const problems_ = (t: any) => [
   {
-    title: "High Outdoor Temperature",
-    description: "Guests leave. Revenue drops. Outdoor spaces sit empty in peak summer months.",
+    title: t("highOutdoorTemperature"),
+    description: t("guestsLeaveRevenueDrops"),
     icon: <Thermometer size={28} weight="duotone" />,
     href: "/problems/high-outdoor-temperature",
-    solutions: ["Hotel Terraces", "Restaurant Patios", "Backyards"],
+    solutions: [t("hotelTerraces"), t("restaurantPatios"), t("backyards")],
     color: "red",
   },
   {
-    title: "Mosquito Problems",
-    description: "Evening dining ruined. Guest complaints spike. Traditional methods are labor-intensive and short-lived.",
+    title: t("mosquitoProblems"),
+    description: t("eveningDiningRuinedGuest"),
     icon: <Bug size={28} weight="duotone" />,
     href: "/problems/mosquito-problems",
-    solutions: ["Resorts", "Villas", "Outdoor Venues"],
+    solutions: ["Resorts", "Villas", t("outdoorVenues")],
     color: "orange",
   },
   {
-    title: "Dust Control",
-    description: "Airborne dust threatens worker health, equipment performance, and regulatory compliance.",
+    title: t("dustControl"),
+    description: t("airborneDustThreatensWorker"),
     icon: <CloudFog size={28} weight="duotone" />,
     href: "/problems/dust-control",
-    solutions: ["Construction Sites", "Mines", "Ports"],
+    solutions: [t("constructionSites"), "Mines", "Ports"],
     color: "amber",
   },
   {
-    title: "Livestock Heat Stress",
-    description: "Heat stress reduces milk production, egg output, and livestock health. Mortality rates rise.",
+    title: t("livestockHeatStress"),
+    description: t("heatStressReducesMilk"),
     icon: <Cow size={28} weight="duotone" />,
     href: "/problems/livestock-heat-stress",
-    solutions: ["Dairy Farms", "Poultry Operations"],
+    solutions: [t("dairyFarms"), t("poultryOperations")],
     color: "rose",
   },
   {
-    title: "Greenhouse Humidity Control",
-    description: "Improper humidity stunts growth, encourages mold, and reduces crop yields.",
+    title: t("greenhouseHumidityControl"),
+    description: t("improperHumidityStuntsGrowth"),
     icon: <Plant size={28} weight="duotone" />,
     href: "/problems/greenhouse-humidity",
-    solutions: ["Greenhouse Growing"],
+    solutions: [t("greenhouseGrowing")],
     color: "emerald",
   },
 ];
 
 export default function ProblemsPreview() {
+  const tu = useTranslations("comp.problemsPreview");
+  const problems = problems_(tu);
   return (
     <section id="problems" className="relative py-28 md:py-36 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-deep-950 via-deep-900/60 to-deep-950" />
@@ -71,7 +75,8 @@ export default function ProblemsPreview() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <BlurText
-            text="Problems We Solve"
+            as="h2"
+            text={tu("problemsWeSolve")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />
@@ -80,9 +85,7 @@ export default function ProblemsPreview() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto"
-          >
-            Most customers don&apos;t search for products. They search for solutions to their problems.
-          </motion.p>
+          >{tu("mostCustomersDonT")}</motion.p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const locales = ["en", "ar", "es", "fr"] as const;
+const locales = ["en", "ar", "es", "fr", "pt"] as const;
 const defaultLocale = "en";
 const cookieName = "NEXT_LOCALE";
 
@@ -21,6 +21,9 @@ const countryLocaleMap: Record<string, string> = {
   FR: "fr", BE: "fr", CH: "fr", LU: "fr", MC: "fr",
   BF: "fr", CI: "fr", SN: "fr", ML: "fr", NE: "fr", CD: "fr", CM: "fr",
   MG: "fr", HT: "fr",
+  // Portuguese
+  BR: "pt", PT: "pt", MZ: "pt", AO: "pt", CV: "pt", GW: "pt", ST: "pt",
+  TL: "pt", MO: "pt",
 };
 
 function getLocale(request: NextRequest): string {
@@ -57,7 +60,9 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/static/") ||
     pathname.includes(".") ||
-    pathname === "/favicon.ico"
+    pathname === "/favicon.ico" ||
+    pathname === "/icon.svg" ||
+    pathname === "/logo.svg"
   ) {
     return NextResponse.next();
   }
