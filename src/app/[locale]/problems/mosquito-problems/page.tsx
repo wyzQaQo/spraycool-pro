@@ -50,7 +50,32 @@ export default async function MosquitoPage({ params }: { params: Promise<{ local
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("mosquito-problems")}</h1>
 
-          <p className="text-gray-400 text-lg leading-relaxed mb-10">{tx("summerEveningsArePeak")}</p>
+          <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("summerEveningsArePeak")}</p>
+
+          <figure className="mb-10">
+            <div className="glass-card rounded-2xl overflow-hidden">
+              <img
+                src="/images/problems/mosquito-resort-pool.jpg"
+                alt={tx("sceneImageAlt")}
+                width={1280}
+                height={853}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-gray-500 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+              <span>{tx("sceneImageCaption")}</span>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:The_Terraces,_Vanuatu_-_main_pool_(16556037630).jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-spray-400 transition-colors sm:text-right shrink-0"
+              >
+                {tx("sceneImageCredit")}
+              </a>
+            </figcaption>
+          </figure>
 
           <div className="glass-card rounded-2xl p-6 md:p-8 border-orange-500/10 mb-10">
             <h2 className="text-2xl font-bold text-white mb-4">{tx("theProblem")}</h2>
