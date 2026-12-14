@@ -1,20 +1,44 @@
+import type { Metadata } from "next";
 import CategoryPage from "@/components/sections/CategoryPage";
+import { getProducts } from "@/lib/data";
+import CategorySchema from "@/components/seo/CategorySchema";
+import { getTranslations } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Smart Misting Controllers & IoT Automation | 100Cooling",
-    description: "IoT-enabled misting controllers with cloud monitoring, weather-based scheduling, zone control, and mobile app management. Automate your outdoor cooling system for maximum efficiency.",
-    alternates: {
-      canonical: `/${locale}/products/control-systems`,
-      languages: {
-        en: "/en/products/control-systems",
-        ar: "/ar/products/control-systems",
-        es: "/es/products/control-systems",
-        fr: "/fr/products/control-systems",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions on this route.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/products/control-systems",
+    title: t.hubControlTitle,
+    description: t.hubControlDesc,
+  });
 }
 
-export default function Page() { return <CategoryPage title="Smart Control Systems" subtitle="IoT-enabled controllers with cloud monitoring, weather-based scheduling, and AI-powered energy optimization." category="control" />; }
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const products = await getProducts(locale);
+  const ty = await getTranslations({ locale, namespace: "resid.catControl" });
+  // The hub H1 was a hard-coded English literal, so /es, /ar and /fr all
+  // announced an English heading. The label now comes from the locale bundle.
+  const t = await getTranslations({ locale, namespace: "products.categories" });
+  const title = t("controls");
+
+  return (
+    <>
+      {/* ItemList + BreadcrumbList, server-rendered so they are in the
+          initial HTML rather than behind hydration. */}
+      <CategorySchema
+        locale={locale}
+        category="control"
+        slug="control-systems"
+        title={title}
+        description={ty("ioTEnabledMistingControllers")}
+      />
+      <CategoryPage title={title} subtitle={ty("ioTEnabledControllersWith")} category="control" guideRoute="control-systems" products={products} />
+    </>
+  );
+}

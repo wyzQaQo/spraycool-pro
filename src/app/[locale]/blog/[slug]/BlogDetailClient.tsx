@@ -1,6 +1,6 @@
 "use client";
 import { useParams } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Clock, Tag, CaretRight } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -21,10 +21,10 @@ const tagPageMap: Record<string, string> = {
   "pricing": "/blog?category=buyers-guide",
 };
 
-const bgFaqItems = [
-  { question: "How does high-pressure misting cool outdoor spaces?", answer: "Our system pressurizes water to 150 bar and forces it through precision ceramic nozzles, creating 5-15 micron droplets that flash-evaporate in mid-air. This phase change absorbs 2,257 kJ of heat per liter of water, delivering 5-15 degrees C temperature reduction without wetting surfaces." },
-  { question: "What industries benefit most from mist cooling systems?", answer: "Resorts and hotels extend outdoor seasons and protect F&B revenue. Restaurants increase outdoor seating capacity by 30-60%. Factories reduce heat stress and improve worker productivity by 20%+. Sports venues prevent heat-related event cancellations. Greenhouses maintain precise humidity for crop quality." },
-  { question: "How much does a commercial misting system cost?", answer: "A complete commercial system for 5,000 m^2 ranges from $23,000-46,000 including industrial pump station, 200 ceramic nozzles, stainless steel tubing, IoT controller, and installation. Most clients recover investment in 8-18 months through increased outdoor revenue and reduced energy costs." },
+const bgFaqItems_ = (t: any) => [
+  { question: t("howDoesHighPressure"), answer: t("ourSystemPressurizesWater") },
+  { question: t("whatIndustriesBenefitMost"), answer: t("resortsAndHotelsExtend") },
+  { question: t("howMuchDoesA"), answer: t("aCompleteCommercialSystem") },
 ];
 
 export default function BlogDetailClient({
@@ -34,6 +34,8 @@ export default function BlogDetailClient({
   slug: string;
   articles: Record<string, { title: string; excerpt: string; category: string; date: string; readTime: string; tags: string[]; content: string }>;
 }) {
+  const ty = useTranslations("resid.blogDetail");
+  const bgFaqItems = bgFaqItems_(ty);
   const t = useTranslations();
   const post = articles[slug];
   if (!post) return null;

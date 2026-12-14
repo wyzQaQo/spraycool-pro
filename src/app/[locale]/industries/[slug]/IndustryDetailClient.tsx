@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -10,10 +10,10 @@ import { FAQSchema } from "@/lib/schema";
 import { useTranslations } from "next-intl";
 import type { Industry } from "@/lib/industries";
 
-const faqItems = [
-  { question: "How much can 100Cooling cool my outdoor venue?", answer: "Our 150-bar high-pressure systems achieve 5-8 degrees C actual temperature reduction and 8-15 degrees C perceived cooling. Performance varies by humidity — best results in dry to moderately humid climates (RH below 70%)." },
-  { question: "Is the system suitable for coastal/saltwater environments?", answer: "Yes. All 100Cooling components use 316L stainless steel and marine-grade materials resistant to salt spray corrosion. Our systems are installed at beachfront resorts across Southeast Asia and the Middle East." },
-  { question: "How long does installation take?", answer: "Typical installation takes 2-4 weeks for a commercial venue depending on size. We provide engineer-supervised installation with certified local partners in 25+ countries. Temporary cooling can be deployed within 48 hours." },
+const faqItems_ = (t: any) => [
+  { question: t("howMuchCan100cooling"), answer: t("our150BarHigh") },
+  { question: t("isTheSystemSuitable"), answer: t("yesAll100coolingComponents") },
+  { question: t("howLongDoesInstallation"), answer: t("typicalInstallationTakes2") },
 ];
 
 export default function IndustryDetailClient({
@@ -23,6 +23,9 @@ export default function IndustryDetailClient({
   industry: Industry;
   allIndustries: Industry[];
 }) {
+  const tx = useTranslations("jx.industryDetail");
+  const ty = useTranslations("resid.industryDetail");
+  const faqItems = faqItems_(ty);
   const t = useTranslations();
   const related = allIndustries.filter((i) => i.slug !== industry.slug).slice(0, 3);
 
@@ -44,12 +47,12 @@ export default function IndustryDetailClient({
 
           <div className="space-y-10">
             <div className="glass-card-strong rounded-2xl p-6 md:p-8">
-              <h2 className="text-xl font-bold text-white mb-3">The Challenge</h2>
+              <h2 className="text-xl font-bold text-white mb-3">{tx("theChallenge")}</h2>
               <p className="text-gray-400 leading-relaxed">{industry.challenge}</p>
             </div>
 
             <div className="glass-card-strong rounded-2xl p-6 md:p-8">
-              <h2 className="text-xl font-bold text-spray-400 mb-3">The 100Cooling Solution</h2>
+              <h2 className="text-xl font-bold text-spray-400 mb-3">{tx("the100coolingSolution")}</h2>
               <p className="text-gray-400 leading-relaxed">{industry.solution}</p>
             </div>
 

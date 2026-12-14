@@ -16,6 +16,16 @@ export interface Product {
   priceRange: string;
   leadTime: string;
   warranty: string;
+  /** GEO: self-contained answer-first sentence (40-60 words). */
+  answer_lead: string;
+  /** GEO: scenarios rendered as <ul>/<li>. */
+  use_cases: { scenario: string; detail: string }[];
+  /** GEO: head-to-head table against the incumbent alternative. */
+  comparison: {
+    ours_label: string;
+    alternative_label: string;
+    rows: { dimension: string; ours: string; alternative: string }[];
+  };
 }
 
 export const products: Product[] = [
@@ -55,6 +65,27 @@ export const products: Product[] = [
     priceRange: "$8,500 - $12,000",
     leadTime: "4-6 weeks",
     warranty: "5 years",
+    answer_lead:
+      "La MG-PRO 1500 est une station de pompage haute pression de 150 bar conçue pour un service continu 24/7. Son moteur à fréquence variable de 5,5 kW et sa tête de pompe en inox 316L délivrent 8 à 25 L/min à 200 buses céramiques maximum, ce qui en fait la source de pression des installations de refroidissement extérieur, d'abattage de poussière et de lutte anti-moustiques jusqu'à 5 000 m².",
+    use_cases: [
+      { scenario: "Plages de piscine et terrasses de resort", detail: "Une seule station alimente jusqu'à 200 buses sur plusieurs zones et rafraîchit les espaces de restauration et de détente en plein air de 8 à 15 °C sans mouiller le mobilier." },
+      { scenario: "Ateliers et entrepôts", detail: "Le service continu maintient la pression de brumisation 24 h/24 et réduit le stress thermique aux postes de travail dans des bâtiments jusqu'à 5 000 m²." },
+      { scenario: "Abattage de poussière sur chantiers et mines", detail: "Le débit variable fournit le volume d'eau plus élevé exigé par les gouttes grosses sans perdre les 150 bar de pression de ligne." },
+      { scenario: "Serres et bâtiments d'élevage", detail: "La régulation précise de pression maintient des gouttes de 5 à 15 microns, nécessaires au refroidissement par évaporation sans détremper le feuillage ni la litière." },
+    ],
+    comparison: {
+      ours_label: "Station MG-PRO 1500",
+      alternative_label: "Station à piston à vitesse fixe",
+      rows: [
+        { dimension: "Stabilité de pression", ours: "Maintient 150 bar à ±1 bar grâce au variateur", alternative: "La pression oscille de 10 à 20 bar à l'ouverture des buses" },
+        { dimension: "Consommation à charge partielle", ours: "La vitesse du moteur suit la demande ; 30 à 40 % d'énergie en moins à mi-charge", alternative: "Tourne à pleine vitesse dès la mise sous tension" },
+        { dimension: "Matériau de la tête", ours: "Inox 316L, résistant à l'eau salée et aux produits chimiques", alternative: "Laiton ou fonte, corrosion avec eau dure ou saline" },
+        { dimension: "Capacité en buses", ours: "Jusqu'à 200 buses sur une seule unité", alternative: "Généralement 40 à 80 buses avant chute de pression" },
+        { dimension: "Cycle de service", ours: "Continu 24/7 avec arrêt automatique en manque d'eau", alternative: "Service intermittent ; surchauffe en continu" },
+        { dimension: "Bruit", ours: "Moins de 55 dB(A) en coffret insonorisé", alternative: "75 à 85 dB(A) en châssis ouvert" },
+        { dimension: "Entretien", ours: "Vidange toutes les 2 000 heures avec filtration 5 étages", alternative: "Remplacement joints et clapets toutes les 500 à 800 heures" },
+      ],
+    },
   },
   {
     slug: "mg-mist-pro-x200",
@@ -92,6 +123,28 @@ export const products: Product[] = [
     priceRange: "$15,000 - $25,000",
     leadTime: "6-8 weeks",
     warranty: "5 years (pump), 3 years (nozzles)",
+    answer_lead:
+      "Le MG-MIST PRO X200 est un système de brumisation haute pression clé en main pour le refroidissement extérieur : pompe MG-PRO 1500 de 150 bar, 200 buses céramiques de 0,15 mm, 500 m de tube inox 316L et un contrôleur IoT 8 zones. Il rafraîchit jusqu'à 5 000 m² de 8 à 15 °C sans mouiller les surfaces et s'installe sans soudure.",
+    use_cases: [
+      { scenario: "Terrasses de restaurant", detail: "Les lignes de buses se fixent sur les pergolas ou stores existants et créent une enveloppe fraîche au-dessus des tables sans mouiller les clients." },
+      { scenario: "Piscines et beach clubs", detail: "Couvre les espaces de détente et les bars en plein air jusqu'à 5 000 m² et garde les clients dehors en été." },
+      { scenario: "Patios d'hôtel et jardins d'événements", detail: "Huit zones indépendantes permettent de ne rafraîchir que les espaces occupés et d'économiser l'eau aux heures creuses." },
+      { scenario: "Serres et ombrières", detail: "Le pilotage de l'humidité par zone maintient la plage optimale sans saturer le feuillage." },
+      { scenario: "Terrasses envahies de moustiques le soir", detail: "Prêt pour l'injection de répulsif botanique avec le kit MG-REPEL et une programmation par zone." },
+    ],
+    comparison: {
+      ours_label: "Système MG-MIST PRO X200",
+      alternative_label: "Rafraîchisseur évaporatif (climatiseur d'air)",
+      rows: [
+        { dimension: "Portée du refroidissement", ours: "Rafraîchit toute une zone ouverte jusqu'à 5 000 m²", alternative: "Ne rafraîchit que l'air gainé à 5-10 m de l'appareil" },
+        { dimension: "Mouvement d'air", ours: "Aucun flux forcé ; la brume s'évapore sur place", alternative: "Exige plus de 20 000 m³/h d'air ; bruyant et source de courants d'air" },
+        { dimension: "Mouillage des surfaces", ours: "Gouttes de 5 à 15 microns évaporées à 0,5-1,5 m de la buse", alternative: "Les panneaux humides libèrent de grosses gouttes qui mouillent l'entourage" },
+        { dimension: "Installation", ours: "Les lignes se fixent aux structures existantes ; pas de gaines", alternative: "Gaines ou manches de distribution nécessaires" },
+        { dimension: "Zonage", ours: "8 zones programmables indépendamment", alternative: "Un seul point froid par appareil" },
+        { dimension: "Lutte anti-moustiques", ours: "Dosage intégré de répulsif botanique", alternative: "Non disponible" },
+        { dimension: "Consommation électrique", ours: "5,5 kW de pompe pour toute la surface", alternative: "Chaque appareil consomme 1,1 à 2,2 kW pour environ 150 m²" },
+      ],
+    },
   },
   {
     slug: "mg-nozzle-c150",
@@ -127,6 +180,26 @@ export const products: Product[] = [
     priceRange: "$18 - $35 per nozzle",
     leadTime: "2-3 weeks",
     warranty: "3 years",
+    answer_lead:
+      "La MG-NOZZLE C150 est une buse de brumisation en céramique de zircone de 0,15 mm avec clapet anti-goutte à ressort intégré. Entre 70 et 150 bar, elle produit des gouttes de 5 à 15 microns à 0,04-0,06 L/min et se monte sur tube standard de 9,52 mm. Chaque buse est testée et numérotée, avec 3 ans de garantie anti-bouchage.",
+    use_cases: [
+      { scenario: "Remplacement de buses bouchées", detail: "Le pas de filetage correspond aux buses standard de 9,52 mm : une rampe entière se remplace sans toucher à la tuyauterie." },
+      { scenario: "Lignes de refroidissement de terrasse", detail: "Le clapet anti-goutte évite les coulures sur les tables et les clients à l'arrêt de la pompe." },
+      { scenario: "Lignes de brume pour l'abattage de poussière", detail: "La chambre céramique résiste à l'eau chargée des chantiers sans s'user en quelques mois." },
+      { scenario: "Régulation de l'humidité en serre", detail: "Un débit constant par buse permet de calculer l'humidité apportée par zone." },
+      { scenario: "Barrières anti-moustiques", detail: "Compatible avec l'injection de répulsif du kit MG-REPEL ; la céramique résiste aux formules botaniques." },
+    ],
+    comparison: {
+      ours_label: "Buse céramique MG-NOZZLE C150",
+      alternative_label: "Buse métallique sans clapet anti-goutte",
+      rows: [
+        { dimension: "Usure de l'orifice", ours: "La zircone percée au laser conserve 0,15 mm plus de 3 ans", alternative: "L'orifice laiton s'agrandit en 6 à 12 mois" },
+        { dimension: "Goutte à l'arrêt", ours: "Le clapet à ressort ferme au niveau de la buse", alternative: "L'eau s'écoule de la ligne et goutte sur les personnes et les surfaces" },
+        { dimension: "Résistance au bouchage", ours: "La chambre céramique résiste au calcaire et se nettoie sur place", alternative: "Le calcaire adhère au métal et impose le remplacement" },
+        { dimension: "Constance des gouttes", ours: "5 à 15 microns à 150 bar, testé buse par buse", alternative: "La taille des gouttes dérive avec l'usure" },
+        { dimension: "Garantie", ours: "3 ans anti-bouchage", alternative: "Généralement 6 à 12 mois" },
+      ],
+    },
   },
   {
     slug: "mg-iot-hub",
@@ -166,6 +239,27 @@ export const products: Product[] = [
     priceRange: "$2,500 - $4,500",
     leadTime: "2-4 weeks",
     warranty: "3 years",
+    answer_lead:
+      "Le MG-IOT HUB est un contrôleur connecté au cloud pour systèmes de brumisation haute pression. Il pilote huit zones indépendamment, lit les sondes de température, d'humidité, de pression et de débit et ajuste la brumisation selon les prévisions météo, avec Modbus RTU/TCP et MQTT vers SCADA ou GTB et une connexion 4G de secours.",
+    use_cases: [
+      { scenario: "Sites hôteliers multi-zones", detail: "Programme séparément la zone restaurant, la piscine et le jardin depuis un seul pupitre au lieu de multiplier les temporisateurs." },
+      { scenario: "Sites industriels sans personnel", detail: "Surveille pression et débit à distance et alerte avant qu'une panne n'arrête toute l'installation." },
+      { scenario: "Budget eau et énergie", detail: "Saute des cycles quand l'humidité monte ou que la température baisse, ce qui réduit la consommation d'eau et d'électricité." },
+      { scenario: "Planification de la maintenance", detail: "L'historique d'exploitation donne les heures réelles et fixe le remplacement des filtres et de l'huile." },
+      { scenario: "Climat de serre", detail: "Ajuste la brumisation selon la température et l'humidité mesurées pour tenir la plage optimale de culture." },
+    ],
+    comparison: {
+      ours_label: "Contrôleur MG-IOT HUB",
+      alternative_label: "Commande par temporisateur et relais",
+      rows: [
+        { dimension: "Entrées de programmation", ours: "API météo, sondes en direct et horaires d'occupation", alternative: "Horaires fixes marche/arrêt uniquement" },
+        { dimension: "Zones", ours: "8 zones extensibles à 16, programmées indépendamment", alternative: "1 à 2 circuits par temporisateur" },
+        { dimension: "Détection de panne", ours: "Alertes basse pression, bas débit et absence de débit par push, SMS ou e-mail", alternative: "Aucune surveillance ; la panne se découvre à la visite suivante" },
+        { dimension: "Accès distant", ours: "Tableau de bord cloud et MQTT/Modbus vers SCADA/GTB", alternative: "Pupitre local seulement" },
+        { dimension: "Données", ours: "Historique exportable en CSV/PDF", alternative: "Aucune" },
+        { dimension: "Gaspillage d'eau", ours: "Saute les cycles quand l'humidité dépasse la consigne", alternative: "Fonctionne sans tenir compte de la météo" },
+      ],
+    },
   },
   {
     slug: "mg-repellent-kit",
@@ -201,6 +295,27 @@ export const products: Product[] = [
     priceRange: "$1,200 - $2,000",
     leadTime: "2-3 weeks",
     warranty: "2 years",
+    answer_lead:
+      "Le kit MG-REPEL injecte un répulsif botanique ou synthétique dosé dans une ligne de brumisation haute pression existante. Une pompe péristaltique dose 0,1 à 10 mL/min depuis un réservoir de 20 L selon des programmes par zone et crée une barrière répulsive jusqu'à 6 m de haut avec anti-retour et double confinement.",
+    use_cases: [
+      { scenario: "Terrasses du soir de resorts et villas", detail: "Couvrent les soirées aux heures d'activité des moustiques sans pulvérisation manuelle quotidienne." },
+      { scenario: "Restaurants et bars en plein air", detail: "Gardent les zones de restauration extérieure sans moustiques aux heures de pointe, de 17 h à 21 h." },
+      { scenario: "Espaces piscine et jardin", detail: "Diffusent la dose dans les lignes de brumisation existantes pour couvrir terrasses et allées sans appareil supplémentaire." },
+      { scenario: "Jardins d'événements et mariages", detail: "Permettent de programmer une dose unique avant l'événement puis de revenir au calendrier habituel." },
+      { scenario: "Bâtiments d'élevage", detail: "Réduisent les insectes volants autour du bétail avec un double confinement qui protège l'eau de boisson." },
+    ],
+    comparison: {
+      ours_label: "Kit MG-REPEL",
+      alternative_label: "Nébulisation manuelle au pulvérisateur dorsal",
+      rows: [
+        { dimension: "Application", ours: "Dose automatiquement à chaque cycle de brume", alternative: "Nécessite un opérateur sur site à chaque fois" },
+        { dimension: "Hauteur couverte", ours: "Le panache de brume maintient la barrière jusqu'à 6 m", alternative: "Brouillard au sol dispersé en quelques minutes" },
+        { dimension: "Main-d'œuvre", ours: "Recharge toutes les 2 à 4 semaines ; aucun travail quotidien", alternative: "Travail quotidien ou par événement" },
+        { dimension: "Précision de dose", ours: "Pompe péristaltique 0,1-10 mL/min par zone", alternative: "Dépend de l'opérateur" },
+        { dimension: "Sécurité chimique", ours: "Circuit fermé avec anti-retour et double confinement", alternative: "Exposition de l'opérateur au mélange et à la pulvérisation" },
+        { dimension: "Coût par traitement", ours: "Consommables uniquement", alternative: "Consommables plus main-d'œuvre à chaque passage" },
+      ],
+    },
   },
   {
     slug: "mg-industrial-complete",
@@ -238,6 +353,27 @@ export const products: Product[] = [
     priceRange: "$35,000 - $55,000",
     leadTime: "8-12 weeks",
     warranty: "5 years (pumps), 3 years (nozzles)",
+    answer_lead:
+      "Le système MG-INDUSTRIAL est une installation de brumisation 150 bar à double pompe pour le refroidissement d'usines et d'entrepôts jusqu'à 10 000 m². Deux stations MG-PRO 1500 fonctionnent en redondance N+1 sur 400 buses renforcées et 1 000 m de tube 316L, avec mode abattage de poussière et tenue à 65 °C ambiants.",
+    use_cases: [
+      { scenario: "Ateliers de production et halls d'assemblage", detail: "Les lignes de buses au-dessus des postes abaissent la température ressentie par les opérateurs alors que le hall reste chaud." },
+      { scenario: "Entrepôts et hubs logistiques", detail: "Fonctionnent sous de grandes hauteurs et couvrent les allées de stockage sans gaines au sol." },
+      { scenario: "Mines et parcs à charbon", detail: "Le mode abattage à grosses gouttes fixe les poussières aux points de manutention." },
+      { scenario: "Aciéries et fonderies", detail: "La tenue à 65 °C ambiants permet d'opérer près des sources de chaleur intense." },
+      { scenario: "Grandes serres et élevages", detail: "Le refroidissement évaporatif avec filtration industrielle 10 étages protège les buses avec de l'eau de forage dure." },
+    ],
+    comparison: {
+      ours_label: "Système MG-INDUSTRIAL",
+      alternative_label: "Rafraîchisseur évaporatif (climatiseur d'air)",
+      rows: [
+        { dimension: "Couverture", ours: "10 000 m² via un réseau de buses", alternative: "150 à 250 m² par appareil mobile" },
+        { dimension: "Hauteur sous plafond", ours: "Fonctionne sous 12 m ; buses à 2,5-6 m", alternative: "Exige des plafonds bas pour atteindre le sol" },
+        { dimension: "Redondance", ours: "Deux stations N+1 maintiennent la brume pendant l'entretien", alternative: "Appareil unique ; plus de couverture en cas de panne" },
+        { dimension: "Abattage de poussière", ours: "Mode goutte grosse dédié aux poussières en suspension", alternative: "Non conçu pour la poussière" },
+        { dimension: "Limite ambiante", ours: "Homologué jusqu'à 65 °C ambiants", alternative: "Rendement effondré au-delà de 40 °C en air humide" },
+        { dimension: "Encombrement", ours: "Local pompes et lignes en hauteur", alternative: "Occupe de la surface au sol avec des gaines" },
+      ],
+    },
   },
 ];
 

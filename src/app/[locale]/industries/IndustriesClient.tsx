@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -12,6 +12,7 @@ import type { Industry } from "@/lib/industries";
 const iconMap: Record<string, any> = {};
 
 export default function IndustriesClient({ industries }: { industries: Industry[] }) {
+  const tx = useTranslations("jx.industries");
   const t = useTranslations();
 
   return (
@@ -20,9 +21,10 @@ export default function IndustriesClient({ industries }: { industries: Industry[
       <section className="relative pt-28 pb-20 bg-deep-950">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <BlurText text={t("industries.title")} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4" duration={0.5} />
+            <BlurText as="h1" text={t("industries.title")} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4" duration={0.5} />
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("industries.subtitle")}</p>
           </div>
+          <h2 className="sr-only">{tx("allIndustries")}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {industries.map((ind, i) => (
               <motion.div

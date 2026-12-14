@@ -9,7 +9,7 @@ export default async function RootPage() {
   const headersList = await headers();
   const al = headersList.get("accept-language") || "";
 
-  const locales = ["en", "ar", "es", "fr"] as const;
+  const locales = ["en", "ar", "es", "fr", "pt"] as const;
   const prefer = al
     .split(",")
     .map((s) => s.trim().split(";")[0]!.split("-")[0]!.toLowerCase())

@@ -16,6 +16,16 @@ export interface Product {
   priceRange: string;
   leadTime: string;
   warranty: string;
+  /** GEO: self-contained answer-first sentence (40-60 words). */
+  answer_lead: string;
+  /** GEO: scenarios rendered as <ul>/<li>. */
+  use_cases: { scenario: string; detail: string }[];
+  /** GEO: head-to-head table against the incumbent alternative. */
+  comparison: {
+    ours_label: string;
+    alternative_label: string;
+    rows: { dimension: string; ours: string; alternative: string }[];
+  };
 }
 
 export const products: Product[] = [
@@ -55,6 +65,27 @@ export const products: Product[] = [
     priceRange: "$8,500 - $12,000",
     leadTime: "4-6 weeks",
     warranty: "5 years",
+    answer_lead:
+      "La MG-PRO 1500 es una estación de bombeo de alta presión de 150 bar diseñada para servicio continuo 24/7. Su motor de frecuencia variable de 5,5 kW y su cabezal de acero inoxidable 316L entregan 8-25 L/min a un máximo de 200 boquillas cerámicas, lo que la convierte en la fuente de presión de instalaciones de refrigeración exterior, supresión de polvo y control de mosquitos de hasta 5.000 m².",
+    use_cases: [
+      { scenario: "Bordes de piscina y terrazas de resort", detail: "Una sola estación alimenta hasta 200 boquillas en varias zonas y enfría comedores y zonas de descanso al aire libre entre 8 y 15 °C sin mojar el mobiliario." },
+      { scenario: "Naves industriales y almacenes", detail: "El servicio continuo mantiene la presión de nebulización 24 horas al día y reduce el estrés térmico en los puestos de trabajo de naves de hasta 5.000 m²." },
+      { scenario: "Supresión de polvo en obras y minas", detail: "El caudal variable sostiene el mayor volumen de agua que exigen las gotas gruesas de supresión de polvo sin perder los 150 bar de presión de línea." },
+      { scenario: "Invernaderos y naves ganaderas", detail: "La regulación precisa de presión mantiene gotas de 5-15 micras, necesarias para refrigerar por evaporación sin empapar follaje ni cama." },
+    ],
+    comparison: {
+      ours_label: "Estación de bombeo MG-PRO 1500",
+      alternative_label: "Estación de pistón de velocidad fija",
+      rows: [
+        { dimension: "Estabilidad de presión", ours: "Mantiene 150 bar con ±1 bar mediante control VFD", alternative: "La presión oscila 10-20 bar al abrir y cerrar boquillas" },
+        { dimension: "Consumo con carga parcial", ours: "La velocidad del motor sigue la demanda; 30-40 % menos energía a media carga", alternative: "Funciona a plena velocidad siempre que está encendida" },
+        { dimension: "Material del cabezal", ours: "Acero inoxidable 316L, resistente a agua salina y química", alternative: "Latón o hierro fundido, se corroe con agua dura o salina" },
+        { dimension: "Capacidad de boquillas", ours: "Hasta 200 boquillas desde una sola unidad", alternative: "Normalmente 40-80 boquillas antes de perder presión" },
+        { dimension: "Ciclo de trabajo", ours: "Continuo 24/7 con parada automática por bajo nivel de agua", alternative: "Servicio intermitente; se sobrecalienta en continuo" },
+        { dimension: "Ruido", ours: "Menos de 55 dB(A) con carcasa insonorizada", alternative: "75-85 dB(A) en bastidor abierto" },
+        { dimension: "Intervalo de mantenimiento", ours: "Cambio de aceite cada 2.000 horas con filtración de 5 etapas", alternative: "Cambio de sellos y válvulas cada 500-800 horas" },
+      ],
+    },
   },
   {
     slug: "mg-mist-pro-x200",
@@ -92,6 +123,28 @@ export const products: Product[] = [
     priceRange: "$15,000 - $25,000",
     leadTime: "6-8 weeks",
     warranty: "5 years (pump), 3 years (nozzles)",
+    answer_lead:
+      "El MG-MIST PRO X200 es un sistema de nebulización de alta presión llave en mano para refrigeración exterior: bomba MG-PRO 1500 de 150 bar, 200 boquillas cerámicas de 0,15 mm, 500 m de tubería de acero inoxidable 316L y un controlador IoT de 8 zonas. Enfría hasta 5.000 m² entre 8 y 15 °C sin mojar superficies y se instala sin soldadura.",
+    use_cases: [
+      { scenario: "Terrazas de restaurantes", detail: "Las líneas de boquillas se fijan a pérgolas o toldos existentes y crean una envolvente fría sobre las mesas sin mojar a los comensales." },
+      { scenario: "Piscinas y beach clubs", detail: "Cubre zonas de descanso y bares al aire libre de hasta 5.000 m² y mantiene a los huéspedes fuera de las habitaciones en verano." },
+      { scenario: "Patios de hotel y jardines de eventos", detail: "Ocho zonas independientes permiten refrigerar solo las áreas ocupadas y ahorrar agua en las horas de menor afluencia." },
+      { scenario: "Invernaderos y umbráculos", detail: "El control de humedad por zonas mantiene el rango óptimo de cultivo sin sobresaturar el follaje." },
+      { scenario: "Terrazas con mosquitos al anochecer", detail: "Preparado para inyección de repelente botánico con el kit MG-REPEL y programación por zonas." },
+    ],
+    comparison: {
+      ours_label: "Sistema MG-MIST PRO X200",
+      alternative_label: "Enfriador evaporativo (climatizador de aire)",
+      rows: [
+        { dimension: "Alcance de refrigeración", ours: "Enfría toda una zona abierta de hasta 5.000 m²", alternative: "Solo enfría el aire canalizado a 5-10 m del equipo" },
+        { dimension: "Movimiento de aire", ours: "Sin flujo forzado; la niebla se evapora en el lugar", alternative: "Requiere más de 20.000 m³/h de aire; ruidoso y con corrientes" },
+        { dimension: "Mojado de superficies", ours: "Gotas de 5-15 micras que se evaporan a 0,5-1,5 m de la boquilla", alternative: "Los paneles húmedos liberan gotas gruesas que mojan lo cercano" },
+        { dimension: "Instalación", ours: "Las líneas se fijan a estructuras existentes; sin conductos", alternative: "Requiere conductos o mangueras de distribución" },
+        { dimension: "Zonificación", ours: "8 zonas con programación independiente", alternative: "Un único punto de frío por equipo" },
+        { dimension: "Control de mosquitos", ours: "Dosificación integrada de repelente botánico", alternative: "No disponible" },
+        { dimension: "Consumo eléctrico", ours: "5,5 kW de bomba para toda la superficie", alternative: "Cada equipo consume 1,1-2,2 kW y cubre unos 150 m²" },
+      ],
+    },
   },
   {
     slug: "mg-nozzle-c150",
@@ -127,6 +180,26 @@ export const products: Product[] = [
     priceRange: "$18 - $35 per nozzle",
     leadTime: "2-3 weeks",
     warranty: "3 years",
+    answer_lead:
+      "La MG-NOZZLE C150 es una boquilla de nebulización de cerámica de zirconia de 0,15 mm con válvula antigoteo de resorte integrada. A 70-150 bar produce gotas de 5-15 micras con un caudal de 0,04-0,06 L/min y encaja en tubería estándar de 9,52 mm. Cada boquilla se verifica y numera individualmente, con 3 años de garantía antiatascos.",
+    use_cases: [
+      { scenario: "Sustituir boquillas obstruidas", detail: "El paso de rosca coincide con las boquillas estándar de 9,52 mm, así que se puede cambiar una línea completa sin modificar la tubería." },
+      { scenario: "Líneas de refrigeración de terrazas", detail: "La válvula antigoteo evita que el agua gotee sobre mesas y clientes cuando se detiene la bomba." },
+      { scenario: "Líneas de niebla para supresión de polvo", detail: "La cámara cerámica resiste el agua cargada de partículas de las obras sin desgastarse en pocos meses." },
+      { scenario: "Control de humedad en invernaderos", detail: "Un caudal constante por boquilla permite calcular la humedad aportada en cada zona." },
+      { scenario: "Barreras antimosquitos", detail: "Compatible con la inyección de repelente del kit MG-REPEL; la cerámica resiste las fórmulas botánicas." },
+    ],
+    comparison: {
+      ours_label: "Boquilla cerámica MG-NOZZLE C150",
+      alternative_label: "Boquilla metálica sin válvula antigoteo",
+      rows: [
+        { dimension: "Desgaste del orificio", ours: "La cerámica de zirconia perforada por láser mantiene 0,15 mm más de 3 años", alternative: "El orificio de latón se agranda en 6-12 meses" },
+        { dimension: "Goteo al parar", ours: "La válvula de resorte cierra en la propia boquilla", alternative: "El agua drena de la línea y gotea sobre personas y superficies" },
+        { dimension: "Resistencia a atascos", ours: "La cámara cerámica resiste la cal y se limpia en sitio", alternative: "La cal se adhiere al metal y obliga a sustituir la pieza" },
+        { dimension: "Consistencia de gota", ours: "5-15 micras a 150 bar, verificada por unidad", alternative: "El tamaño de gota cambia a medida que se desgasta" },
+        { dimension: "Garantía", ours: "3 años antiatascos", alternative: "Normalmente 6-12 meses" },
+      ],
+    },
   },
   {
     slug: "mg-iot-hub",
@@ -166,6 +239,27 @@ export const products: Product[] = [
     priceRange: "$2,500 - $4,500",
     leadTime: "2-4 weeks",
     warranty: "3 years",
+    answer_lead:
+      "El MG-IOT HUB es un controlador conectado a la nube para sistemas de nebulización de alta presión. Programa ocho zonas de forma independiente, lee sensores de temperatura, humedad, presión y caudal y ajusta la nebulización con previsiones meteorológicas, con Modbus RTU/TCP y MQTT para SCADA o BMS y conectividad 4G de respaldo.",
+    use_cases: [
+      { scenario: "Instalaciones hosteleras con varias zonas", detail: "Programa por separado la zona del restaurante, la piscina y el jardín desde un solo panel en lugar de multiplicar temporizadores." },
+      { scenario: "Sitios industriales sin personal", detail: "Vigila presión y caudal de forma remota y avisa antes de que un fallo detenga toda la instalación." },
+      { scenario: "Presupuesto de agua y energía", detail: "Omite ciclos cuando la humedad sube o la temperatura baja, lo que reduce el consumo de agua y electricidad." },
+      { scenario: "Planificación de mantenimiento", detail: "El registro de funcionamiento indica las horas reales y fija el cambio de filtros y aceite." },
+      { scenario: "Clima de invernadero", detail: "Ajusta la nebulización con la temperatura y la humedad medidas para mantener el rango óptimo de cultivo." },
+    ],
+    comparison: {
+      ours_label: "Controlador MG-IOT HUB",
+      alternative_label: "Control por temporizador y relé",
+      rows: [
+        { dimension: "Entradas de programación", ours: "API meteorológica, sensores en vivo y horarios de ocupación", alternative: "Solo horarios fijos de encendido y apagado" },
+        { dimension: "Zonas", ours: "8 zonas ampliables a 16, con programas independientes", alternative: "1-2 circuitos por temporizador" },
+        { dimension: "Detección de fallos", ours: "Alertas de baja presión, bajo caudal y falta de caudal por push, SMS o email", alternative: "Sin monitorización; el fallo se descubre en la visita siguiente" },
+        { dimension: "Acceso remoto", ours: "Panel en la nube y MQTT/Modbus hacia SCADA/BMS", alternative: "Solo panel local" },
+        { dimension: "Datos", ours: "Histórico exportable en CSV/PDF", alternative: "Ninguno" },
+        { dimension: "Desperdicio de agua", ours: "Omite ciclos cuando la humedad supera el punto de consigna", alternative: "Funciona sin mirar el tiempo" },
+      ],
+    },
   },
   {
     slug: "mg-repellent-kit",
@@ -201,6 +295,27 @@ export const products: Product[] = [
     priceRange: "$1,200 - $2,000",
     leadTime: "2-3 weeks",
     warranty: "2 years",
+    answer_lead:
+      "El kit MG-REPEL inyecta repelente botánico o sintético dosificado en una línea de nebulización de alta presión existente. Una bomba peristáltica dosifica 0,1-10 mL/min desde un depósito de 20 L con programas por zona y crea una barrera repelente de hasta 6 m de altura con prevención de retorno y doble contención.",
+    use_cases: [
+      { scenario: "Terrazas nocturnas de resorts y villas", detail: "Cubren las veladas en las horas de actividad de los mosquitos sin fumigación manual diaria." },
+      { scenario: "Comedores y bares al aire libre", detail: "Mantienen libres de mosquitos las zonas de comedor exterior durante las horas punta, de 17:00 a 21:00." },
+      { scenario: "Zonas de piscina y jardín", detail: "Reparten la dosis en las líneas de niebla existentes para cubrir terrazas y pasillos sin equipos adicionales." },
+      { scenario: "Jardines de eventos y bodas", detail: "Permiten programar una dosis única antes del evento y volver después al calendario habitual." },
+      { scenario: "Naves ganaderas", detail: "Reducen los insectos voladores alrededor del ganado con doble contención que protege el agua de bebida." },
+    ],
+    comparison: {
+      ours_label: "Kit MG-REPEL",
+      alternative_label: "Nebulización manual con mochila",
+      rows: [
+        { dimension: "Aplicación", ours: "Dosifica automáticamente en cada ciclo de niebla", alternative: "Requiere un operario en el sitio cada vez" },
+        { dimension: "Altura de cobertura", ours: "La pluma de niebla mantiene la barrera hasta 6 m", alternative: "Niebla a nivel del suelo que se dispersa en minutos" },
+        { dimension: "Mano de obra", ours: "Recarga cada 2-4 semanas; sin trabajo diario", alternative: "Trabajo diario o por evento" },
+        { dimension: "Precisión de dosis", ours: "Bomba peristáltica de 0,1-10 mL/min por zona", alternative: "Depende del operario" },
+        { dimension: "Seguridad química", ours: "Circuito cerrado con prevención de retorno y doble contención", alternative: "Exposición del operario al mezclar y pulverizar" },
+        { dimension: "Coste por tratamiento", ours: "Solo consumibles", alternative: "Consumibles más mano de obra en cada visita" },
+      ],
+    },
   },
   {
     slug: "mg-industrial-complete",
@@ -238,6 +353,27 @@ export const products: Product[] = [
     priceRange: "$35,000 - $55,000",
     leadTime: "8-12 weeks",
     warranty: "5 years (pumps), 3 years (nozzles)",
+    answer_lead:
+      "El sistema MG-INDUSTRIAL es una instalación de nebulización de 150 bar con doble bomba para refrigerar fábricas y almacenes de hasta 10.000 m². Dos estaciones MG-PRO 1500 trabajan en redundancia N+1 sobre 400 boquillas reforzadas y 1.000 m de tubería 316L, con modo de supresión de polvo y funcionamiento a 65 °C ambiente.",
+    use_cases: [
+      { scenario: "Naves de producción y montaje", detail: "Las líneas de boquillas sobre los puestos de trabajo bajan la temperatura del operario mientras la nave sigue caliente." },
+      { scenario: "Almacenes y centros logísticos", detail: "Funcionan bajo techos altos y cubren las filas de estanterías sin conductos que ocupen suelo." },
+      { scenario: "Minas y parques de carbón", detail: "El modo de supresión de polvo con gota gruesa fija el polvo en los puntos de manipulación." },
+      { scenario: "Zonas de acería y fundición", detail: "La clasificación de 65 °C ambiente permite operar cerca de fuentes de calor intenso." },
+      { scenario: "Grandes invernaderos y ganadería", detail: "El enfriamiento evaporativo con filtración industrial de 10 etapas protege las boquillas con agua de pozo dura." },
+    ],
+    comparison: {
+      ours_label: "Sistema MG-INDUSTRIAL",
+      alternative_label: "Enfriador evaporativo (climatizador de aire)",
+      rows: [
+        { dimension: "Cobertura", ours: "10.000 m² mediante una red de boquillas", alternative: "150-250 m² por equipo portátil" },
+        { dimension: "Altura de techo", ours: "Funciona con techos de 12 m; boquillas a 2,5-6 m", alternative: "Necesita techos bajos para llegar al suelo" },
+        { dimension: "Redundancia", ours: "Dos estaciones N+1 mantienen la niebla durante el servicio", alternative: "Equipo único; sin cobertura si falla" },
+        { dimension: "Supresión de polvo", ours: "Modo específico de gota gruesa para polvo en suspensión", alternative: "No diseñado para polvo" },
+        { dimension: "Límite ambiental", ours: "Homologado hasta 65 °C ambiente", alternative: "El rendimiento cae por encima de 40 °C con aire húmedo" },
+        { dimension: "Espacio ocupado", ours: "Sala de bombas y líneas elevadas", alternative: "Ocupa superficie de suelo con conductos" },
+      ],
+    },
   },
 ];
 

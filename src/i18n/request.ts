@@ -1,14 +1,14 @@
 import { getRequestConfig } from "next-intl/server";
-// Static imports: Cloudflare edge builds cannot resolve runtime dynamic imports.
-import en from "../../messages/en/common.json";
-import ar from "../../messages/ar/common.json";
-import es from "../../messages/es/common.json";
-import fr from "../../messages/fr/common.json";
+import { locales, defaultLocale, type Locale } from "./config";
 
-const MESSAGES: Record<string, typeof en> = { en, ar, es, fr };
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale: Locale = locales.includes(requested as Locale)
+    ? (requested as Locale)
+    : defaultLocale;
 
-export default getRequestConfig(async ({ locale }) => {
-  const key = String(locale);
-  const messages = MESSAGES[key] ?? en;
-  return { locale: key, messages };
+  // Messages live in one file per locale directory: messages/<locale>/common.json.
+  const messages = (await import(`../../messages/${locale}/common.json`)).default;
+
+  return { locale, messages };
 });

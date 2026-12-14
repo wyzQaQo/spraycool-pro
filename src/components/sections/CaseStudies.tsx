@@ -1,44 +1,48 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Quotes } from "@phosphor-icons/react";
 import BlurText from "@/components/effects/BlurText";
 
-const caseStudies = [
+const caseStudies_ = (t: any) => [
   {
-    title: "Luxury Resort Cooling Network",
-    location: "Phuket, Thailand",
+    title: t("luxuryResortCoolingNetwork"),
+    location: t("phuketThailand"),
     area: "8,500 m\u00B2",
-    result: "12\u00B0C temperature reduction across 6 outdoor zones",
+    result: t("12U00b0cTemperatureReduction"),
     quote:
-      "100Cooling transformed our beachfront restaurant from an unbearable heat trap into our most-booked dinner venue. Guest satisfaction scores increased 40% in Q1.",
-    author: "S.K. Tanapong",
-    role: "Facilities Director, Amari Resorts",
+      t("100CoolingTransformedOurBeachfront"),
+    author: t("sKTanapong"),
+    role: t("facilitiesDirectorAmariResorts"),
   },
   {
-    title: "Factory Floor Heat Management",
-    location: "Shenzhen, China",
+    title: t("factoryFloorHeatManagement"),
+    location: t("shenzhenChina"),
     area: "15,000 m\u00B2",
-    result: "Average floor temperature dropped from 38\u00B0C to 26\u00B0C",
+    result: t("averageFloorTemperatureDropped"),
     quote:
-      "Worker productivity increased 22% after installation. The system paid for itself in 8 months through reduced downtime and improved output quality.",
-    author: "L. Zhang Wei",
-    role: "Plant Manager, TechTronics Manufacturing",
+      t("workerProductivityIncreased22"),
+    author: t("lZhangWei"),
+    role: t("plantManagerTechtronicsManufacturing"),
   },
   {
-    title: "Sports Complex Mosquito Shield",
-    location: "Kuala Lumpur, Malaysia",
+    title: t("sportsComplexMosquitoShield"),
+    location: t("kualaLumpurMalaysia"),
     area: "12,000 m\u00B2",
-    result: "99.7% mosquito reduction, zero dengue cases reported",
+    result: t("997MosquitoReduction"),
     quote:
-      "We had to cancel evening events constantly due to mosquito complaints. After 100Cooling, our evening bookings tripled. The dual cooling + repellent function is unmatched.",
-    author: "R. Abdullah",
-    role: "Operations Manager, KL Sports Hub",
+      t("weHadToCancel"),
+    author: t("rAbdullah"),
+    role: t("operationsManagerKlSports"),
   },
 ];
 
 export default function CaseStudies() {
+  const tu = useTranslations("comp.caseStudies");
+  const caseStudies = caseStudies_(tu);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -54,14 +58,14 @@ export default function CaseStudies() {
         className="absolute inset-0 opacity-20"
         style={{
           background:
-            "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,212,255,0.03) 2px, rgba(0,212,255,0.03) 4px)",
+            tu("repeatingLinearGradient0deg"),
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
           <BlurText
-            text="Proven Results in the Field"
+            text={tu("provenResultsInThe")}
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white"
             duration={0.6}
           />

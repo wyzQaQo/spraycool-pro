@@ -1,20 +1,44 @@
+import type { Metadata } from "next";
 import CategoryPage from "@/components/sections/CategoryPage";
+import { getProducts } from "@/lib/data";
+import CategorySchema from "@/components/seo/CategorySchema";
+import { getTranslations } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Misting Nozzles, Fittings & Accessories | 0.15mm Ceramic Nozzles | 100Cooling",
-    description: "Precision 0.15mm ceramic anti-clog misting nozzles, stainless steel tubing, quick-connect fittings, and replacement parts. 5-15 micron droplets for flash evaporation. Compatible with all 100Cooling systems.",
-    alternates: {
-      canonical: `/${locale}/products/nozzles-accessories`,
-      languages: {
-        en: "/en/products/nozzles-accessories",
-        ar: "/ar/products/nozzles-accessories",
-        es: "/es/products/nozzles-accessories",
-        fr: "/fr/products/nozzles-accessories",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions on this route.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/products/nozzles-accessories",
+    title: t.hubNozzleTitle,
+    description: t.hubNozzleDesc,
+  });
 }
 
-export default function Page() { return <CategoryPage title="Misting Nozzles & Accessories" subtitle="Precision ceramic nozzles, stainless steel fittings, and high-pressure tubing. Every component engineered for reliability." category="accessories" />; }
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const products = await getProducts(locale);
+  const ty = await getTranslations({ locale, namespace: "resid.catNozzles" });
+  // The hub H1 was a hard-coded English literal, so /es, /ar and /fr all
+  // announced an English heading. The label now comes from the locale bundle.
+  const t = await getTranslations({ locale, namespace: "products.categories" });
+  const title = t("nozzles");
+
+  return (
+    <>
+      {/* ItemList + BreadcrumbList, server-rendered so they are in the
+          initial HTML rather than behind hydration. */}
+      <CategorySchema
+        locale={locale}
+        category="accessories"
+        slug="nozzles-accessories"
+        title={title}
+        description={ty("precision015mmCeramic")}
+      />
+      <CategoryPage title={title} subtitle={ty("precisionCeramicNozzlesStainless")} category="accessories" guideRoute="nozzles-accessories" products={products} />
+    </>
+  );
+}

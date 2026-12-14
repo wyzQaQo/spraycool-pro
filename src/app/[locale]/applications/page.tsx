@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+import RouteGuide from "@/components/sections/RouteGuide";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -6,65 +9,64 @@ import {
   Buildings, House, Barn, Factory, Trophy, ArrowRight,
 } from "@phosphor-icons/react/dist/ssr";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "seo" });
-  return {
-    title: "Outdoor Cooling Applications | Commercial, Residential, Agriculture & Industrial | 100Cooling",
-    description: "Explore outdoor cooling and misting applications for hotels, resorts, restaurants, agriculture, industrial facilities, and sports venues. Find your solution.",
-    alternates: {
-      canonical: `/${locale}/applications`,
-      languages: {
-        en: "/en/applications",
-        ar: "/ar/applications",
-        es: "/es/applications",
-        fr: "/fr/applications",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions. The copy now lives in the `seo` namespace of each catalog.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/applications",
+    title: t.applicationsTitle,
+    description: t.applicationsDesc,
+  });
 }
 
-const categories = [
+const categories_ = (t: any) => [
   {
     title: "Commercial & Hospitality",
-    description: "Keep guests comfortable at hotels, resorts, restaurants, beach clubs, and theme parks. Extend outdoor seating seasons and boost revenue.",
+    description: t("keepGuestsComfortableAt"),
     icon: Buildings,
     href: "/applications/commercial-hospitality",
-    items: ["Hotel Cooling Systems", "Resort Cooling Systems", "Restaurant Patio Cooling", "Beach Club Cooling", "Theme Park Cooling"],
+    items: [t("hotelCoolingSystems"), t("resortCoolingSystems"), t("restaurantPatioCooling"), t("beachClubCooling"), t("themeParkCooling")],
   },
   {
     title: "Residential",
-    description: "Transform your backyard, patio, or garden into a cool oasis. Enjoy outdoor living even in the hottest summer months.",
+    description: t("transformYourBackyardPatio"),
     icon: House,
     href: "/applications/residential",
-    items: ["Backyard Misting Systems", "Patio Cooling Systems", "Garden Cooling Solutions"],
+    items: [t("backyardMistingSystems"), t("patioCoolingSystems"), t("gardenCoolingSolutions")],
   },
   {
     title: "Agriculture",
-    description: "Protect livestock from heat stress, maintain optimal greenhouse humidity, and improve crop yields with precision misting.",
+    description: t("protectLivestockFromHeat"),
     icon: Barn,
     href: "/applications/agriculture",
-    items: ["Greenhouse Misting", "Livestock Cooling", "Poultry Farm Cooling"],
+    items: [t("greenhouseMisting"), t("livestockCooling"), t("poultryFarmCooling")],
   },
   {
     title: "Industrial",
-    description: "Suppress airborne dust at construction sites and mines. Cool warehouses and factory floors for safer, more productive operations.",
+    description: t("suppressAirborneDustAt"),
     icon: Factory,
     href: "/applications/industrial",
-    items: ["Dust Suppression Systems", "Construction Site Dust Control", "Warehouse Cooling"],
+    items: [t("dustSuppressionSystems"), t("constructionSiteDustControl"), t("warehouseCooling")],
   },
   {
     title: "Events & Sports",
-    description: "Cool stadiums, outdoor event spaces, and golf courses. Keep athletes and spectators comfortable in extreme heat.",
+    description: t("coolStadiumsOutdoorEvent"),
     icon: Trophy,
     href: "/applications/events-sports",
-    items: ["Stadium Cooling", "Outdoor Event Cooling", "Golf Course Cooling"],
+    items: [t("stadiumCooling"), t("outdoorEventCooling"), t("golfCourseCooling")],
   },
 ];
 
 export default async function ApplicationsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const tc = await getTranslations({ locale, namespace: "pages.applications" });
+  const tx = await getTranslations({ locale, namespace: "jx.applications" });
+  const categories = categories_(tc);
   setRequestLocale(locale);
+  const h1 = await getTranslations({ locale, namespace: "applications.h1" });
 
   return (
     <>
@@ -74,11 +76,9 @@ export default async function ApplicationsPage({ params }: { params: Promise<{ l
           {/* Hero */}
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4">
-              Outdoor Cooling <span className="text-gradient-spray">Applications</span>
+              {h1("hub")}
             </h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Every outdoor environment has unique cooling challenges. Explore how 100Cooling systems are engineered for your specific application.
-            </p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{tx("everyOutdoorEnvironmentHas")}</p>
           </div>
 
           {/* Categories Grid */}
@@ -126,17 +126,16 @@ export default async function ApplicationsPage({ params }: { params: Promise<{ l
 
           {/* CTA */}
           <div className="mt-16 text-center">
-            <p className="text-gray-400 mb-4">Not sure which application fits your needs?</p>
+            <p className="text-gray-400 mb-4">{tx("notSureWhichApplication")}</p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors"
-            >
-              Request a Free Assessment
-              <ArrowRight size={18} weight="bold" />
+            >{tx("requestAFreeAssessment")}<ArrowRight size={18} weight="bold" />
             </Link>
           </div>
         </div>
       </main>
+      <RouteGuide route="applications" />
       <Footer />
     </>
   );

@@ -1,10 +1,11 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FAQSection from "@/components/sections/FAQSection";
-import { industrialFAQs } from "@/lib/seo-faqs";
 import {
   Factory, ArrowRight, CheckCircle, HardHat, CloudFog, Warehouse,
   Cpu, ShieldCheck, Drop, Gauge, DeviceMobile, Timer, SlidersHorizontal, WifiHigh,
@@ -15,67 +16,79 @@ import Magnet from "@/components/effects/Magnet";
 import SpotlightCard from "@/components/effects/SpotlightCard";
 import CountUp from "@/components/effects/CountUp";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Industrial Dust Suppression & Cooling Systems | Fog Pile Pole Misting | 100Cooling",
-    description: "High-pressure rotating fog pile dust suppression systems for construction, mining, and industrial facilities. 360° rotating nozzles, 3-10m pole heights, APP/PLC control. Real projects in Henan, Xi'an, Chengdu. 90% dust reduction.",
-    alternates: {
-      canonical: `/${locale}/applications/industrial`,
-      languages: {
-        en: "/en/applications/industrial",
-        ar: "/ar/applications/industrial",
-        es: "/es/applications/industrial",
-        fr: "/fr/applications/industrial",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions. The copy now lives in the `seo` namespace of each catalog.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/applications/industrial",
+    title: t.appIndustrialTitle,
+    description: t.appIndustrialDesc,
+  });
 }
 
-const stats = [
-  { value: "90%", label: "Dust Reduction", sub: "Verified on site" },
-  { value: "3-10m", label: "Pole Height", sub: "Fully customizable" },
-  { value: "360°", label: "Rotation", sub: "Stepper motor driven" },
-  { value: "OSHA", label: "Compliant", sub: "Meets safety standards" },
+const stats_ = (t: any) => [
+  { value: "90%", label: "Dust Reduction", sub: t("verifiedOnSite") },
+  { value: "3-10m", label: "Pole Height", sub: t("fullyCustomizable") },
+  { value: "360°", label: "Rotation", sub: t("stepperMotorDriven") },
+  { value: "OSHA", label: "Compliant", sub: t("meetsSafetyStandards") },
 ];
 
-const coreAdvantages = [
-  { icon: ShieldCheck, title: "IP65 Dust & Waterproof", desc: "All-weather industrial protection for harsh environments" },
-  { icon: Cpu, title: "Pure Copper Motor", desc: "National standard copper wire, efficient and stable operation" },
-  { icon: WifiHigh, title: "Multi-Mode Control", desc: "Manual, wireless remote, mobile APP, and PLC touchscreen" },
-  { icon: Timer, title: "Smart Scheduling", desc: "Freely set spray time, angle, and speed parameters" },
-  { icon: Gauge, title: "Variable Frequency", desc: "Precise pressure regulation with anti-overload protection" },
-  { icon: Drop, title: "Auto Water Management", desc: "Auto-refill, auto shut-off, and water filtration built-in" },
-  { icon: Fan, title: "360° Rotating Nozzle", desc: "Stepper motor precision with 0-360° self-adjustable range" },
-  { icon: Wrench, title: "Stainless Steel Tank", desc: "Thickened SS tank with high-pressure pump in one unit" },
+const coreAdvantages_ = (t: any) => [
+  { icon: ShieldCheck, title: "IP65 Dust & Waterproof", desc: t("allWeatherIndustrialProtection") },
+  { icon: Cpu, title: t("pureCopperMotor"), desc: t("nationalStandardCopperWire") },
+  { icon: WifiHigh, title: t("multiModeControl"), desc: t("manualWirelessRemoteMobile") },
+  { icon: Timer, title: t("smartScheduling"), desc: t("freelySetSprayTime") },
+  { icon: Gauge, title: t("variableFrequency"), desc: t("precisePressureRegulationWith") },
+  { icon: Drop, title: t("autoWaterManagement"), desc: t("autoRefillAutoShut") },
+  { icon: Fan, title: t("360RotatingNozzle"), desc: t("stepperMotorPrecisionWith") },
+  { icon: Wrench, title: t("stainlessSteelTank"), desc: t("thickenedSsTankWith") },
 ];
 
-const controlModes = [
-  { label: "Manual Control", desc: "Direct on-site operation" },
-  { label: "Wireless Remote", desc: "Remote control within range" },
-  { label: "Mobile APP", desc: "Smartphone remote control anywhere" },
-  { label: "PLC Touchscreen", desc: "Intelligent automation system" },
+const controlModes_ = (t: any) => [
+  { label: t("manualControl"), desc: t("directOnSiteOperation") },
+  { label: t("wirelessRemote"), desc: t("remoteControlWithinRange") },
+  { label: t("mobileApp"), desc: t("smartphoneRemoteControlAnywhere") },
+  { label: t("pLCTouchscreen"), desc: t("intelligentAutomationSystem") },
 ];
 
-const projects = [
-  { location: "Henan Province", type: "Municipal Road Dust Control", image: "/images/industrial/desc-12.jpg" },
-  { location: "Xi'an Weiyang District", type: "Urban Construction Dust Suppression", image: "/images/industrial/desc-12.jpg" },
-  { location: "Guang'an City", type: "City-wide Misting Network", image: "/images/industrial/desc-12.jpg" },
-  { location: "Xingtai, Hebei", type: "Municipal Road Project", image: "/images/industrial/desc-11.jpg" },
+const projects_ = (t: any) => [
+  { location: t("henanProvince"), type: t("municipalRoadDustControl"), image: "/images/industrial/desc-12.jpg" },
+  { location: t("xiAnWeiyangDistrict"), type: t("urbanConstructionDustSuppression"), image: "/images/industrial/desc-12.jpg" },
+  { location: t("guangAnCity"), type: t("cityWideMistingNetwork"), image: "/images/industrial/desc-12.jpg" },
+  { location: "Xingtai, Hebei", type: t("municipalRoadProject"), image: "/images/industrial/desc-11.jpg" },
   { location: "Chengdu", type: "Old City Reconstruction", image: "/images/industrial/desc-11.jpg" },
-  { location: "Mining / Coal Yard", type: "Heavy Dust Suppression", image: "/images/industrial/desc-10.jpg" },
+  { location: t("miningCoalYard"), type: t("heavyDustSuppression"), image: "/images/industrial/desc-10.jpg" },
 ];
 
-const configurations = [
-  { label: "1 Host → 1 Pole", desc: "Entry-level setup for small areas" },
-  { label: "1 Host → 2 Poles", desc: "Mid-scale coverage solution" },
-  { label: "1 Host → 3 Poles", desc: "Large area dust suppression" },
-  { label: "1 Host → 4 Poles", desc: "Maximum coverage network" },
+const configurations_ = (t: any) => [
+  { label: "1 Host → 1 Pole", desc: t("entryLevelSetupFor") },
+  { label: "1 Host → 2 Poles", desc: t("midScaleCoverageSolution") },
+  { label: "1 Host → 3 Poles", desc: t("largeAreaDustSuppression") },
+  { label: "1 Host → 4 Poles", desc: t("maximumCoverageNetwork") },
 ];
 
 export default async function IndustrialPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const tz = await getTranslations({ locale, namespace: "resid2.industrial" });
+  const tc = await getTranslations({ locale, namespace: "pages.applications.industrial" });
+  const tx = await getTranslations({ locale, namespace: "jx.industrial" });
+  const tf = await getTranslations({ locale, namespace: "libfaq.industrial" });
+  // Built from the catalog: the shared English array rendered verbatim
+  // on /ar, /es and /fr under a translated heading.
+  const faqs = Array.from({ length: 4 }, (_, i) => ({
+    question: tf(`q${i + 1}`),
+    answer: tf(`a${i + 1}`),
+  }));
+  const stats = stats_(tc);
+  const coreAdvantages = coreAdvantages_(tc);
+  const controlModes = controlModes_(tc);
+  const projects = projects_(tc);
+  const configurations = configurations_(tc);
   setRequestLocale(locale);
+  const h1 = await getTranslations({ locale, namespace: "applications.h1" });
 
   return (
     <>
@@ -90,29 +103,16 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               {/* Left: Text */}
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 text-amber-400 text-xs font-medium tracking-wider mb-6">
-                  <Factory size={14} weight="fill" />
-                  INDUSTRIAL DUST SUPPRESSION
-                </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6 leading-tight">
-                  High-Pressure Rotating{" "}
-                  <span className="text-gradient-spray">Fog Pile Systems</span>
-                </h1>
-                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">
-                  Industrial-grade dust suppression with 360° rotating nozzles on 3-10m poles.
-                  Smart APP/PLC control for construction sites, mining operations, warehouses,
-                  and municipal roads. Real projects deployed across China.
-                </p>
+                  <Factory size={14} weight="fill" />{tx("iNDUSTRIALDustSuppression")}</div>
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6 leading-tight">{h1("industrial")}</h1>
+                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">{tx("industrialGradeDustSuppression")}</p>
                 <div className="flex flex-wrap gap-4">
                   <Magnet magnetStrength={4}>
-                    <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">
-                      Request a Quote
-                      <ArrowRight size={18} weight="bold" />
+                    <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tz("requestAQuote")}<ArrowRight size={18} weight="bold" />
                     </Link>
                   </Magnet>
                   <Magnet magnetStrength={3}>
-                    <Link href="#projects" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-spray-500/30 text-spray-400 font-medium hover:bg-spray-500/10 transition-colors">
-                      View Real Projects
-                    </Link>
+                    <Link href="#projects" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-spray-500/30 text-spray-400 font-medium hover:bg-spray-500/10 transition-colors">{tx("viewRealProjects")}</Link>
                   </Magnet>
                 </div>
               </div>
@@ -125,9 +125,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                     preload="metadata"
                     poster="/images/industrial/collage-road.png"
                   >
-                    <source src="/videos/industrial/demo-road.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                    <source src="/videos/industrial/demo-road.mp4" type="video/mp4" />{tx("yourBrowserDoesNot")}</video>
                 </div>
                 <div className="relative rounded-2xl overflow-hidden border border-spray-500/10 shadow-2xl bg-deep-900">
                   <video
@@ -136,9 +134,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                     preload="metadata"
                     poster="/images/industrial/desc-6.jpg"
                   >
-                    <source src="/videos/industrial/demo-nozzle.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                    <source src="/videos/industrial/demo-nozzle.mp4" type="video/mp4" />{tx("yourBrowserDoesNot")}</video>
                 </div>
               </div>
             </div>
@@ -161,7 +157,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
           <div className="relative rounded-3xl overflow-hidden border border-spray-500/10 shadow-2xl">
             <Image
               src="/images/industrial/hero-banner.png"
-              alt="Industrial high-pressure fog pile dust suppression system with 360 degree rotating nozzle on outdoor road construction site for air quality dust control"
+              alt={tc("industrialHighPressureFog")}
               width={1400}
               height={500}
               className="w-full h-auto object-cover"
@@ -175,16 +171,9 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
         <section className="max-w-7xl mx-auto px-6 pt-12 pb-20">
           <FadeContent blur className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
-              <Wrench size={14} />
-              SYSTEM OVERVIEW
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-              Intelligent High-Pressure Spray System
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Integrated host unit with fog pile poles. From portable all-in-one systems
-              to large-scale multi-pole networks — built for real industrial conditions.
-            </p>
+              <Wrench size={14} />{tx("sYSTEMOverview")}</div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("intelligentHighPressureSpray")}</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">{tx("integratedHostUnitWith")}</p>
           </FadeContent>
 
           <div className="grid lg:grid-cols-2 gap-8 items-center">
@@ -192,13 +181,13 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
                 src="/images/industrial/desc-1.jpg"
-                alt="100Cooling intelligent high voltage spray system with fog pile pole installed on outdoor road for municipal dust suppression construction site air quality control"
+                alt={tc("100CoolingIntelligentHighVoltage")}
                 width={700}
                 height={500}
                 className="w-full h-auto object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-deep-950/90 to-transparent">
-                <p className="text-white text-sm font-medium">Outdoor Road Installation — Control Cabinet + Fog Pile Pole</p>
+                <p className="text-white text-sm font-medium">{tx("outdoorRoadInstallationControl")}</p>
               </div>
             </div>
             {/* Host Unit Images */}
@@ -206,25 +195,25 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
                   src="/images/industrial/desc-3.jpg"
-                  alt="Portable all-in-one industrial dust suppression host unit with thickened stainless steel water tank IP65 dustproof waterproof and high pressure pump for construction site mining"
+                  alt={tc("portableAllInOne")}
                   width={700}
                   height={350}
                   className="w-full h-auto object-cover"
                 />
                 <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-deep-950/90 to-transparent">
-                  <p className="text-white text-sm font-medium">Portable All-in-One Host — IP65 Rated, SS Tank</p>
+                  <p className="text-white text-sm font-medium">{tx("portableAllInOne")}</p>
                 </div>
               </div>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
                   src="/images/industrial/desc-8.jpg"
-                  alt="100Cooling intelligent high voltage spray system integrated host with fog pile pole smart control cabinet outdoor industrial dust suppression equipment"
+                  alt={tc("100CoolingIntelligentHighVoltage2")}
                   width={700}
                   height={350}
                   className="w-full h-auto object-cover"
                 />
                 <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-deep-950/90 to-transparent">
-                  <p className="text-white text-sm font-medium">Integrated Smart Host — APP + PLC Control Ready</p>
+                  <p className="text-white text-sm font-medium">{tx("integratedSmartHostApp")}</p>
                 </div>
               </div>
             </div>
@@ -236,16 +225,9 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
           <div className="max-w-7xl mx-auto px-6">
             <FadeContent blur className="text-center mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium mb-4">
-                <ShieldCheck size={14} />
-                15 CORE ADVANTAGES
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-                Built Tough for Industrial Environments
-              </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
-                Every component engineered for reliability, from the pure copper motor
-                to the 360° stepper-driven rotating nozzle.
-              </p>
+                <ShieldCheck size={14} />{tx("15CoreAdvantages")}</div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("builtToughForIndustrial")}</h2>
+              <p className="text-gray-400 max-w-2xl mx-auto">{tx("everyComponentEngineeredFor")}</p>
             </FadeContent>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -262,7 +244,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="mt-10 relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
                 src="/images/industrial/desc-2.jpg"
-                alt="15 core advantages infographic for industrial high pressure misting dust suppression system with IP65 rating copper motor APP PLC control 360 degree rotating nozzle"
+                alt={tc("15CoreAdvantagesInfographic")}
                 width={1200}
                 height={600}
                 className="w-full h-auto object-cover"
@@ -277,27 +259,20 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             {/* Pole Heights */}
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
-                <Gauge size={14} />
-                CUSTOMIZABLE HEIGHTS
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">
-                3-10 Meter Pole Heights
-              </h2>
-              <p className="text-gray-400 mb-6">
-                Standard 6-meter fog pile poles with full customization from 3m to 10m.
-                Match pole height to your dust source and coverage area requirements.
-              </p>
+                <Gauge size={14} />{tx("cUSTOMIZABLEHeights")}</div>
+              <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">{tx("310MeterPole")}</h2>
+              <p className="text-gray-400 mb-6">{tx("standard6MeterFog")}</p>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10 mb-6">
                 <Image
                   src="/images/industrial/product-height.jpg"
-                  alt="100Cooling industrial fog pile pole height customization from 3m 4m 5m 6m to 8m 10m meters for mining construction site dust suppression outdoor cooling"
+                  alt={tc("100CoolingIndustrialFogPile")}
                   width={600}
                   height={400}
                   className="w-full h-auto object-cover"
                 />
               </div>
               <div className="flex flex-wrap gap-3">
-                {["3m", "4m", "5m", "6m (Standard)", "8m", "10m"].map((h) => (
+                {["3m", "4m", "5m", tz("6mStandard"), "8m", "10m"].map((h) => (
                   <span key={h} className="px-4 py-2 rounded-lg glass-card text-spray-400 text-sm font-medium">
                     {h}
                   </span>
@@ -308,20 +283,13 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             {/* Configurations */}
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium mb-4">
-                <SlidersHorizontal size={14} />
-                FLEXIBLE CONFIGURATION
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">
-                One Host, Multiple Poles
-              </h2>
-              <p className="text-gray-400 mb-6">
-                Scale from a single pole to a network of four poles per host unit.
-                Cost-effective coverage for construction sites, mining yards, and municipal roads.
-              </p>
+                <SlidersHorizontal size={14} />{tx("fLEXIBLEConfiguration")}</div>
+              <h2 className="text-3xl font-bold tracking-tighter text-white mb-4">{tx("oneHostMultiplePoles")}</h2>
+              <p className="text-gray-400 mb-6">{tx("scaleFromASingle")}</p>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10 mb-6">
                 <Image
                   src="/images/industrial/product-config.jpg"
-                  alt="100Cooling one industrial host with multiple high-pole nozzle configurations 1-to-1 1-to-2 1-to-3 1-to-4 for scalable construction site mining dust suppression network"
+                  alt={tc("100CoolingOneIndustrialHost")}
                   width={600}
                   height={400}
                   className="w-full h-auto object-cover"
@@ -345,22 +313,15 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
-                  <Fan size={14} />
-                  PRECISION ENGINEERING
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-                  360° Rotating Nozzle with Stepper Motor
-                </h2>
-                <p className="text-gray-400 mb-6">
-                  Stepper motor-driven precision with 0-360° self-adjustable range.
-                  Dust cover and high-pressure nozzle built from stainless steel for industrial longevity.
-                </p>
+                  <Fan size={14} />{tx("pRECISIONEngineering")}</div>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("360RotatingNozzleWith")}</h2>
+                <p className="text-gray-400 mb-6">{tx("stepperMotorDrivenPrecision")}</p>
                 <div className="space-y-3">
                   {[
-                    "Stepper motor for precision rotation control",
-                    "0-360° self-adjustable spray angle",
-                    "Stainless steel dust cover & nozzle",
-                    "High-pressure spray with fine atomization",
+                    tc("stepperMotorForPrecision"),
+                    tc("0360SelfAdjustable"),
+                    tc("stainlessSteelDustCover"),
+                    tc("highPressureSprayWith"),
                   ].map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <CheckCircle size={18} weight="fill" className="text-spray-400 shrink-0" />
@@ -373,7 +334,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                   <Image
                     src="/images/industrial/desc-6.jpg"
-                    alt="360 degree rotating nozzle close-up with stepper motor precision operation dust cover high pressure nozzle stainless steel for industrial fog pile dust suppression system"
+                    alt={tc("360DegreeRotatingNozzle")}
                     width={600}
                     height={350}
                     className="w-full h-auto object-cover"
@@ -382,7 +343,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                   <Image
                     src="/images/industrial/nozzle-sku.jpg"
-                    alt="100Cooling 360 degree rotating nozzle product shot stainless steel version with dust cover high pressure spray for industrial outdoor dust suppression road misting system"
+                    alt={tc("100Cooling360DegreeRotating")}
                     width={600}
                     height={350}
                     className="w-full h-auto object-cover"
@@ -397,16 +358,9 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
         <section className="max-w-7xl mx-auto px-6 py-20">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
-              <DeviceMobile size={14} />
-              SMART CONTROL
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-              Four Control Modes. Full Automation.
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              From manual on-site operation to fully automated PLC scheduling —
-              control your dust suppression system the way that fits your workflow.
-            </p>
+              <DeviceMobile size={14} />{tx("sMARTControl")}</div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("fourControlModesFull")}</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">{tx("fromManualOnSite")}</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-center mb-12">
@@ -414,7 +368,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
                 src="/images/industrial/desc-9.jpg"
-                alt="360 degree rotating nozzle fog pile pole specifications control options manual wireless remote mobile app PLC touch screen for industrial dust suppression system"
+                alt={tc("360DegreeRotatingNozzle2")}
                 width={600}
                 height={500}
                 className="w-full h-auto object-cover"
@@ -425,7 +379,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
                   src="/images/industrial/desc-5.jpg"
-                  alt="PLC intelligent touch screen control panel with frequency conversion adjustment remote control mobile APP setting automatic work schedule for industrial high pressure misting dust suppression system"
+                  alt={tc("pLCIntelligentTouchScreen")}
                   width={600}
                   height={350}
                   className="w-full h-auto object-cover"
@@ -448,12 +402,8 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium mb-4">
-                <Cpu size={14} />
-                PREMIUM COMPONENTS
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-                Quality You Can See
-              </h2>
+                <Cpu size={14} />{tx("pREMIUMComponents")}</div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("qualityYouCanSee")}</h2>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8">
@@ -462,20 +412,17 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="relative">
                   <Image
                     src="/images/industrial/desc-4.jpg"
-                    alt="All-copper motor powerful engine with bare copper wire silent bearing high temperature power failure protection for industrial dust suppression high pressure pump fog pile system"
+                    alt={tc("allCopperMotorPowerful")}
                     width={600}
                     height={350}
                     className="w-full h-auto object-cover"
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-2">All-Copper Motor</h3>
-                  <p className="text-gray-400 text-sm mb-4">
-                    New national standard copper wire coil ensures efficient, stable, and safe motor operation.
-                    Silent bearings and high-temperature power failure protection for 24/7 industrial duty.
-                  </p>
+                  <h3 className="text-xl font-bold text-white mb-2">{tx("allCopperMotor")}</h3>
+                  <p className="text-gray-400 text-sm mb-4">{tx("newNationalStandardCopper")}</p>
                   <div className="flex flex-wrap gap-2">
-                    {["Bare Copper Wire", "Silent Bearing", "High-Temp Protection"].map((tag) => (
+                    {[tc("bareCopperWire"), tc("silentBearing"), tc("highTempProtection")].map((tag) => (
                       <span key={tag} className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs">
                         {tag}
                       </span>
@@ -489,20 +436,17 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="relative">
                   <Image
                     src="/images/industrial/desc-10.jpg"
-                    alt="Industrial fog pile pole specifications standard height 6m customizable 6m 8m 10m in mining coal yard setting for heavy dust suppression air quality control at material handling facility"
+                    alt={tc("industrialFogPilePole")}
                     width={600}
                     height={350}
                     className="w-full h-auto object-cover"
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-2">Mining & Coal Yard Ready</h3>
-                  <p className="text-gray-400 text-sm mb-4">
-                    Standard 6m poles with optional 8m and 10m extensions for large material
-                    handling facilities. Built to suppress dust at the source in the harshest conditions.
-                  </p>
+                  <h3 className="text-xl font-bold text-white mb-2">{tx("miningCoalYardReady")}</h3>
+                  <p className="text-gray-400 text-sm mb-4">{tx("standard6mPolesWith")}</p>
                   <div className="flex flex-wrap gap-2">
-                    {["6m Standard", "8m Option", "10m Option", "Mining Grade"].map((tag) => (
+                    {[tz("6mStandard2"), tz("8mOption"), tz("10mOption"), tc("miningGrade")].map((tag) => (
                       <span key={tag} className="px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs">
                         {tag}
                       </span>
@@ -518,16 +462,9 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
         <section id="projects" className="max-w-7xl mx-auto px-6 py-20">
           <FadeContent blur className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium mb-4">
-              <HardHat size={14} />
-              REAL PROJECTS
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-              Deployed Across China
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              From municipal road dust control in Henan to mining yard suppression —
-              our fog pile systems are proven in real-world industrial conditions.
-            </p>
+              <HardHat size={14} />{tx("rEALProjects")}</div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("deployedAcrossChina")}</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">{tx("fromMunicipalRoadDust")}</p>
           </FadeContent>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -555,25 +492,25 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
                 src="/images/industrial/desc-12.jpg"
-                alt="Real project photos from Henan Province Xi'an Weiyang District Guangan City municipal road dust suppression fog pile system installation outdoor air quality control"
+                alt={tc("realProjectPhotosFrom")}
                 width={600}
                 height={400}
                 className="w-full h-auto object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-deep-950/90 to-transparent">
-                <p className="text-white text-sm font-medium">Henan, Xi'an, Guang'an Municipal Projects</p>
+                <p className="text-white text-sm font-medium">{tx("henanXiAnGuang")}</p>
               </div>
             </div>
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
                 src="/images/industrial/desc-11.jpg"
-                alt="Customer feedback real-life case 100Cooling Xingtai municipal road project and Chengdu old city reconstruction project high pressure fog pile dust suppression installation"
+                alt={tc("customerFeedbackRealLife")}
                 width={600}
                 height={400}
                 className="w-full h-auto object-cover"
               />
               <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-deep-950/90 to-transparent">
-                <p className="text-white text-sm font-medium">Xingtai & Chengdu Old City Reconstruction</p>
+                <p className="text-white text-sm font-medium">{tx("xingtaiChengduOldCity")}</p>
               </div>
             </div>
           </div>
@@ -581,7 +518,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
 
         {/* ===== FAQ ===== */}
         <section className="max-w-4xl mx-auto px-6 py-16">
-          <FAQSection title="Industrial Dust Suppression FAQs" faqs={industrialFAQs} accentColor="amber" />
+          <FAQSection title={tc("industrialDustSuppressionFaqs")} faqs={faqs} accentColor="amber" />
         </section>
 
         {/* ===== CTA ===== */}
@@ -590,16 +527,11 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="absolute inset-0 bg-gradient-to-br from-spray-900/80 to-deep-900" />
             <div className="absolute inset-0 bg-mesh opacity-50" />
             <div className="relative p-10 md:p-16 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-                Ready to Suppress Dust at Your Facility?
-              </h2>
-              <p className="text-gray-400 max-w-xl mx-auto mb-8">
-                Get a customized quote for your construction site, mining operation, or warehouse.
-                We design systems from single-pole setups to large-scale networks.
-              </p>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("readyToSuppressDust")}</h2>
+              <p className="text-gray-400 max-w-xl mx-auto mb-8">{tx("getACustomizedQuote")}</p>
               <Magnet magnetStrength={4}>
                 <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">
-                  Request a Quote
+                  {tx("requestAQuote")}
                   <ArrowRight size={18} weight="bold" />
                 </Link>
               </Magnet>

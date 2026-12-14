@@ -9,6 +9,7 @@ export interface Product {
   tagline: string;
   category: "pump-station" | "misting-system" | "accessories" | "control";
   description: string;
+  answer_lead?: string;
   features: string[];
   specs: ProductSpec[];
   images: string[];
@@ -50,8 +51,8 @@ export const products: Product[] = [
       { label: "Communication", value: "Modbus RTU, TCP/IP, 4G optional" },
       { label: "Operating Temp", value: "-10°C to 55°C" },
     ],
-    images: ["/images/products/pump-station.png"],
-    mainImage: "/images/products/pump-station.png",
+    images: ["/images/products/1688/stainless-misting-pump.webp", "/images/products/1688/low-pressure-pump-kit.webp", "/images/products/pump-station.png"],
+    mainImage: "/images/products/1688/stainless-misting-pump.webp",
     priceRange: "$8,500 - $12,000",
     leadTime: "4-6 weeks",
     warranty: "5 years",
@@ -87,8 +88,8 @@ export const products: Product[] = [
       { label: "Power", value: "380V 3-phase, 5.5 kW" },
       { label: "Repellent Compatible", value: "Yes, integrated dosing pump" },
     ],
-    images: ["/images/products/outdoor-installation.png"],
-    mainImage: "/images/products/outdoor-installation.png",
+    images: ["/images/products/1688/outdoor-misting-fan.webp", "/images/products/1688/garden-misting-kit.webp", "/images/products/outdoor-installation.png"],
+    mainImage: "/images/products/1688/outdoor-misting-fan.webp",
     priceRange: "$15,000 - $25,000",
     leadTime: "6-8 weeks",
     warranty: "5 years (pump), 3 years (nozzles)",
@@ -122,8 +123,8 @@ export const products: Product[] = [
       { label: "Anti-Drip", value: "Spring-loaded check valve" },
       { label: "Weight", value: "28g per nozzle" },
     ],
-    images: ["/images/products/ceramic-nozzles.png"],
-    mainImage: "/images/products/ceramic-nozzles.png",
+    images: ["/images/products/1688/ceramic-misting-nozzle.webp", "/images/products/1688/garden-misting-kit.webp", "/images/products/ceramic-nozzles.png"],
+    mainImage: "/images/products/1688/ceramic-misting-nozzle.webp",
     priceRange: "$18 - $35 per nozzle",
     leadTime: "2-3 weeks",
     warranty: "3 years",
@@ -233,8 +234,8 @@ export const products: Product[] = [
       { label: "Duty Cycle", value: "24/7 continuous rated" },
       { label: "Installation", value: "Engineer-supervised, 2-3 weeks" },
     ],
-    images: [],
-    mainImage: "",
+    images: ["/images/products/1688/industrial-dust-suppression-pump-station.webp", "/images/products/1688/low-pressure-misting-pump-kit.webp"],
+    mainImage: "/images/products/1688/industrial-dust-suppression-pump-station.webp",
     priceRange: "$35,000 - $55,000",
     leadTime: "8-12 weeks",
     warranty: "5 years (pumps), 3 years (nozzles)",

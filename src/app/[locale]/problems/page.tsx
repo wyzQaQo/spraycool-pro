@@ -1,4 +1,7 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import RouteGuide from "@/components/sections/RouteGuide";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -6,61 +9,69 @@ import {
   Thermometer, Bug, CloudFog, Cow, Plant, ArrowRight,
 } from "@phosphor-icons/react/dist/ssr";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Outdoor Cooling Problems We Solve | Heat, Mosquitoes, Dust & More | 100Cooling",
-    description: "Most customers search for solutions, not products. See how 100Cooling solves high outdoor temperatures, mosquito problems, dust control, livestock heat stress, and greenhouse humidity issues.",
-    alternates: { canonical: `/${locale}/problems` },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions. The copy now lives in the `seo` namespace of each catalog.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/problems",
+    title: t.problemsTitle,
+    description: t.problemsDesc,
+  });
 }
 
-const problems = [
+const problems_ = (t: any) => [
   {
-    title: "High Outdoor Temperature",
-    description: "Guests leave. Revenue drops. Outdoor spaces sit empty in peak summer months. Our high-pressure misting reduces perceived temperatures by 8-15°C without wetting surfaces.",
+    title: t("highOutdoorTemperature"),
+    description: t("guestsLeaveRevenueDrops"),
     icon: Thermometer,
     href: "/problems/high-outdoor-temperature",
-    solves: ["Hotels", "Restaurants", "Patios", "Resorts"],
+    solves: [t("hotels"), t("restaurants"), t("patios"), t("resorts")],
     color: "red",
   },
   {
-    title: "Mosquito Problems",
-    description: "Evening dining ruined. Guest complaints spike. Our automated mosquito control system creates a 6-meter protective barrier using botanical repellent infused into cooling mist.",
+    title: t("mosquitoProblems"),
+    description: t("eveningDiningRuinedGuest"),
     icon: Bug,
     href: "/problems/mosquito-problems",
-    solves: ["Resorts", "Villas", "Outdoor Venues", "Restaurants"],
+    solves: [t("resorts"), t("villas"), t("outdoorVenues"), t("restaurants")],
     color: "orange",
   },
   {
-    title: "Dust Control",
-    description: "Airborne dust threatens worker health and regulatory compliance. Our high-pressure misting binds dust particles at the source, reducing airborne dust by up to 90%.",
+    title: t("dustControl"),
+    description: t("airborneDustThreatensWorker"),
     icon: CloudFog,
     href: "/problems/dust-control",
-    solves: ["Construction Sites", "Mines", "Ports", "Warehouses"],
+    solves: [t("constructionSites"), t("mines"), t("ports"), t("warehouses")],
     color: "amber",
   },
   {
-    title: "Livestock Heat Stress",
-    description: "Heat stress reduces milk production by up to 20% and increases mortality. Our cooling systems maintain optimal barn temperatures for healthier, more productive animals.",
+    title: t("livestockHeatStress"),
+    description: t("heatStressReducesMilk"),
     icon: Cow,
     href: "/problems/livestock-heat-stress",
-    solves: ["Dairy Farms", "Poultry Operations", "Feedlots"],
+    solves: [t("dairyFarms"), t("poultryOperations"), t("feedlots")],
     color: "rose",
   },
   {
-    title: "Greenhouse Humidity Control",
-    description: "Improper humidity stunts growth and encourages mold. Our precision misting maintains ideal greenhouse conditions for maximum crop yields.",
+    title: t("greenhouseHumidityControl"),
+    description: t("improperHumidityStuntsGrowth"),
     icon: Plant,
     href: "/problems/greenhouse-humidity",
-    solves: ["Greenhouses", "Nurseries", "Indoor Farms"],
+    solves: [t("greenhouses"), t("nurseries"), t("indoorFarms")],
     color: "emerald",
   },
 ];
 
 export default async function ProblemsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const tc = await getTranslations({ locale, namespace: "pages.problemsHub" });
+  const tx = await getTranslations({ locale, namespace: "jx.problemsHub" });
+  const problems = problems_(tc);
   setRequestLocale(locale);
+  const h1 = await getTranslations({ locale, namespace: "painPoints.h1" });
 
   return (
     <>
@@ -68,12 +79,8 @@ export default async function ProblemsPage({ params }: { params: Promise<{ local
       <main className="min-h-screen bg-deep-950 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4">
-              Problems We <span className="text-gradient-spray">Solve</span>
-            </h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Most customers don&apos;t search for products. They search for solutions to their problems. Here&apos;s how 100Cooling solves the toughest outdoor climate challenges.
-            </p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4">{h1("hub")}</h1>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{tx("mostCustomersDonT")}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -112,14 +119,13 @@ export default async function ProblemsPage({ params }: { params: Promise<{ local
           </div>
 
           <div className="mt-16 text-center">
-            <p className="text-gray-400 mb-4">Don&apos;t see your specific problem?</p>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">
-              Tell Us Your Challenge
-              <ArrowRight size={18} weight="bold" />
+            <p className="text-gray-400 mb-4">{tx("donTSeeYour")}</p>
+            <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tx("tellUsYourChallenge")}<ArrowRight size={18} weight="bold" />
             </Link>
           </div>
         </div>
       </main>
+      <RouteGuide route="problems" />
       <Footer />
     </>
   );

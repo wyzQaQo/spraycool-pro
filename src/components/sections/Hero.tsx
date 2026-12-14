@@ -7,6 +7,7 @@ import SplashCursor from "@/components/effects/SplashCursor";
 import Aurora from "@/components/effects/Aurora";
 
 export default function Hero() {
+  const tu = useTranslations("comp.hero");
   const t = useTranslations();
 
   return (
@@ -83,13 +84,13 @@ export default function Hero() {
           transition={{ delay: 0.8, duration: 0.6 }}
           className="flex flex-wrap items-center justify-center gap-8 mt-4 text-gray-500 text-xs tracking-wide"
         >
-          <span>ISO 9001:2015 Certified</span>
+          <span>{tu("isoCertified")}</span>
           <span className="w-1 h-1 rounded-full bg-gray-600" />
-          <span>CE &amp; RoHS Compliant</span>
+          <span>{tu("ceRohs")}</span>
           <span className="w-1 h-1 rounded-full bg-gray-600" />
-          <span>5-Year Warranty</span>
+          <span>{tu("5YearWarranty")}</span>
           <span className="w-1 h-1 rounded-full bg-gray-600" />
-          <span>24/7 Global Support</span>
+          <span>{tu("247GlobalSupport")}</span>
         </motion.div>
       </div>
 

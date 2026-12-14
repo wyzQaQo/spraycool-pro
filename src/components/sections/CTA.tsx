@@ -7,6 +7,7 @@ import { ArrowRight, PaperPlaneTilt, CheckCircle } from "@phosphor-icons/react";
 import Waves from "@/components/effects/Waves";
 
 export default function CTA() {
+  const tu = useTranslations("comp.cta");
   const t = useTranslations();
   const [submitted, setSubmitted] = useState(false);
 
@@ -54,32 +55,32 @@ export default function CTA() {
           {submitted ? (
             <div className="glass-card-strong rounded-2xl p-12 text-center">
               <CheckCircle size={56} weight="fill" className="text-spray-400 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-2">Inquiry Received</h3>
-              <p className="text-gray-400">Our engineering team will review your requirements and respond within 48 hours with a tailored proposal.</p>
+              <h3 className="text-2xl font-bold text-white mb-2">{tu("inquiryReceived")}</h3>
+              <p className="text-gray-400">{tu("ourEngineeringTeamWill")}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="glass-card-strong rounded-2xl p-8 md:p-10">
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
-                  <input type="text" required className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder="John Smith" />
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{tu("fullName")}</label>
+                  <input type="text" required className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder={tu("johnSmith")} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Company *</label>
-                  <input type="text" required className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder="Your Company Ltd." />
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{tu("company")}</label>
+                  <input type="text" required className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder={tu("yourCompanyLtd")} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{tu("email")}</label>
                   <input type="email" required className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder="you@company.com" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Phone</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">{tu("phone")}</label>
                   <input type="tel" className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all" placeholder="+1 (555) 000-0000" />
                 </div>
               </div>
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Project Details *</label>
-                <textarea required rows={4} className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all resize-none" placeholder="Tell us about your space, climate, and goals..." />
+                <label className="block text-sm font-medium text-gray-300 mb-2">{tu("projectDetails")}</label>
+                <textarea required rows={4} className="w-full px-4 py-3 rounded-xl bg-deep-900 border border-spray-500/20 text-white placeholder-gray-500 focus:outline-none focus:border-spray-500/50 focus:ring-1 focus:ring-spray-500/30 transition-all resize-none" placeholder={tu("tellUsAboutYour")} />
               </div>
               <button type="submit" className="w-full group px-8 py-4 rounded-xl bg-spray-500 text-black font-semibold text-base hover:bg-spray-400 transition-all duration-300 hover:shadow-lg hover:shadow-spray-500/30 inline-flex items-center justify-center gap-2">
                 <PaperPlaneTilt size={20} weight="fill" />

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -6,61 +8,65 @@ import {
   Buildings, ArrowRight, Thermometer, CheckCircle, Clock, Users,
 } from "@phosphor-icons/react/dist/ssr";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: "Commercial & Hospitality Cooling Systems | Hotels, Resorts & Restaurants | 100Cooling",
-    description: "High-pressure outdoor cooling systems for hotels, resorts, restaurants, beach clubs, and theme parks. Keep guests comfortable and extend outdoor seasons. 8-15°C cooling without wetting surfaces.",
-    alternates: {
-      canonical: `/${locale}/applications/commercial-hospitality`,
-      languages: {
-        en: "/en/applications/commercial-hospitality",
-        ar: "/ar/applications/commercial-hospitality",
-        es: "/es/applications/commercial-hospitality",
-        fr: "/fr/applications/commercial-hospitality",
-      },
-    },
-  };
+  // Was a hard-coded English literal, so /ar, /es and /fr served English titles
+  // and descriptions. The copy now lives in the `seo` namespace of each catalog.
+  const { t } = seo(locale);
+  return buildPageMetadata({
+    locale,
+    path: "/applications/commercial-hospitality",
+    title: t.appCommercialTitle,
+    description: t.appCommercialDesc,
+  });
 }
 
-const subApplications = [
+const subApplications_ = (t: any) => [
   {
-    title: "Hotel Cooling Systems",
-    description: "Transform poolside areas, terraces, and outdoor lobbies into comfortable guest spaces. High-pressure misting delivers 8-15°C cooling without wetting furniture or guests.",
-    benefits: ["Extended poolside hours", "Higher guest satisfaction scores", "Increased F&B revenue from outdoor seating"],
+    title: t("hotelCoolingSystems"),
+    description: t("transformPoolsideAreasTerraces"),
+    benefits: [t("extendedPoolsideHours"), t("higherGuestSatisfactionScores"), t("increasedFBRevenue")],
   },
   {
-    title: "Resort Cooling Systems",
-    description: "Create microclimates across sprawling resort properties. From beachfront cabanas to garden walkways, maintain consistent comfort for guests.",
-    benefits: ["Year-round outdoor operation", "Reduced HVAC load on indoor spaces", "Premium guest experience differentiation"],
+    title: t("resortCoolingSystems"),
+    description: t("createMicroclimatesAcrossSprawling"),
+    benefits: [t("yearRoundOutdoorOperation"), t("reducedHvacLoadOn"), t("premiumGuestExperienceDifferentiation")],
   },
   {
-    title: "Restaurant Patio Cooling",
-    description: "Don't let high temperatures drive customers away. Our invisible cooling system keeps patio diners comfortable without any moisture on tables or food.",
-    benefits: ["30-60% increase in outdoor seating revenue", "Zero wet surfaces", "Works in open-air and semi-enclosed patios"],
+    title: t("restaurantPatioCooling"),
+    description: t("donTLetHigh"),
+    benefits: [t("3060IncreaseIn"), t("zeroWetSurfaces"), t("worksInOpenAir")],
   },
   {
-    title: "Beach Club Cooling",
-    description: "Coastal environments combine intense sun with high humidity. Our systems are engineered for saline air and sand exposure while delivering consistent cooling.",
-    benefits: ["Corrosion-resistant stainless steel components", "Salt-air compatible filtration", "All-day guest comfort"],
+    title: t("beachClubCooling"),
+    description: t("coastalEnvironmentsCombineIntense"),
+    benefits: [t("corrosionResistantStainlessSteel"), t("saltAirCompatibleFiltration"), t("allDayGuestComfort")],
   },
   {
-    title: "Theme Park Cooling",
-    description: "Keep visitors cool in queue lines, outdoor theaters, and dining areas. Reduce heat-related complaints and extend peak-season operating hours.",
-    benefits: ["Queue line cooling reduces perceived wait times", "Theater and show venue comfort", "Reduced heat stress on staff"],
+    title: t("themeParkCooling"),
+    description: t("keepVisitorsCoolIn"),
+    benefits: [t("queueLineCoolingReduces"), t("theaterAndShowVenue"), t("reducedHeatStressOn")],
   },
 ];
 
-const stats = [
-  { value: "8-15°C", label: "Temperature Reduction" },
-  { value: "5-15μm", label: "Droplet Size" },
-  { value: "0%", label: "Surface Wetting" },
-  { value: "24/7", label: "Continuous Operation" },
+// Module scope cannot call a hook, so the array is built from `tz` inside the
+// component — the labels rendered in English on /ar, /es and /fr before.
+const stats_ = (t: any) => [
+  { value: "8-15°C", label: t("temperatureReduction") },
+  { value: "5-15μm", label: t("dropletSize") },
+  { value: "0%", label: t("surfaceWetting") },
+  { value: "24/7", label: t("continuousOperation") },
 ];
 
 export default async function CommercialHospitalityPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const tz = await getTranslations({ locale, namespace: "resid2.commercial" });
+  const tc = await getTranslations({ locale, namespace: "pages.applications.commercial" });
+  const tx = await getTranslations({ locale, namespace: "jx.commercial" });
+  const subApplications = subApplications_(tc);
+  const stats = stats_(tz);
   setRequestLocale(locale);
+  const h1 = await getTranslations({ locale, namespace: "applications.h1" });
 
   return (
     <>
@@ -69,38 +75,28 @@ export default async function CommercialHospitalityPage({ params }: { params: Pr
         <div className="max-w-7xl mx-auto px-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-            <Link href="/applications" className="hover:text-spray-400 transition-colors">Applications</Link>
+            <Link href="/applications" className="hover:text-spray-400 transition-colors">{tz("applications")}</Link>
             <ArrowRight size={14} />
-            <span className="text-gray-400">Commercial & Hospitality</span>
+            <span className="text-gray-400">{tz("commercialHospitality")}</span>
           </div>
 
           {/* Hero */}
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-medium tracking-wider mb-6">
-                <Buildings size={14} weight="fill" />
-                COMMERCIAL & HOSPITALITY
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">
-                Keep Guests <span className="text-gradient-spray">Comfortable</span> Even in Extreme Heat
-              </h1>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                High-pressure outdoor cooling systems engineered for hotels, resorts, restaurants, and entertainment venues. Transform outdoor spaces into year-round revenue generators.
-              </p>
+                <Buildings size={14} weight="fill" />{tz("cOMMERCIALHospitality")}</div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("commercial-hospitality")}</h1>
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("highPressureOutdoorCooling")}</p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors"
-                >
-                  Request a Quote
-                  <ArrowRight size={18} weight="bold" />
+                >{tz("requestAQuote")}<ArrowRight size={18} weight="bold" />
                 </Link>
                 <Link
                   href="/products"
                   className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-spray-500/30 text-spray-400 font-medium hover:bg-spray-500/10 transition-colors"
-                >
-                  View Products
-                </Link>
+                >{tx("viewProducts")}</Link>
               </div>
             </div>
 
@@ -122,21 +118,15 @@ export default async function CommercialHospitalityPage({ params }: { params: Pr
                 <Thermometer size={24} className="text-spray-400" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-white mb-2">
-                  Don't Let High Temperatures Drive Customers Away
-                </h2>
-                <p className="text-gray-400 leading-relaxed">
-                  When outdoor temperatures exceed 32°C, restaurant patio occupancy drops by 60%. Hotel poolside F&B revenue plummets. Resort guests retreat indoors. Our high-pressure misting systems create an invisible cooling curtain that reduces perceived temperatures by 8-15°C — without wetting surfaces, furniture, or guests.
-                </p>
+                <h2 className="text-2xl font-bold text-white mb-2">{tx("donTLetHigh")}</h2>
+                <p className="text-gray-400 leading-relaxed">{tx("whenOutdoorTemperaturesExceed")}</p>
               </div>
             </div>
           </div>
 
           {/* Sub-Applications */}
           <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">
-              Solutions by Venue Type
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">{tx("solutionsByVenueType")}</h2>
             <div className="space-y-6">
               {subApplications.map((app, i) => (
                 <div
@@ -166,38 +156,33 @@ export default async function CommercialHospitalityPage({ params }: { params: Pr
           </div>
 
           {/* Why 100Cooling */}
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-8">{tx("whyVenuesChoose100cooling")}</h2>
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             <div className="glass-card rounded-2xl p-6 text-center">
               <Clock size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Rapid Deployment</h3>
-              <p className="text-gray-400 text-sm">Most commercial installations completed in 2-5 days with minimal disruption to operations.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("rapidDeployment")}</h3>
+              <p className="text-gray-400 text-sm">{tx("mostCommercialInstallationsCompleted")}</p>
             </div>
             <div className="glass-card rounded-2xl p-6 text-center">
               <Users size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Invisible Comfort</h3>
-              <p className="text-gray-400 text-sm">5-15 micron droplets flash-evaporate before touching any surface. Guests feel only cool, dry air.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("invisibleComfort")}</h3>
+              <p className="text-gray-400 text-sm">{tx("515MicronDroplets")}</p>
             </div>
             <div className="glass-card rounded-2xl p-6 text-center">
               <CheckCircle size={32} className="text-spray-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-2">Smart Control</h3>
-              <p className="text-gray-400 text-sm">IoT-enabled scheduling, zone control, and weather-responsive automation via mobile app.</p>
+              <h3 className="text-lg font-bold text-white mb-2">{tx("smartControl")}</h3>
+              <p className="text-gray-400 text-sm">{tx("ioTEnabledSchedulingZone")}</p>
             </div>
           </div>
 
           {/* CTA */}
           <div className="text-center glass-card-strong rounded-2xl p-10 md:p-12 border-spray-500/20">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">
-              Ready to Transform Your Outdoor Spaces?
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-              Our engineering team will assess your venue and design a custom cooling system tailored to your climate, layout, and budget.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("readyToTransformYour")}</h2>
+            <p className="text-gray-400 max-w-2xl mx-auto mb-8">{tx("ourEngineeringTeamWill")}</p>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors"
-            >
-              Request a Free Venue Assessment
-              <ArrowRight size={18} weight="bold" />
+            >{tx("requestAFreeVenue")}<ArrowRight size={18} weight="bold" />
             </Link>
           </div>
         </div>

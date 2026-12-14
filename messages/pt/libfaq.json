@@ -1,0 +1,94 @@
+{
+  "residential": {
+    "q1": "Os sistemas de nebulização externa são bons para pátios residenciais?",
+    "a1": "Sim. Os sistemas de nebulização para pátios são uma das soluções de resfriamento externo mais populares. Eles podem ser instalados ao longo de pergolados, coberturas de pátio, cercas e bordas de piscinas. Os sistemas de alta pressão criam espaços de convivência ao ar livre confortáveis, sem molhar móveis, almofadas ou convidados.",
+    "q2": "Posso instalar um sistema de nebulização no meu pergolado?",
+    "a2": "Com certeza. Os pergolados oferecem pontos de montagem ideais para as linhas de nebulização. Os tubos de aço inoxidável podem ser fixados ao longo de vigas e caibros com clipes discretos. Os bicos podem ser posicionados para criar uma cortina de resfriamento uniforme sobre toda a área de estar.",
+    "q3": "Os sistemas de nebulização são seguros para pets e crianças?",
+    "a3": "Sim. Os sistemas utilizam água limpa e filtrada e produzem resfriamento evaporativo seguro. Não há produtos químicos envolvidos no modo básico de resfriamento. A linha de nebulização opera em baixo volume e não representa risco para crianças ou pets.",
+    "q4": "Qual área um sistema de nebulização residencial consegue resfriar?",
+    "a4": "Um sistema residencial típico cobre de 100 a 300 m², dependendo do número de bicos e da capacidade da bomba. Uma configuração padrão de pátio com 20 a 50 bicos resfria efetivamente uma área de estar de 4m x 8m. Quintais maiores podem exigir múltiplas zonas."
+  },
+  "commercial": {
+    "q1": "Como os hotéis resfriam espaços externos no verão?",
+    "a1": "Os hotéis utilizam sistemas de nebulização de alta pressão instalados ao longo de pergolados à beira da piscina, bordas de terraços e áreas de refeições ao ar livre. Os sistemas reduzem as temperaturas em 8-15°C, permitindo que os hóspedes usem os espaços externos com conforto mesmo durante o pico do calor no verão. Controladores inteligentes automatizam a operação com base nas condições climáticas.",
+    "q2": "Os sistemas de nebulização podem ser instalados nos terraços dos hotéis?",
+    "a2": "Sim. Bares e lounges em terraços estão entre as instalações de nebulização mais populares. Os tubos leves de aço inoxidável são montados ao longo de pergolados, estruturas de sombreamento ou fachadas de edifícios. Sensores de vento impedem a operação durante ventos fortes, e o sistema se integra à drenagem existente.",
+    "q3": "Quanto a nebulização externa pode aumentar a receita de um hotel?",
+    "a3": "Estudos mostram que um resfriamento externo eficaz aumenta a receita de alimentação e bebidas (F&B) à beira da piscina em 30-60% e amplia as horas externas utilizáveis em 2 a 4 horas por dia. Hotéis com sistemas de nebulização relatam índices mais altos de satisfação dos hóspedes e um aumento de reservas recorrentes durante os meses de verão.",
+    "q4": "Os sistemas de nebulização externa funcionam em resorts de praia?",
+    "a4": "Sim. Os sistemas de nebulização para resorts de praia utilizam componentes de aço inoxidável 316L resistentes à corrosão, projetados para ambientes com ar salino. A filtração especializada lida com as condições de salinidade, e o sistema resfria efetivamente bordas de piscinas, áreas de cabanas, bares de praia e restaurantes ao ar livre.",
+    "q5": "Os sistemas de nebulização para hotéis são barulhentos?",
+    "a5": "Não. As estações de bomba da 100Cooling são acondicionadas em gabinetes com isolamento acústico, com nível de ruído inferior a 55 dB — mais silencioso do que uma conversa normal. A operação de nebulização em si é praticamente silenciosa, com apenas um leve sibilar dos bicos, que contribui para a atmosfera do ambiente."
+  },
+  "agriculture": {
+    "q1": "Como a nebulização resfria galpões de gado?",
+    "a1": "Bicos de nebulização de alta pressão instalados acima dos animais criam uma névoa fina que evapora no ar, reduzindo a temperatura dos galpões em até 10°C. As microgotículas são pequenas o suficiente para resfriar o ar sem molhar os animais ou a cama, mantendo a higiene e maximizando o conforto.",
+    "q2": "Quanto o estresse térmico reduz a produção de leite?",
+    "a2": "O estresse térmico pode reduzir a produção de leite em 10-20%, diminuir as taxas de concepção em 20-30% e aumentar as taxas de mortalidade. Estudos mostram que sistemas de resfriamento adequados conseguem recuperar 80-90% das perdas de produção de leite relacionadas ao calor, pagando-se em apenas uma temporada de ordenha.",
+    "q3": "Os sistemas de nebulização podem ser usados em estufas?",
+    "a3": "Sim. A nebulização em estufas proporciona controle preciso de temperatura e umidade, reduzindo a temperatura ambiente em até 10°C e adicionando umidade controlada. A automação acionada por sensores mantém as condições ideais de cultivo, reduzindo o estresse térmico nas plantas e diminuindo a pressão de doenças fúngicas.",
+    "q4": "Quanta água a nebulização agrícola consome?",
+    "a4": "A nebulização agrícola usa significativamente menos água do que a irrigação tradicional ou o resfriamento com aspersores — tipicamente 40-60% menos. As gotículas finas maximizam a eficiência do resfriamento evaporativo enquanto minimizam o consumo de água. Os sistemas também podem ser integrados à captação de água da chuva para uma operação sustentável."
+  },
+  "industrial": {
+    "q1": "Como a nebulização suprime a poeira em canteiros de obras?",
+    "a1": "A nebulização de alta pressão cria bilhões de microgotículas que colidem com as partículas de poeira suspensas no ar, aumentando seu peso e fazendo com que se assentem. Esse processo reduz o material particulado em suspensão em até 90%, usando 70-90% menos água do que os métodos tradicionais de supressão por mangueiras.",
+    "q2": "Os sistemas de nebulização atendem aos requisitos de controle de poeira da OSHA?",
+    "a2": "Sim. Os sistemas de supressão de poeira da 100Cooling são projetados para atender ou superar os padrões de material particulado em suspensão da OSHA e da EPA. Nossos sistemas já foram implantados em canteiros de obras, operações de mineração e instalações de movimentação de materiais para alcançar a conformidade regulatória.",
+    "q3": "Os sistemas de nebulização podem resfriar armazéns?",
+    "a3": "Sim. Resfriar grandes espaços de armazéns com ar-condicionado tradicional é impraticável e caro. A nebulização de alta pressão proporciona resfriamento direcionado com 90% menos custo de energia. O resfriamento por zonas concentra-se em postos de trabalho e áreas de alto tráfego, melhorando o conforto e a produtividade dos trabalhadores.",
+    "q4": "Quanto custa operar a supressão industrial de poeira?",
+    "a4": "Muito pouco. Os custos operacionais são basicamente água e eletricidade. Um sistema típico de supressão de poeira usa 8-25 L/min de água e um motor de bomba de 5,5 kW. Em comparação com as multas regulatórias por não conformidade (que podem chegar a centenas de milhares de dólares), os custos operacionais são insignificantes."
+  },
+  "events": {
+    "q1": "Como resfriar locais esportivos ao ar livre?",
+    "a1": "Sistemas permanentes de nebulização são instalados ao longo das áreas de arquibancadas dos estádios, setores VIP e bancos de atletas. Para eventos temporários, torres portáteis de nebulização podem ser instaladas em poucas horas. Os sistemas reduzem a temperatura das áreas de espectadores em 8-15°C, diminuindo as ocorrências médicas relacionadas ao calor.",
+    "q2": "A nebulização pode resfriar campos de golfe?",
+    "a2": "Sim. Sistemas de nebulização são instalados em driving ranges, pátios de clubes e áreas de espectadores de torneios. Eles ampliam as horas de jogo confortáveis durante os meses quentes de verão e melhoram a experiência dos golfistas. Sistemas portáteis também podem ser montados em buracos específicos durante os torneios.",
+    "q3": "Quão rápido os sistemas de nebulização para eventos podem ser montados?",
+    "a3": "Sistemas portáteis de torres de nebulização podem ser instalados em 2 a 4 horas. Eles exigem apenas uma conexão de água padrão e uma tomada elétrica. Para eventos recorrentes, instalações semipermanentes levam de 1 a 2 dias e proporcionam resfriamento consistente e confiável para os participantes."
+  },
+  "mosquito": {
+    "q1": "Como funciona um sistema automático de nebulização contra mosquitos?",
+    "a1": "O sistema injeta repelente botânico ou sintético registrado na EPA na linha de nebulização de alta pressão. O repelente é atomizado em gotículas de 5 a 15 mícrons e distribuído pela área externa, criando uma barreira protetora. O sistema opera com cronograma programável, normalmente pulverizando ao amanhecer e ao anoitecer, quando a atividade dos mosquitos está no auge.",
+    "q2": "Os sistemas de nebulização contra mosquitos são seguros para áreas de alimentos?",
+    "a2": "Sim, quando usados conforme as instruções. As fórmulas botânicas registradas na EPA, à base de piretrina (derivada das flores de crisântemo), são seguras para alimentos e se decompõem rapidamente à luz do sol. Os sistemas 100Cooling usam dosagem controlada, criando barreiras eficazes sem aplicação em excesso.",
+    "q3": "Qual área um sistema de nebulização contra mosquitos consegue cobrir?",
+    "a3": "Um único sistema 100Cooling pode cobrir até 10,000 m² (2.5 acres) com o posicionamento adequado dos bicos. O sistema cria uma barreira protetora de 6 metros de altura ao redor do perímetro, tratando efetivamente áreas de piscina, terraços de refeições, jardins e caminhos.",
+    "q4": "Quanto custa um sistema comercial de nebulização contra mosquitos?",
+    "a4": "Os sistemas comerciais de nebulização contra mosquitos variam de $5,000 para pequenos espaços a $25,000+ para grandes resorts e campos de golfe. O sistema se integra à infraestrutura de resfriamento 100Cooling existente, portanto os sistemas de dupla função (resfriamento + controle de mosquitos) são muito econômicos."
+  },
+  "general": {
+    "q1": "O que é um sistema de nebulização externo?",
+    "a1": "Um sistema de nebulização externo é um sistema de resfriamento que força a água através de bicos de precisão em alta pressão (500-1500 PSI), criando gotículas de água ultrafinas (5-15 mícrons) que evaporam instantaneamente, reduzindo a temperatura ambiente em 8-15°C sem molhar as superfícies.",
+    "q2": "Como funciona um sistema de nebulização de alta pressão?",
+    "a2": "Uma bomba de alta pressão força água filtrada através de bicos de cerâmica a 150 bar (2,175 PSI). Cada bico produz gotículas de 5 a 15 mícrons que evaporam no ar, absorvendo 2,257 kJ de calor por litro de água. Esse processo de resfriamento evaporativo reduz a temperatura percebida em 8-15°C.",
+    "q3": "Um sistema de nebulização vai molhar meu pátio ou meus móveis?",
+    "a3": "Não. Os sistemas profissionais de nebulização de alta pressão produzem gotículas tão pequenas (5-15 mícrons) que evaporam completamente antes de atingir qualquer superfície. Com sistemas bem projetados, móveis, alimentos e convidados permanecem totalmente secos, sentindo apenas o ar fresco.",
+    "q4": "Quanto custa um sistema comercial de nebulização?",
+    "a4": "Os sistemas comerciais de nebulização variam de $15,000 a $50,000+, dependendo da área de cobertura, do número de zonas e da complexidade do sistema de controle. Um sistema típico para pátio de restaurante (200-500 m²) custa entre $15,000 e $25,000. O preço direto da fábrica da 100Cooling elimina as margens dos distribuidores.",
+    "q5": "Quanta água um sistema de nebulização consome?",
+    "a5": "Muito pouca. Um sistema com 200 bicos usa aproximadamente 8 a 25 litros por minuto — menos do que uma mangueira de jardim. Cada bico libera apenas 0,04 a 0,12 litros por minuto. O sistema é muito mais eficiente em termos de água do que o resfriamento ou a irrigação tradicionais por mangueira.",
+    "q6": "Os sistemas de nebulização funcionam em climas úmidos?",
+    "a6": "Sim. Embora a evaporação seja mais lenta em alta umidade, os sistemas modernos de alta pressão ainda proporcionam resfriamento eficaz em climas úmidos como Flórida, Dubai e Sudeste Asiático. Combinar a nebulização com fluxo de ar (ventiladores) melhora significativamente as taxas de evaporação, entregando resfriamento de 5-10°C mesmo com umidade acima de 80%.",
+    "q7": "Quanto tempo leva a instalação de um sistema de nebulização?",
+    "a7": "A maioria das instalações comerciais é concluída em 2 a 5 dias, com interrupção mínima das operações. Pátios de restaurantes e áreas de piscina de hotéis normalmente levam de 2 a 3 dias. Grandes instalações industriais podem levar de 1 a 2 semanas. Kits de tubulação pré-fabricados reduzem significativamente o tempo de instalação.",
+    "q8": "Que manutenção um sistema de nebulização exige?",
+    "a8": "Mínima. A manutenção regular inclui limpar ou substituir os bicos a cada 3 a 6 meses, verificar os filtros de água mensalmente e inspecionar a bomba anualmente. Os sistemas 100Cooling contam com filtração de 5 estágios e bicos de cerâmica antientupimento, que reduzem a frequência de manutenção em comparação com os sistemas concorrentes.",
+    "q9": "Os sistemas de nebulização podem ser automatizados?",
+    "a9": "Sim. Os controladores IoT da 100Cooling permitem agendamento inteligente, controle por zonas, automação responsiva ao clima e gerenciamento remoto por aplicativo móvel. Sensores de temperatura e umidade podem acionar automaticamente os ciclos de nebulização, otimizando o conforto e minimizando o consumo de água e energia.",
+    "q10": "A nebulização de alta pressão é melhor do que a de baixa pressão?",
+    "a10": "Significativamente melhor. Os sistemas de baixa pressão (30-100 PSI) produzem gotículas grandes (50-200 mícrons) que deixam as superfícies molhadas e proporcionam resfriamento mínimo. Os sistemas de alta pressão (1000-1500 PSI) produzem microgotículas (5-15 mícrons) que evaporam no ar, entregando resfriamento evaporativo real, sem molhar absolutamente nenhuma superfície."
+  },
+  "restaurant": {
+    "q1": "Como os restaurantes resfriam pátios externos?",
+    "a1": "Os restaurantes instalam linhas de nebulização de alta pressão ao longo das coberturas de pátios, guarda-sóis e perímetros dos edifícios. A névoa fina evapora em segundos, resfriando o ar em 8-15°C sem afetar alimentos, bebidas ou a disposição das mesas. Muitos restaurantes relatam aumentos de 30-60% na receita das áreas externas após a instalação.",
+    "q2": "Será que a nebulização afeta os alimentos e as bebidas no pátio?",
+    "a2": "Não. A nebulização profissional de alta pressão produz gotículas tão pequenas que evaporam antes de chegar às mesas. Os alimentos permanecem secos, as bebidas não são diluídas e os clientes sentem apenas um agradável efeito de resfriamento. É por isso que restaurantes do mundo inteiro confiam na nebulização de alta pressão para áreas de refeições ao ar livre.",
+    "q3": "Os sistemas de nebulização podem aumentar a capacidade de assentos do restaurante?",
+    "a3": "Sim. Resfriar os espaços externos permite que os restaurantes utilizem pátios, terraços e coberturas durante os meses quentes, quando de outra forma seriam desconfortáveis demais. Isso efetivamente aumenta a capacidade total de assentos em 40-60% nos horários de pico das refeições no verão.",
+    "q4": "Qual é o ROI de um sistema de nebulização para pátio de restaurante?",
+    "a4": "A maioria dos restaurantes recupera o investimento em 6 a 12 meses por meio do aumento da receita das áreas externas. Um sistema típico custa entre $15,000 e $25,000 e gera de $500 a $1,500+ em receita diária adicional durante os meses de verão, ao permitir refeições ao ar livre com conforto."
+  }
+}
