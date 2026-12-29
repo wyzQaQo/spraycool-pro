@@ -9,8 +9,10 @@ import {
   Barn,
   Factory,
   Trophy,
+  Cpu,
   ArrowRight,
 } from "@phosphor-icons/react";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import BlurText from "@/components/effects/BlurText";
 
@@ -57,11 +59,51 @@ const applicationCategories_ = (t: any) => [
   },
 ];
 
+const DC_CARD: Record<string, { title: string; description: string; items: string[] }> = {
+  en: {
+    title: "Data Center Chiller Pre-Cooling",
+    description: "70–100 bar adiabatic fogging skids and RO water skids cutting chiller power 15–28% with 0 Pa winter airflow drop.",
+    items: ["Air-Cooled Chillers", "Dry Coolers", "BACnet / Modbus", "RO < 15 µS/cm"],
+  },
+  ar: {
+    title: "التبريد المسبق لمبردات مراكز البيانات",
+    description: "وحدات رذاذ أديباتي 70–100 بار وتناضح عكسي RO لخفض استهلاك طاقة المبردات 15–28% دون فقد ضغط هوائي.",
+    items: ["مبردات بالهواء", "المبردات الجافة", "BACnet / Modbus", "مياه RO"],
+  },
+  es: {
+    title: "Pre-Enfriamiento Data Center",
+    description: "Skids adiabáticos de 70–100 bar y ósmosis RO que reducen el consumo pico de chillers en 15–28 % con 0 Pa en invierno.",
+    items: ["Chillers de Aire", "Dry Coolers", "BACnet / Modbus", "RO < 15 µS/cm"],
+  },
+  fr: {
+    title: "Pré-Refroidissement Data Center",
+    description: "Skids adiabatiques 70–100 bar et osmose RO réduisant la puissance des chillers de 15–28\u202f% sans perte de charge hivernale.",
+    items: ["Chillers à Air", "Dry Coolers", "BACnet / Modbus", "RO < 15 µS/cm"],
+  },
+  pt: {
+    title: "Pré-Resfriamento Data Center",
+    description: "Skids adiabáticos 70–100 bar e osmose RO que reduzem o consumo de pico dos chillers em 15–28% com 0 Pa no inverno.",
+    items: ["Chillers a Ar", "Dry Coolers", "BACnet / Modbus", "RO < 15 µS/cm"],
+  },
+};
+
 export default function ApplicationsPreview() {
   const tu = useTranslations("comp.applicationsPreview");
-  const applicationCategories = applicationCategories_(tu);
+  const locale = useLocale();
+  const dc = DC_CARD[locale] ?? DC_CARD.en;
+  const applicationCategories = [
+    {
+      title: dc.title,
+      description: dc.description,
+      icon: <Cpu size={28} weight="duotone" />,
+      href: "/products/datacenter-precooling",
+      items: dc.items,
+      color: "spray",
+    },
+    ...applicationCategories_(tu),
+  ];
   return (
-    <section id="applications" className="relative py-28 md:py-36 overflow-hidden">
+    <section id="applications" className="relative py-28 md:py-36 overflow-hidden section-auto-vis">
       <div className="absolute inset-0 bg-deep-950" />
       <div className="absolute inset-0 grid-pattern opacity-30" />
 
@@ -92,7 +134,7 @@ export default function ApplicationsPreview() {
             >
               <Link
                 href={cat.href}
-                className="group block glass-card-strong rounded-2xl p-6 md:p-7 h-full border-spray-500/10 hover:border-spray-500/30 transition-all duration-500"
+                className="group block glass-card-strong card-cq rounded-2xl p-6 md:p-7 h-full border-spray-500/10 hover:border-spray-500/30 transition-all duration-500"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className={`w-12 h-12 rounded-xl bg-${cat.color}-500/10 border border-${cat.color}-500/20 flex items-center justify-center text-${cat.color}-400`}>

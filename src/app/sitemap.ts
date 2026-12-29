@@ -1,4 +1,5 @@
 import { products } from "@/lib/products";
+import { industries } from "@/lib/industries";
 import { SITE_URL } from "@/lib/schema";
 import type { MetadataRoute } from "next";
 
@@ -12,12 +13,12 @@ const blogSlugs = [
   "factory-floor-cooling-productivity",
   "how-to-choose-misting-system",
   "misting-system-cost-breakdown",
-  // New SEO pages
   "how-misting-systems-work",
   "restaurant-outdoor-cooling-guide",
 ];
 
 const productCategories = [
+  "datacenter-precooling",
   "complete-systems",
   "pump-stations",
   "nozzles-accessories",
@@ -57,8 +58,8 @@ const staticPaths = [
 ];
 
 /**
- * hreflang map for one path: every locale plus x-default pointing at English.
- * Values are absolute so they match the `url` field of each entry.
+ * Bidirectional hreflang map for one path: every supported overseas locale plus
+ * x-default pointing at the English canonical URL (strictly no zh).
  */
 function languagesFor(path: string): Record<string, string> {
   const languages: Record<string, string> = {};
@@ -72,7 +73,6 @@ function languagesFor(path: string): Record<string, string> {
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const now = new Date();
-
   const entries: MetadataRoute.Sitemap = [];
 
   const add = (
@@ -92,22 +92,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   };
 
-  // Static pages × locales
   for (const page of staticPaths) {
     add(page.path, page.changeFrequency, page.priority);
   }
 
-  // Product detail pages × locales
   for (const p of products) {
-    add(`/products/${p.slug}`, "monthly", 0.7);
+    add(`/products/${p.slug}`, "monthly", p.category === "datacenter-precooling" ? 0.85 : 0.7);
   }
 
-  // Product category pages × locales
   for (const cat of productCategories) {
-    add(`/products/${cat}`, "monthly", 0.6);
+    add(`/products/${cat}`, "monthly", cat === "datacenter-precooling" ? 0.85 : 0.6);
   }
 
-  // Blog pages × locales
+  for (const ind of industries) {
+    add(`/industries/${ind.slug}`, "monthly", 0.65);
+  }
+
   for (const slug of blogSlugs) {
     add(`/blog/${slug}`, "monthly", 0.6);
   }

@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-03-15",
     readTime: "8 min read",
     tags: ["evaporative cooling", "micron droplets", "high-pressure misting", "thermal dynamics", "cooling science"],
-    imagePlaceholder: "/images/blog/misting-science-diagram.jpg",
+    imagePlaceholder: "/images/blog/misting-science-diagram.webp",
     content: `## The Physics of Flash Evaporation
 
 At the core of every 100Cooling high-pressure misting system is a fundamental thermodynamic process known as **flash evaporation**. When water is forced through precision-machined nozzles at pressures exceeding 1000 psi, it atomizes into billions of microscopic droplets — typically measuring between 5 and 15 microns in diameter. At this scale, the surface-area-to-volume ratio is so extreme that the droplets evaporate almost instantly upon contact with warm air.
@@ -76,7 +76,7 @@ Understanding the science behind high-pressure misting is the first step toward 
     date: "2026-04-02",
     readTime: "7 min read",
     tags: ["misting comparison", "high-pressure", "low-pressure", "cooling efficiency", "droplet analysis"],
-    imagePlaceholder: "/images/blog/pressure-comparison-chart.jpg",
+    imagePlaceholder: "/images/blog/pressure-comparison-chart.webp",
     content: `## The Defining Difference: Pressure and Droplet Formation
 
 The distinction between high-pressure and low-pressure misting is not merely a matter of pump rating — it fundamentally determines the physics of droplet formation and the quality of the cooling experience. Below, we break down the key technical parameters that separate these two categories of equipment.
@@ -152,7 +152,7 @@ For commercial and hospitality applications where the customer experience is par
     date: "2026-05-10",
     readTime: "9 min read",
     tags: ["restaurant cooling", "patio misting", "hospitality", "outdoor dining", "ROI"],
-    imagePlaceholder: "/images/blog/restaurant-patio-misting.jpg",
+    imagePlaceholder: "/images/blog/restaurant-patio-misting.webp",
     content: `## The Outdoor Dining Opportunity
 
 Outdoor dining is no longer a seasonal luxury — it is a revenue-critical component of the modern restaurant business model. According to the National Restaurant Association, restaurants that offer outdoor seating see an average **22% increase in total covers** during warm-weather months. However, the challenge is straightforward: patrons will not dine outdoors when temperatures exceed 85–90°F without adequate cooling.
@@ -238,7 +238,7 @@ Our hospitality-focused systems include several features specifically designed f
     date: "2026-04-20",
     readTime: "8 min read",
     tags: ["factory cooling", "productivity", "heat stress", "industrial misting", "worker safety"],
-    imagePlaceholder: "/images/blog/factory-misting-system.jpg",
+    imagePlaceholder: "/images/blog/factory-misting-system.webp",
     content: `## The Hidden Cost of Heat Stress in Manufacturing
 
 Heat stress is one of the most underestimated costs in industrial operations. Unlike machine downtime or raw material waste — which are tracked meticulously — the productivity drain from excessive ambient temperatures accumulates silently. Research from the National Institute for Occupational Safety and Health (NIOSH) and the Occupational Safety and Health Administration (OSHA) has quantified the impact with sobering precision.
@@ -323,7 +323,7 @@ Contact our industrial solutions team for a complimentary heat-stress audit and 
     date: "2026-05-28",
     readTime: "10 min read",
     tags: ["buying guide", "misting system selection", "pump sizing", "nozzle calculation", "procurement"],
-    imagePlaceholder: "/images/blog/misting-system-selection.jpg",
+    imagePlaceholder: "/images/blog/misting-system-selection.webp",
     content: `## The Five-Part Decision Framework
 
 Selecting the right misting system for a commercial or industrial application is a multi-variable engineering decision. 100Cooling uses a standardized five-part evaluation framework that ensures every system is correctly sized, specified, and budgeted before installation begins.
@@ -422,7 +422,7 @@ Submit this information through our [System Sizing Request](/contact) form and a
     date: "2026-06-01",
     readTime: "7 min read",
     tags: ["cost breakdown", "misting budget", "pump cost", "installation pricing", "commercial misting"],
-    imagePlaceholder: "/images/blog/cost-breakdown-infographic.jpg",
+    imagePlaceholder: "/images/blog/cost-breakdown-infographic.webp",
     content: `## Transparent Pricing for Informed Decisions
 
 One of the most frequent requests from prospective buyers is a clear, line-item cost breakdown for a commercial misting system. Unlike consumer-grade products with simple online pricing, commercial misting systems involve multiple interdependent components whose costs vary based on scale, environment, and application requirements.

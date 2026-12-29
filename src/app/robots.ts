@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 
 /**
- * AI crawlers are named explicitly rather than left to the `*` group.
- * Several answer engines only honour an explicit group, and a wildcard-only
- * file is ambiguous when a CDN injects its own content-signals block.
+ * Explicit AI search & citation crawlers alongside wildcard rules.
+ * Aligns with everyinfra/seo-skills market guidance (including Mistral Vibe search/user bots).
  */
 const AI_CRAWLERS = [
   "GPTBot",
@@ -14,11 +13,12 @@ const AI_CRAWLERS = [
   "Claude-SearchBot",
   "PerplexityBot",
   "Perplexity-User",
+  "MistralAI-User",
+  "MistralAI-Index",
   "Google-Extended",
   "Applebot-Extended",
   "CCBot",
   "meta-externalagent",
-  "Bytespider",
   "Amazonbot",
 ];
 

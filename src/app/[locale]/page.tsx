@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
+import { getProducts } from "@/lib/data";
+import { setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
+import DataCenterShowcase from "@/components/sections/DataCenterShowcase";
 import ApplicationsPreview from "@/components/sections/ApplicationsPreview";
 import ProblemsPreview from "@/components/sections/ProblemsPreview";
 import Technology from "@/components/sections/Technology";
@@ -23,11 +26,20 @@ export async function generateMetadata({
   });
 }
 
-export default function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const products = await getProducts(locale);
+
   return (
     <>
       <Navbar />
       <Hero />
+      <DataCenterShowcase products={products} />
       <ApplicationsPreview />
       <ProblemsPreview />
       <Technology />
