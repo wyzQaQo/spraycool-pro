@@ -33,6 +33,7 @@ export async function generateMetadata({
 
 /** First substantive paragraph of the markdown body, trimmed to a sentence. */
 function openingParagraph(content: string): string {
+  content = content.replace(/<InlineProductLink[^>]*\/>/g, "");
   const para = content
     .split("\n\n")
     .map((b) => b.replace(/^#+\s*/, "").replace(/\*\*/g, "").trim())

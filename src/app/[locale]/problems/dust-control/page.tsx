@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { CloudFog, ArrowRight, CheckCircle, Factory } from "@phosphor-icons/react/dist/ssr";
@@ -50,9 +51,9 @@ export default async function DustControlPage({ params }: { params: Promise<{ lo
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("dust-control")}</h1>
 
-          <p className="text-gray-400 text-lg leading-relaxed mb-6">{tx("airborneSilicaAndParticulate")}</p>
+          <p className="text-gray-400 text-lg leading-relaxed mb-6">{tx("airborneSilicaAndParticulate")}<ProductTail picks={["mg-industrial-complete", "mg-pro-1500"]} /></p>
           {locale === "en" && (
-            <p className="text-gray-400 leading-relaxed mb-10">For <strong className="text-white">dust control for the transportation industry</strong>, the same high-pressure misting approach can be evaluated around material handling, bulk storage and transfer points. <Link href="/applications/industrial" className="text-spray-400 hover:text-spray-300">See industrial dust suppression applications</Link> or <Link href="/contact" className="text-spray-400 hover:text-spray-300">send the site details for an assessment</Link>.</p>
+            <p className="text-gray-400 leading-relaxed mb-10">For <strong className="text-white">dust control for the transportation industry</strong>, the same high-pressure misting approach can be evaluated around material handling, bulk storage and transfer points. <Link href="/applications/industrial" className="text-spray-400 hover:text-spray-300">See industrial dust suppression applications</Link> or <Link href="/contact" className="text-spray-400 hover:text-spray-300">send the site details for an assessment</Link>.<ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
           )}
 
           <div className="glass-card rounded-2xl p-6 md:p-8 border-amber-500/10 mb-10">
@@ -75,7 +76,7 @@ export default async function DustControlPage({ params }: { params: Promise<{ lo
 
           <div className="glass-card-strong rounded-2xl p-6 md:p-8 border-spray-500/20 mb-10">
             <h2 className="text-2xl font-bold text-white mb-4">{tx("the100coolingSolution")}</h2>
-            <p className="text-gray-400 leading-relaxed mb-6">{tx("highPressureMistingCreates")}</p>
+            <p className="text-gray-400 leading-relaxed mb-6">{tx("highPressureMistingCreates")}<ProductTail picks={["mg-industrial-complete", "mg-nozzle-c150"]} lead="start" /></p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
                 tc("upTo90Dust"),

@@ -15,6 +15,7 @@ import BlurText from "@/components/effects/BlurText";
 import CountUp from "@/components/effects/CountUp";
 import Aurora from "@/components/effects/Aurora";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 
 export default function AboutPage() {
@@ -45,7 +46,7 @@ export default function AboutPage() {
               duration={0.6}
             />
             <p className="text-gray-400 text-lg leading-relaxed">
-              {t("about.subtitle")}
+              {t("about.subtitle")}<ProductTail picks={["mg-mist-pro-x200", "mg-industrial-complete"]} />
             </p>
           </div>
         </div>
@@ -93,7 +94,7 @@ export default function AboutPage() {
               <span className="text-spray-400 text-xs font-mono tracking-widest mb-3 block">{tx("oURStory")}</span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{tx("fromEngineeringWorkshopTo")}</h2>
               <div className="space-y-4 text-gray-400 leading-relaxed">
-                <p>{tx("100CoolingStartedIn2012")}</p>
+                <p>{tx("100CoolingStartedIn2012")}<ProductTail picks={["mg-iot-hub", "mg-nozzle-c150"]} lead="specify" /></p>
                 <p>{tx("theSolutionWasnT")}</p>
                 <p>{tz("todayOurSystemsCool")}</p>
               </div>

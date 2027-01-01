@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 
 const certs_ = (t: any) => [
@@ -32,7 +33,8 @@ export default function CertificatesPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <BlurText as="h1" text={t("certificates.title")} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4" duration={0.5} />
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("certificates.subtitle")}</p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("certificates.subtitle")}<ProductTail picks={["mg-mist-pro-x200", "mg-industrial-complete"]} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={["mg-pro-1500", "mg-nozzle-c150"]} lead="start" /></p>
           </div>
 
           <h2 className="sr-only">{tx("certificationList")}</h2>

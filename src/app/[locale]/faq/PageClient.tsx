@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import { FAQSchema } from "@/lib/schema";
 import { useTranslations, useMessages } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 
 export default function FAQPage() {
@@ -36,6 +37,8 @@ export default function FAQPage() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
             <BlurText as="h1" text={t("faq.title")} className="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-4" duration={0.5} />
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto mt-2">{t("faq.intro")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
           </div>
 
           {/* The page had an H1 and no H2 at all, so the outline was one level

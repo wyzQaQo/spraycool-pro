@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import RouteGuide from "@/components/sections/RouteGuide";
+import ProductTail from "@/components/seo/ProductTail";
 import type { Product } from "@/lib/products";
 
 interface CategoryPageProps {
@@ -27,6 +28,16 @@ export default function CategoryPage({
 }: CategoryPageProps) {
   const tu = useTranslations("comp.categoryPage");
   const filtered = products.filter((p) => p.category === category);
+  // Real product pages linked from paragraph 1 (subtitle) and paragraph 2
+  // (added line below it). Picks stay inside the real 9-product catalogue.
+  const CATEGORY_PICKS: Record<string, { p1: string[]; p2: string[] }> = {
+    "pump-station": { p1: ["mg-pro-1500"], p2: ["mg-mist-pro-x200", "mg-nozzle-c150"] },
+    "misting-system": { p1: ["mg-mist-pro-x200", "mg-industrial-complete"], p2: ["mg-pro-1500", "mg-iot-hub"] },
+    "control": { p1: ["mg-iot-hub"], p2: ["mg-mist-pro-x200", "mg-pro-1500"] },
+    "accessories": { p1: ["mg-nozzle-c150", "mg-repellent-kit"], p2: ["mg-mist-pro-x200", "mg-iot-hub"] },
+    "datacenter-precooling": { p1: ["mg-dc-adiabatic-700", "mg-dc-coil-manifold-316", "mg-dc-ro-demin-400"], p2: ["mg-dc-adiabatic-700", "mg-dc-ro-demin-400"] },
+  };
+  const picks = CATEGORY_PICKS[category] ?? { p1: ["mg-mist-pro-x200"], p2: ["mg-pro-1500"] };
   return (
     <>
       <Navbar />
@@ -40,7 +51,8 @@ export default function CategoryPage({
               className="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-4"
               duration={0.5}
             />
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{subtitle}</p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{subtitle}<ProductTail picks={picks.p1} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={picks.p2} lead="start" /></p>
           </div>
           <h2 className="sr-only">{tu("productsInThisCategory")}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

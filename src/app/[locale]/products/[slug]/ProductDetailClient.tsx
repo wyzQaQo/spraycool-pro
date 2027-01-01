@@ -24,6 +24,21 @@ import {
 } from "@/components/geo/GeoBlocks";
 import type { Product } from "@/lib/products";
 import { useLocale, useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
+
+// Related real product pages linked from the first two paragraphs of each
+// product detail page (never the page itself).
+const PRODUCT_LINK_PICKS: Record<string, string[]> = {
+  "mg-pro-1500": ["mg-mist-pro-x200", "mg-nozzle-c150"],
+  "mg-mist-pro-x200": ["mg-pro-1500", "mg-nozzle-c150"],
+  "mg-nozzle-c150": ["mg-mist-pro-x200", "mg-pro-1500"],
+  "mg-iot-hub": ["mg-mist-pro-x200", "mg-pro-1500"],
+  "mg-repellent-kit": ["mg-mist-pro-x200", "mg-iot-hub"],
+  "mg-industrial-complete": ["mg-pro-1500", "mg-nozzle-c150"],
+  "mg-dc-adiabatic-700": ["mg-dc-coil-manifold-316", "mg-dc-ro-demin-400"],
+  "mg-dc-coil-manifold-316": ["mg-dc-adiabatic-700", "mg-dc-ro-demin-400"],
+  "mg-dc-ro-demin-400": ["mg-dc-adiabatic-700", "mg-dc-coil-manifold-316"],
+};
 
 const blogPosts = [
   { slug: "how-high-pressure-misting-works", title: "How High-Pressure Misting Works", category: "technical" },
@@ -219,15 +234,15 @@ export default function ProductDetailClient({
               <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 leading-tight">
                 {product.name}
               </h1>
-              <p className="text-spray-400 text-lg mb-5">{product.tagline}</p>
+              <p className="text-spray-400 text-lg mb-5">{product.tagline}<ProductTail picks={PRODUCT_LINK_PICKS[product.slug] ?? []} /></p>
 
               {product.answer_lead ? (
                 <div className="mb-6">
-                  <GeoAnswerLead>{product.answer_lead}</GeoAnswerLead>
+                  <GeoAnswerLead>{product.answer_lead}<ProductTail picks={PRODUCT_LINK_PICKS[product.slug] ?? []} lead="start" /></GeoAnswerLead>
                 </div>
               ) : null}
 
-              <p className="text-gray-400 leading-relaxed mb-8">{product.description}</p>
+              <p className="text-gray-400 leading-relaxed mb-8">{product.description}<ProductTail picks={PRODUCT_LINK_PICKS[product.slug] ?? []} lead="specify" /></p>
 
               <div className="grid grid-cols-3 gap-4 mb-8">
                 <div className="glass-card rounded-xl p-4 text-center">

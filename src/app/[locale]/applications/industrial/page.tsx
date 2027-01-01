@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -105,7 +106,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 text-amber-400 text-xs font-medium tracking-wider mb-6">
                   <Factory size={14} weight="fill" />{tx("iNDUSTRIALDustSuppression")}</div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6 leading-tight">{h1("industrial")}</h1>
-                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">{tx("industrialGradeDustSuppression")}</p>
+                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">{tx("industrialGradeDustSuppression")}<ProductTail picks={["mg-industrial-complete", "mg-pro-1500"]} /></p>
                 <div className="flex flex-wrap gap-4">
                   <Magnet magnetStrength={4}>
                     <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tz("requestAQuote")}<ArrowRight size={18} weight="bold" />
@@ -173,7 +174,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
               <Wrench size={14} />{tx("sYSTEMOverview")}</div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("intelligentHighPressureSpray")}</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">{tx("integratedHostUnitWith")}</p>
+            <p className="text-gray-400 max-w-2xl mx-auto">{tx("integratedHostUnitWith")}<ProductTail picks={["mg-iot-hub", "mg-nozzle-c150"]} lead="start" /></p>
           </FadeContent>
 
           <div className="grid lg:grid-cols-2 gap-8 items-center">

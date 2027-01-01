@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Thermometer, ArrowRight, CheckCircle, Buildings, House, Storefront } from "@phosphor-icons/react/dist/ssr";
@@ -50,9 +51,9 @@ export default async function HighTempPage({ params }: { params: Promise<{ local
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("high-outdoor-temperature")}</h1>
 
-          <p className="text-gray-400 text-lg leading-relaxed mb-6">{tx("whenOutdoorTemperaturesExceed")}</p>
+          <p className="text-gray-400 text-lg leading-relaxed mb-6">{tx("whenOutdoorTemperaturesExceed")}<ProductTail picks={["mg-mist-pro-x200", "mg-iot-hub"]} /></p>
           {locale === "en" && (
-            <p className="text-gray-400 leading-relaxed mb-10">If you are comparing <strong className="text-white">how to make a patio feel cooler</strong>, start with the space, climate, wind exposure and operating goal rather than a one-size-fits-all device. Our <Link href="/applications/commercial-hospitality" className="text-spray-400 hover:text-spray-300">hospitality cooling applications</Link> and <Link href="/products/complete-systems" className="text-spray-400 hover:text-spray-300">complete misting systems</Link> show the main design paths.</p>
+            <p className="text-gray-400 leading-relaxed mb-10">If you are comparing <strong className="text-white">how to make a patio feel cooler</strong>, start with the space, climate, wind exposure and operating goal rather than a one-size-fits-all device. Our <Link href="/applications/commercial-hospitality" className="text-spray-400 hover:text-spray-300">hospitality cooling applications</Link> and <Link href="/products/complete-systems" className="text-spray-400 hover:text-spray-300">complete misting systems</Link> show the main design paths.<ProductTail picks={["mg-mist-pro-x200", "mg-iot-hub"]} lead="start" /></p>
           )}
 
           {/* The Problem */}
@@ -77,7 +78,7 @@ export default async function HighTempPage({ params }: { params: Promise<{ local
           {/* The Solution */}
           <div className="glass-card-strong rounded-2xl p-6 md:p-8 border-spray-500/20 mb-10">
             <h2 className="text-2xl font-bold text-white mb-4">{tx("the100coolingSolution")}</h2>
-            <p className="text-gray-400 leading-relaxed mb-6">{tx("our150BarHigh")}</p>
+            <p className="text-gray-400 leading-relaxed mb-6">{tx("our150BarHigh")}<ProductTail picks={["mg-pro-1500", "mg-nozzle-c150"]} lead="start" /></p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
                 tc("815CInstant"),

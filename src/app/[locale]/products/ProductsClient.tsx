@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import type { Product } from "@/lib/products";
 import Aurora from "@/components/effects/Aurora";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 function ProductCard({
   product,
@@ -103,7 +104,8 @@ export default function ProductsClient({
           >
             {t("products.title")}
           </motion.h1>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">{t("products.subtitle")}</p>
+          <p className="text-gray-400 text-lg max-w-xl mx-auto">{t("products.subtitle")}<ProductTail picks={["mg-pro-1500", "mg-mist-pro-x200"]} /></p>
+            <p className="text-gray-400 text-base max-w-xl mx-auto mt-3"><ProductTail picks={["mg-iot-hub", "mg-nozzle-c150"]} lead="start" /></p>
         </div>
       </section>
 

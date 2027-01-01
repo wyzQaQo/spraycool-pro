@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 export default function ContactPage() {
   const tz = useTranslations("resid2.contact");
@@ -69,7 +70,8 @@ export default function ContactPage() {
               className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4"
               duration={0.5}
             />
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("contact.subtitle")}</p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("contact.subtitle")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">

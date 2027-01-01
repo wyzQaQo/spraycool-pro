@@ -4,6 +4,7 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Cpu, Drop, Gauge, ShieldCheck } from "@phosphor-icons/react";
 import type { Product } from "@/lib/products";
+import ProductTail from "@/components/seo/ProductTail";
 
 const SECTION_COPY: Record<
   string,
@@ -114,6 +115,7 @@ export default function DataCenterShowcase({ products }: { products: Product[] }
             </h2>
             <p className="text-gray-400 text-base md:text-lg leading-relaxed">
               {copy.sub}
+              <ProductTail picks={["mg-dc-adiabatic-700", "mg-dc-coil-manifold-316", "mg-dc-ro-demin-400"]} />
             </p>
           </div>
 
