@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100Cooling logo">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0fc0d2"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-<rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g)"/><g transform="translate(0,0)"><g fill="#fff"><path d="M24 16h16v8H24z"/><circle cx="32" cy="34" r="3"/><circle cx="22" cy="42" r="2.5"/><circle cx="42" cy="42" r="2.5"/><circle cx="32" cy="48" r="2.5"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100mist High Pressure Misting Logo">
+  <polygon points="16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16" fill="#083344" stroke="#06B6D4" stroke-width="2.6"/>
+  <rect x="26" y="11" width="12" height="10" rx="1.5" fill="#CBD5E1"/>
+  <polygon points="24,21 40,21 36,28 28,28" fill="#22D3EE"/>
+  <path d="M32 32 L16 49 M32 32 L25 51 M32 32 L32 52 M32 32 L39 51 M32 32 L48 49" stroke="#67E8F9" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5.5"/>
+  <circle cx="32" cy="33" r="3" fill="#FFFFFF"/>
+</svg>
