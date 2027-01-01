@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
@@ -113,7 +114,7 @@ export default async function RestaurantCoolingGuidePage({
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-medium tracking-wider mb-6">
             <Storefront size={14} weight="fill" />{tx("rESTAURANTBarCooling")}</div>
 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("restaurant-outdoor-cooling-guide")}</h1>
-          <p className="text-gray-400 text-lg leading-relaxed mb-10 max-w-3xl">{tx("whenTemperaturesExceed32")}</p>
+          <p className="text-gray-400 text-lg leading-relaxed mb-10 max-w-3xl">{tx("whenTemperaturesExceed32")}<ProductTail picks={["mg-mist-pro-x200", "mg-iot-hub"]} /></p>
 
           {/* Revenue Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
@@ -129,7 +130,7 @@ export default async function RestaurantCoolingGuidePage({
           <section className="mb-16">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tighter text-white mb-6">{tx("the50000Problem")}</h2>
             <div className="glass-card rounded-2xl p-6 md:p-8 border-spray-500/10 mb-6">
-              <p className="text-gray-400 leading-relaxed mb-4">{tx("outdoorDiningIsThe")}</p>
+              <p className="text-gray-400 leading-relaxed mb-4">{tx("outdoorDiningIsThe")}<ProductTail picks={["mg-mist-pro-x200"]} lead="start" /></p>
               <p className="text-gray-400 leading-relaxed mb-4">
                 <strong className="text-white">{tx("theDataIsStark")}</strong>{tx("forEvery1C")}</p>
               <p className="text-gray-400 leading-relaxed">{tx("fansHelpButOnly")}</p>

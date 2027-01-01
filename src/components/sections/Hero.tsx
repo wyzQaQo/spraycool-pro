@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Play } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 import SplashCursor from "@/components/effects/SplashCursor";
 import Aurora from "@/components/effects/Aurora";
 
@@ -54,6 +55,7 @@ export default function Hero() {
           className="text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed"
         >
           {t("hero.subtitle")}
+          <ProductTail picks={["mg-mist-pro-x200", "mg-industrial-complete"]} />
         </motion.p>
 
         <motion.div

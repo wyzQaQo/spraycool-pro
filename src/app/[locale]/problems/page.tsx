@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import {
   Thermometer, Bug, CloudFog, Cow, Plant, ArrowRight,
 } from "@phosphor-icons/react/dist/ssr";
+import ProductTail from "@/components/seo/ProductTail";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -80,7 +81,8 @@ export default async function ProblemsPage({ params }: { params: Promise<{ local
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4">{h1("hub")}</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{tx("mostCustomersDonT")}</p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{tx("mostCustomersDonT")}<ProductTail picks={["mg-repellent-kit", "mg-mist-pro-x200"]} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

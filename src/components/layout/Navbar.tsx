@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { List, X, Drop, Globe, CaretDown } from "@phosphor-icons/react";
-import { locales, localeNames, type Locale } from "@/i18n/config";
+import { locales, localeNames } from "@/i18n/config";
 
 interface DropdownItem {
   label: string;
@@ -18,6 +18,29 @@ interface NavItem {
   href?: string;
   dropdown?: DropdownItem[];
 }
+
+const DC_NAV_COPY: Record<string, { label: string; description: string }> = {
+  en: {
+    label: "Data Center Chiller Pre-Cooling",
+    description: "Adiabatic high-pressure fogging skids & RO demin",
+  },
+  ar: {
+    label: "التبريد المسبق لمبردات مراكز البيانات",
+    description: "وحدات الرذاذ الأديباتي عالي الضغط ونظام RO",
+  },
+  es: {
+    label: "Pre-Enfriamiento Chillers Data Center",
+    description: "Skids adiabáticos de alta presión y RO",
+  },
+  fr: {
+    label: "Pré-Refroidissement Chillers Data Center",
+    description: "Skids adiabatiques haute pression et RO",
+  },
+  pt: {
+    label: "Pré-Resfriamento Chillers Data Center",
+    description: "Skids adiabáticos alta pressão e osmose RO",
+  },
+};
 
 export default function Navbar() {
   const tu = useTranslations("comp.navbar");
@@ -32,9 +55,11 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const dcNav = DC_NAV_COPY[locale] ?? DC_NAV_COPY.en;
 
   const applicationsDropdown: DropdownItem[] = [
     { label: t("navDropdown.applications.commercial"), href: "/applications/commercial-hospitality", description: tu("hotelsResortsRestaurantsBeach") },
@@ -53,6 +78,7 @@ export default function Navbar() {
   ];
 
   const productsDropdown: DropdownItem[] = [
+    { label: dcNav.label, href: "/products/datacenter-precooling", description: dcNav.description },
     { label: t("navDropdown.products.complete"), href: "/products/complete-systems", description: tu("allInOneCooling") },
     { label: t("navDropdown.products.pumps"), href: "/products/pump-stations", description: tu("highPressurePumpStations") },
     { label: t("navDropdown.products.nozzles"), href: "/products/nozzles-accessories", description: tu("ceramicNozzlesFittings") },
@@ -87,15 +113,22 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrolled
-            ? "bg-deep-950/80 backdrop-blur-xl border-b border-spray-500/10 shadow-lg shadow-spray-500/5"
+            ? "bg-deep-950/85 backdrop-blur-xl border-b border-spray-500/10 shadow-lg shadow-spray-500/5"
             : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group"><img src="/logo.svg" alt="Site logo" width={28} height={28} style={{width:28,height:28,marginRight:8,borderRadius:6}} data-site-logo />
-            
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <img
+              src="/logo.svg"
+              alt="100Cooling 100mist.com industrial misting systems logo"
+              width={28}
+              height={28}
+              style={{ width: 28, height: 28, borderRadius: 6 }}
+              data-site-logo
+            />
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-spray-500 to-spray-600 flex items-center justify-center group-hover:shadow-lg group-hover:shadow-spray-500/30 transition-shadow duration-300">
-              <Drop size={20} weight="fill" className="text-white" />
+              <Drop size={20} weight="fill" className="text-white" aria-hidden="true" />
             </div>
             <span className="text-lg font-bold tracking-tight text-white">
               100<span className="text-spray-400">Cooling</span>
@@ -113,22 +146,24 @@ export default function Navbar() {
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="px-3 py-2 text-sm text-gray-400 hover:text-spray-400 transition-colors duration-200 tracking-wide rounded-lg hover:bg-spray-500/5"
+                    className="px-3 py-2 text-sm text-gray-300 hover:text-spray-400 transition-colors duration-200 tracking-wide rounded-lg hover:bg-spray-500/5"
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <button
+                    type="button"
                     className={`flex items-center gap-1 px-3 py-2 text-sm transition-colors duration-200 tracking-wide rounded-lg ${
                       activeDropdown === item.label
                         ? "text-spray-400 bg-spray-500/5"
-                        : "text-gray-400 hover:text-spray-400 hover:bg-spray-500/5"
+                        : "text-gray-300 hover:text-spray-400 hover:bg-spray-500/5"
                     }`}
                   >
                     {item.label}
                     <CaretDown
                       size={12}
                       weight="bold"
+                      aria-hidden="true"
                       className={`transition-transform duration-200 ${
                         activeDropdown === item.label ? "rotate-180" : ""
                       }`}
@@ -136,7 +171,6 @@ export default function Navbar() {
                   </button>
                 )}
 
-                {/* Dropdown Menu */}
                 <AnimatePresence>
                   {item.dropdown && activeDropdown === item.label && (
                     <motion.div
@@ -144,7 +178,7 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.96 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 mt-1 bg-deep-900 border border-spray-500/20 rounded-xl py-2 min-w-[280px] shadow-2xl shadow-black/50"
+                      className="absolute top-full start-0 mt-1 bg-deep-900 border border-spray-500/20 rounded-xl py-2 min-w-[300px] shadow-2xl shadow-black/50"
                     >
                       {item.dropdown.map((sub) => (
                         <Link
@@ -152,11 +186,11 @@ export default function Navbar() {
                           href={sub.href}
                           className="block px-4 py-2.5 hover:bg-spray-500/5 transition-colors group"
                         >
-                          <div className="text-sm text-gray-300 group-hover:text-spray-400 transition-colors font-medium">
+                          <div className="text-sm text-gray-200 group-hover:text-spray-400 transition-colors font-medium">
                             {sub.label}
                           </div>
                           {sub.description && (
-                            <div className="text-xs text-gray-500 mt-0.5">
+                            <div className="text-xs text-gray-400 mt-0.5">
                               {sub.description}
                             </div>
                           )}
@@ -169,12 +203,14 @@ export default function Navbar() {
             ))}
 
             {/* Language Switcher */}
-            <div className="relative ml-2">
+            <div className="relative ms-2">
               <button
+                type="button"
                 onClick={() => setLangOpen(!langOpen)}
-                className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-spray-400 transition-colors py-1 px-2 rounded-lg hover:bg-spray-500/5"
+                aria-label="Select language"
+                className="flex items-center gap-1.5 text-sm text-gray-300 hover:text-spray-400 transition-colors py-1 px-2 rounded-lg hover:bg-spray-500/5"
               >
-                <Globe size={16} />
+                <Globe size={16} aria-hidden="true" />
                 <span className="uppercase">{locale}</span>
               </button>
               <AnimatePresence>
@@ -183,7 +219,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
-                    className="absolute top-full right-0 mt-2 bg-deep-900 border border-spray-500/20 rounded-xl p-1.5 min-w-[140px] shadow-xl"
+                    className="absolute top-full end-0 mt-2 bg-deep-900 border border-spray-500/20 rounded-xl p-1.5 min-w-[140px] shadow-xl"
                   >
                     {locales.map((l) => (
                       <Link
@@ -194,7 +230,7 @@ export default function Navbar() {
                         className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
                           l === locale
                             ? "bg-spray-500/10 text-spray-400"
-                            : "text-gray-400 hover:text-spray-400 hover:bg-spray-500/5"
+                            : "text-gray-300 hover:text-spray-400 hover:bg-spray-500/5"
                         }`}
                       >
                         {localeNames[l]}
@@ -207,13 +243,14 @@ export default function Navbar() {
 
             <Link
               href="/contact"
-              className="ml-3 px-5 py-2 rounded-full bg-spray-500/10 border border-spray-500/30 text-spray-400 text-sm font-medium hover:bg-spray-500/20 hover:border-spray-500/50 transition-all duration-300"
+              className="ms-3 px-5 py-2 rounded-full bg-spray-500/10 border border-spray-500/30 text-spray-400 text-sm font-medium hover:bg-spray-500/20 hover:border-spray-500/50 transition-all duration-300"
             >
               {t("nav.requestQuote")}
             </Link>
           </div>
 
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden text-gray-300 hover:text-spray-400 transition-colors"
             aria-label={tu("toggleMenu")}
@@ -233,19 +270,16 @@ export default function Navbar() {
             className="fixed inset-x-0 top-16 z-30 lg:hidden bg-deep-950/95 backdrop-blur-xl border-b border-spray-500/10 max-h-[calc(100dvh-4rem)] overflow-y-auto"
           >
             <div className="px-6 py-6 flex flex-col gap-2">
-              {/* Applications */}
               <MobileDropdown
                 title={t("nav.applications")}
                 items={applicationsDropdown}
                 onNavigate={() => setMobileOpen(false)}
               />
-              {/* Problems */}
               <MobileDropdown
                 title={t("nav.problems")}
                 items={problemsDropdown}
                 onNavigate={() => setMobileOpen(false)}
               />
-              {/* Products */}
               <MobileDropdown
                 title={t("nav.products")}
                 items={productsDropdown}
@@ -260,8 +294,7 @@ export default function Navbar() {
                 {t("nav.about")}
               </Link>
 
-              {/* Mobile language switcher */}
-              <div className="flex gap-2 pt-3">
+              <div className="flex flex-wrap gap-2 pt-3">
                 {locales.map((l) => (
                   <Link
                     key={l}
@@ -271,7 +304,7 @@ export default function Navbar() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       l === locale
                         ? "bg-spray-500/10 text-spray-400 border border-spray-500/20"
-                        : "text-gray-500 hover:text-spray-400"
+                        : "text-gray-400 hover:text-spray-400"
                     }`}
                   >
                     {localeNames[l]}
@@ -306,6 +339,7 @@ function MobileDropdown({
   return (
     <div className="border-b border-spray-500/10">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
         className="flex items-center justify-between w-full text-gray-300 hover:text-spray-400 transition-colors py-3 text-lg"
       >
@@ -313,6 +347,7 @@ function MobileDropdown({
         <CaretDown
           size={16}
           weight="bold"
+          aria-hidden="true"
           className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
@@ -325,7 +360,7 @@ function MobileDropdown({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="pl-4 pb-3 space-y-1">
+            <div className="ps-4 pb-3 space-y-1">
               {items.map((item) => (
                 <Link
                   key={item.href}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FAQSection from "@/components/sections/FAQSection";
@@ -72,7 +73,7 @@ export default async function EventsSportsPage({ params }: { params: Promise<{ l
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-medium tracking-wider mb-6">
                 <Trophy size={14} weight="fill" />{tz("eVENTSSports")}</div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("events-sports")}</h1>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("highPressureOutdoorCooling")}</p>
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("highPressureOutdoorCooling")}<ProductTail picks={["mg-mist-pro-x200"]} /></p>
               <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tx("requestEventCoolingQuote")}<ArrowRight size={18} weight="bold" />
               </Link>
             </div>
@@ -102,7 +103,7 @@ export default async function EventsSportsPage({ params }: { params: Promise<{ l
                     </div>
                     <h3 className="text-xl md:text-2xl font-bold text-white">{app.title}</h3>
                   </div>
-                  <p className="text-gray-400 leading-relaxed mb-4 pl-14">{app.description}</p>
+                  <p className="text-gray-400 leading-relaxed mb-4 pl-14">{app.description}{i === 0 && <ProductTail picks={["mg-pro-1500", "mg-iot-hub"]} lead="start" />}</p>
                   <div className="pl-14 flex flex-wrap gap-3">
                     {app.benefits.map((b) => (
                       <span key={b} className="inline-flex items-center gap-1.5 text-sm text-violet-400">

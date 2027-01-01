@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -55,12 +56,12 @@ const controlModes_ = (t: any) => [
 ];
 
 const projects_ = (t: any) => [
-  { location: t("henanProvince"), type: t("municipalRoadDustControl"), image: "/images/industrial/desc-12.jpg" },
-  { location: t("xiAnWeiyangDistrict"), type: t("urbanConstructionDustSuppression"), image: "/images/industrial/desc-12.jpg" },
-  { location: t("guangAnCity"), type: t("cityWideMistingNetwork"), image: "/images/industrial/desc-12.jpg" },
-  { location: "Xingtai, Hebei", type: t("municipalRoadProject"), image: "/images/industrial/desc-11.jpg" },
-  { location: "Chengdu", type: "Old City Reconstruction", image: "/images/industrial/desc-11.jpg" },
-  { location: t("miningCoalYard"), type: t("heavyDustSuppression"), image: "/images/industrial/desc-10.jpg" },
+  { location: t("henanProvince"), type: t("municipalRoadDustControl"), image: "/images/industrial/fog-pole-road.webp" },
+  { location: t("xiAnWeiyangDistrict"), type: t("urbanConstructionDustSuppression"), image: "/images/industrial/fog-cannon-hero.webp" },
+  { location: t("guangAnCity"), type: t("cityWideMistingNetwork"), image: "/images/industrial/dust-suppression-site.webp" },
+  { location: "Xingtai, Hebei", type: t("municipalRoadProject"), image: "/images/industrial/pump-host-cabinet.webp" },
+  { location: "Chengdu", type: "Old City Reconstruction", image: "/images/products/mg-industrial-factory-mist.webp" },
+  { location: t("miningCoalYard"), type: t("heavyDustSuppression"), image: "/images/industrial/industrial-motor-pump.webp" },
 ];
 
 const configurations_ = (t: any) => [
@@ -105,7 +106,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/20 bg-amber-500/5 text-amber-400 text-xs font-medium tracking-wider mb-6">
                   <Factory size={14} weight="fill" />{tx("iNDUSTRIALDustSuppression")}</div>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6 leading-tight">{h1("industrial")}</h1>
-                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">{tx("industrialGradeDustSuppression")}</p>
+                <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl">{tx("industrialGradeDustSuppression")}<ProductTail picks={["mg-industrial-complete", "mg-pro-1500"]} /></p>
                 <div className="flex flex-wrap gap-4">
                   <Magnet magnetStrength={4}>
                     <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-colors">{tz("requestAQuote")}<ArrowRight size={18} weight="bold" />
@@ -123,7 +124,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                     className="w-full h-auto object-cover"
                     controls
                     preload="metadata"
-                    poster="/images/industrial/collage-road.png"
+                    poster="/images/industrial/fog-cannon-hero.webp"
                   >
                     <source src="/videos/industrial/demo-road.mp4" type="video/mp4" />{tx("yourBrowserDoesNot")}</video>
                 </div>
@@ -132,7 +133,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                     className="w-full h-auto object-cover"
                     controls
                     preload="metadata"
-                    poster="/images/industrial/desc-6.jpg"
+                    poster="/images/industrial/rotating-nozzle-head.webp"
                   >
                     <source src="/videos/industrial/demo-nozzle.mp4" type="video/mp4" />{tx("yourBrowserDoesNot")}</video>
                 </div>
@@ -156,7 +157,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
         <section className="max-w-7xl mx-auto px-6 pb-8">
           <div className="relative rounded-3xl overflow-hidden border border-spray-500/10 shadow-2xl">
             <Image
-              src="/images/industrial/hero-banner.png"
+              src="/images/industrial/fog-cannon-hero.webp"
               alt={tc("industrialHighPressureFog")}
               width={1400}
               height={500}
@@ -173,14 +174,14 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spray-500/10 text-spray-400 text-xs font-medium mb-4">
               <Wrench size={14} />{tx("sYSTEMOverview")}</div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-4">{tx("intelligentHighPressureSpray")}</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">{tx("integratedHostUnitWith")}</p>
+            <p className="text-gray-400 max-w-2xl mx-auto">{tx("integratedHostUnitWith")}<ProductTail picks={["mg-iot-hub", "mg-nozzle-c150"]} lead="start" /></p>
           </FadeContent>
 
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             {/* Main System Image */}
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
-                src="/images/industrial/desc-1.jpg"
+                src="/images/industrial/dust-suppression-site.webp"
                 alt={tc("100CoolingIntelligentHighVoltage")}
                 width={700}
                 height={500}
@@ -194,7 +195,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="space-y-6">
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
-                  src="/images/industrial/desc-3.jpg"
+                  src="/images/industrial/pump-host-cabinet.webp"
                   alt={tc("portableAllInOne")}
                   width={700}
                   height={350}
@@ -206,7 +207,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               </div>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
-                  src="/images/industrial/desc-8.jpg"
+                  src="/images/products/mg-iot-hub-controller.webp"
                   alt={tc("100CoolingIntelligentHighVoltage2")}
                   width={700}
                   height={350}
@@ -243,7 +244,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             {/* 15 Advantages Infographic */}
             <div className="mt-10 relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
-                src="/images/industrial/desc-2.jpg"
+                src="/images/products/mg-industrial-factory-mist.webp"
                 alt={tc("15CoreAdvantagesInfographic")}
                 width={1200}
                 height={600}
@@ -264,7 +265,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <p className="text-gray-400 mb-6">{tx("standard6MeterFog")}</p>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10 mb-6">
                 <Image
-                  src="/images/industrial/product-height.jpg"
+                  src="/images/industrial/fog-pole-road.webp"
                   alt={tc("100CoolingIndustrialFogPile")}
                   width={600}
                   height={400}
@@ -288,7 +289,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <p className="text-gray-400 mb-6">{tx("scaleFromASingle")}</p>
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10 mb-6">
                 <Image
-                  src="/images/industrial/product-config.jpg"
+                  src="/images/products/mg-pro-1500-detail.webp"
                   alt={tc("100CoolingOneIndustrialHost")}
                   width={600}
                   height={400}
@@ -333,7 +334,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <div className="grid gap-4">
                 <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                   <Image
-                    src="/images/industrial/desc-6.jpg"
+                    src="/images/industrial/rotating-nozzle-head.webp"
                     alt={tc("360DegreeRotatingNozzle")}
                     width={600}
                     height={350}
@@ -342,7 +343,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
                 </div>
                 <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                   <Image
-                    src="/images/industrial/nozzle-sku.jpg"
+                    src="/images/products/mg-nozzle-c150-nozzle.webp"
                     alt={tc("100Cooling360DegreeRotating")}
                     width={600}
                     height={350}
@@ -367,7 +368,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             {/* Control Spec Image */}
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
-                src="/images/industrial/desc-9.jpg"
+                src="/images/products/mg-iot-hub-controller.webp"
                 alt={tc("360DegreeRotatingNozzle2")}
                 width={600}
                 height={500}
@@ -378,7 +379,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             <div className="space-y-6">
               <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
                 <Image
-                  src="/images/industrial/desc-5.jpg"
+                  src="/images/industrial/pump-host-cabinet.webp"
                   alt={tc("pLCIntelligentTouchScreen")}
                   width={600}
                   height={350}
@@ -411,7 +412,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <div className="glass-card-strong rounded-2xl overflow-hidden border-spray-500/10">
                 <div className="relative">
                   <Image
-                    src="/images/industrial/desc-4.jpg"
+                    src="/images/industrial/industrial-motor-pump.webp"
                     alt={tc("allCopperMotorPowerful")}
                     width={600}
                     height={350}
@@ -435,7 +436,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
               <div className="glass-card-strong rounded-2xl overflow-hidden border-spray-500/10">
                 <div className="relative">
                   <Image
-                    src="/images/industrial/desc-10.jpg"
+                    src="/images/industrial/dust-suppression-site.webp"
                     alt={tc("industrialFogPilePole")}
                     width={600}
                     height={350}
@@ -491,7 +492,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
-                src="/images/industrial/desc-12.jpg"
+                src="/images/industrial/fog-pole-road.webp"
                 alt={tc("realProjectPhotosFrom")}
                 width={600}
                 height={400}
@@ -503,7 +504,7 @@ export default async function IndustrialPage({ params }: { params: Promise<{ loc
             </div>
             <div className="relative rounded-2xl overflow-hidden border border-spray-500/10">
               <Image
-                src="/images/industrial/desc-11.jpg"
+                src="/images/products/mg-industrial-factory-mist.webp"
                 alt={tc("customerFeedbackRealLife")}
                 width={600}
                 height={400}

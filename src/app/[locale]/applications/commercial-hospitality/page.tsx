@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
@@ -86,7 +87,7 @@ export default async function CommercialHospitalityPage({ params }: { params: Pr
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-medium tracking-wider mb-6">
                 <Buildings size={14} weight="fill" />{tz("cOMMERCIALHospitality")}</div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("commercial-hospitality")}</h1>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("highPressureOutdoorCooling")}</p>
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">{tx("highPressureOutdoorCooling")}<ProductTail picks={["mg-mist-pro-x200"]} /></p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/contact"
@@ -119,7 +120,7 @@ export default async function CommercialHospitalityPage({ params }: { params: Pr
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-white mb-2">{tx("donTLetHigh")}</h2>
-                <p className="text-gray-400 leading-relaxed">{tx("whenOutdoorTemperaturesExceed")}</p>
+                <p className="text-gray-400 leading-relaxed">{tx("whenOutdoorTemperaturesExceed")}<ProductTail picks={["mg-iot-hub", "mg-repellent-kit"]} lead="start" /></p>
               </div>
             </div>
           </div>

@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import { useTranslations } from "next-intl";
+import ProductTail from "@/components/seo/ProductTail";
 
 
 const blogPosts_ = (t: any) => [
@@ -32,7 +33,8 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <BlurText as="h1" text={t("blog.title")} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-4" duration={0.5} />
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("blog.subtitle")}</p>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t("blog.subtitle")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
+            <p className="text-gray-400 text-base max-w-2xl mx-auto mt-3"><ProductTail picks={["mg-nozzle-c150", "mg-iot-hub"]} lead="start" /></p>
           </div>
 
           <h2 className="sr-only">{tx("allArticles")}</h2>

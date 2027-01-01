@@ -61,7 +61,7 @@ export default function ProblemsPreview() {
   const tu = useTranslations("comp.problemsPreview");
   const problems = problems_(tu);
   return (
-    <section id="problems" className="relative py-28 md:py-36 overflow-hidden">
+    <section id="problems" className="relative py-28 md:py-36 overflow-hidden section-auto-vis">
       <div className="absolute inset-0 bg-gradient-to-b from-deep-950 via-deep-900/60 to-deep-950" />
       <div
         className="absolute inset-0 opacity-[0.02]"

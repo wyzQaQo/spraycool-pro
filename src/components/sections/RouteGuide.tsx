@@ -1023,6 +1023,139 @@ const GUIDES: Record<string, Record<string, Guide>> = {
       ],
     },
   },
+
+  "datacenter-precooling": {
+    en: {
+      title: "Engineering Checklist for Data Center Adiabatic Pre-Cooling",
+      body: "Air-cooled chillers lose up to 25% of cooling capacity and spike compressor kW during 40–50°C heatwaves. High-pressure adiabatic fogging solves peak head-pressure derating when five parameters are engineered correctly from day one.",
+      items: [
+        {
+          term: "Water conductivity below 15 µS/cm",
+          detail: "Municipal tap water leaves calcium scale on aluminum micro-channel condenser fins. Specify a dedicated RO demineralization skid with an inline conductivity divert interlock (< 10 ppm TDS).",
+        },
+        {
+          term: "5–10 micron dry-evaporation standoff",
+          detail: "At 70–100 bar with 0.10–0.15 mm ruby orifices, droplets evaporate within 400–600 mm upwind of the coil face so zero liquid water reaches the condenser fins.",
+        },
+        {
+          term: "Zero dry-mode static pressure drop",
+          detail: "Unlike cellulose evaporative pads that impose 35–80 Pa of year-round fan power penalty, open 316L nozzle manifolds leave airflow completely unobstructed outside summer peak hours.",
+        },
+        {
+          term: "Psychrometric staging & BMS telemetry",
+          detail: "Modulate nozzle banks in 25/50/75/100% steps against real-time dry-bulb and wet-bulb temperature, reporting status, pressure, and conductivity to DCIM via BACnet IP or Modbus TCP.",
+        },
+        {
+          term: "Hygiene & ASHRAE 188 line management",
+          detail: "Use closed permeate tanks, 254 nm UV-C disinfection, and automatic high-pressure drain solenoids so lines depressurize and purge immediately on shutdown with zero standing water.",
+        },
+      ],
+    },
+    ar: {
+      title: "قائمة التحقق الهندسية للتبريد التبخيري المسبق لمراكز البيانات",
+      body: "تفقد المبردات المبردة بالهواء ما يصل إلى 25% من سعتها ويرتفع استهلاك الضواغط في موجات الحر فوق 40 درجة مئوية. يحل الرذاذ الأديباتي عالي الضغط هذه المشكلة عند ضبط خمسة معايير هندسية بدقة.",
+      items: [
+        {
+          term: "توصيل كهربائي للماء أقل من 15 µS/cm",
+          detail: "تترك مياه البلدية ترسبات كلسية على زعانف المكثف المصنوعة من الألمنيوم. استخدم وحدة تناضح عكسي RO مع صمام تحويل فوري لضمان أملاح ذائبة أقل من 10 ppm.",
+        },
+        {
+          term: "تبخر جاف بقطيرات 5–10 ميكرون",
+          detail: "عند ضغط 70–100 بار وفوهات ياقوتية 0.10–0.15 مم تتبخر القطيرات بالكامل على مسافة 400–600 مم قبل ملف المكثف دون بلل الزعانف.",
+        },
+        {
+          term: "هبوط ضغط هوائي صفري شتاءً",
+          detail: "بخلاف الوسائد الورقية التي تضيف 35–80 باسكال مقاومة دائمة على المراوح طوال العام، تترك مشعبات 316L المفتوحة مسار الهواء حراً تماماً عند الإيقاف.",
+        },
+        {
+          term: "تدرج سيكرومتري وتكامل مع BMS",
+          detail: "تحكم بمراحل الفوهات (25/50/75/100%) حسب الحرارة الجافة والرطبة مع إرسال بيانات الضغط والتوصيل إلى DCIM عبر BACnet IP وModbus TCP.",
+        },
+        {
+          term: "التعقيم وإدارة المياه وفق ASHRAE 188",
+          detail: "اعتماد خزانات مغلقة وتعقيم UV-C 254 nm وصمامات تصريف آلي لتفريغ الخطوط فور التوقف ومنع ركود المياه.",
+        },
+      ],
+    },
+    es: {
+      title: "Lista de Verificación para Pre-Enfriamiento Adiabático en Data Centers",
+      body: "Los chillers enfriados por aire pierden hasta un 25 % de capacidad en olas de calor de 40–50 °C. La nebulización adiabática de alta presión elimina los disparos por alta presión cuando se especifican cinco parámetros clave.",
+      items: [
+        {
+          term: "Conductividad inferior a 15 µS/cm",
+          detail: "El agua municipal deposita cal en las aletas microcanal de aluminio. Especifique un skid de ósmosis RO con sensor de conductividad y válvula de desvío automática (< 10 ppm TDS).",
+        },
+        {
+          term: "Evaporación seca de 5–10 micras",
+          detail: "A 70–100 bar con orificios de rubí de 0.10–0.15 mm, las gotas se evaporan en 400–600 mm antes del condensador sin mojar las aletas.",
+        },
+        {
+          term: "Cero pérdida de carga en modo seco",
+          detail: "Frente a los paneles de celulosa (35–80 Pa todo el año), los colectores abiertos 316L no penalizan el consumo de los ventiladores en invierno.",
+        },
+        {
+          term: "Etapas psicrométricas e integración BMS",
+          detail: "Module los bancos de boquillas en pasos del 25/50/75/100 % según bulbo seco y húmedo, con telemetría BACnet IP y Modbus TCP hacia el DCIM.",
+        },
+        {
+          term: "Higiene y purga conforme a ASHRAE 188",
+          detail: "Combine depósito tampón cerrado, desinfección UV-C de 254 nm y electroválvulas de drenaje automático para evitar agua estancada.",
+        },
+      ],
+    },
+    fr: {
+      title: "Points Clés d’Ingénierie pour le Pré-Refroidissement Adiabatique Data Center",
+      body: "Les chillers à air perdent jusqu’à 25\u202f% de capacité lors des canicules à 40–50 °C. La brumisation haute pression sécurise la puissance frigorifique lorsque cinq paramètres clés sont maîtrisés.",
+      items: [
+        {
+          term: "Conductivité d’eau inférieure à 15 µS/cm",
+          detail: "L’eau de ville entartre les condenseurs micro-canaux en aluminium. Prévoyez un skid d’osmose inverse RO avec dérivation automatique sur sonde de conductivité (< 10 ppm TDS).",
+        },
+        {
+          term: "Évaporation sèche 5–10 microns avant batterie",
+          detail: "Entre 70 et 100 bar avec buses rubis 0,10–0,15 mm, le brouillard s’évapore dans les 400–600 mm en amont sans mouiller les ailettes.",
+        },
+        {
+          term: "Zéro perte de charge aéraulique à sec",
+          detail: "Contrairement aux médias cellulose (35–80 Pa toute l’année), les rampes inox 316L ouvertes n’imposent aucune surconsommation aux ventilateurs en hiver.",
+        },
+        {
+          term: "Étagement psychrométrique et GTB / DCIM",
+          detail: "Pilotez les rampes par paliers de 25/50/75/100\u202f% selon bulbe sec et bulbe humide avec remontée BACnet IP et Modbus TCP.",
+        },
+        {
+          term: "Hygiène et purge selon ASHRAE 188",
+          detail: "Associez cuve fermée, stérilisation UV-C 254 nm et électrovannes de vidange automatique afin d’éliminer toute eau stagnante.",
+        },
+      ],
+    },
+    pt: {
+      title: "Checklist de Engenharia para Pré-Resfriamento Adiabático em Data Centers",
+      body: "Chillers a ar perdem até 25% da capacidade em ondas de calor de 40–50 °C. A nebulização adiabática de alta pressão evita desarmes de alta pressão quando cinco critérios são corretamente especificados.",
+      items: [
+        {
+          term: "Condutividade da água abaixo de 15 µS/cm",
+          detail: "Água municipal gera incrustação calcária nas aletas microcanal de alumínio. Especifique osmose reversa RO com válvula de desvio por condutividade (< 10 ppm TDS).",
+        },
+        {
+          term: "Evaporação seca de 5–10 mícrons",
+          detail: "Entre 70 e 100 bar com bicos de rubi de 0,10–0,15 mm, as gotículas evaporam em 400–600 mm antes do condensador sem molhar as serpentinas.",
+        },
+        {
+          term: "Zero perda de carga no modo seco",
+          detail: "Ao contrário de painéis evaporativos de celulose (35–80 Pa o ano inteiro), coletores abertos 316L não penalizam os ventiladores no inverno.",
+        },
+        {
+          term: "Estagiamento psicrométrico e BMS/DCIM",
+          detail: "Module as rampas em degraus de 25/50/75/100% conforme bulbo seco e úmido, integrando alertas via BACnet IP e Modbus TCP.",
+        },
+        {
+          term: "Higiene e purga alinhadas à ASHRAE 188",
+          detail: "Utilize reservatório fechado, desinfecção UV-C 254 nm e solenoides de drenagem automática para eliminar água parada nas linhas.",
+        },
+      ],
+    },
+  },
 };
 
 /** Renders the supporting section for a route, or nothing if it has no guide. */
@@ -1032,14 +1165,14 @@ export default function RouteGuide({ route }: { route: keyof typeof GUIDES | str
   if (!guide) return null;
 
   return (
-    <section className="pb-20 bg-deep-950">
+    <section className="pb-20 bg-deep-950 section-auto-vis">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-bold text-white mb-4">{guide.title}</h2>
           <p className="text-gray-400 leading-relaxed mb-8">{guide.body}</p>
           <dl className="grid md:grid-cols-2 gap-5">
             {guide.items.map((item) => (
-              <div key={item.term} className="glass-card-strong rounded-2xl p-6">
+              <div key={item.term} className="glass-card-strong card-cq rounded-2xl p-6">
                 <dt className="text-white font-semibold mb-2">{item.term}</dt>
                 <dd className="text-gray-400 text-sm leading-relaxed">{item.detail}</dd>
               </div>

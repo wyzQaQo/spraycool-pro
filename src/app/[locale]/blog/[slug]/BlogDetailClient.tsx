@@ -5,7 +5,9 @@ import { ArrowLeft, Clock, Tag, CaretRight } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { FAQSchema } from "@/lib/schema";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { PRODUCT_NAMES } from "@/lib/product-anchors";
+import ProductTail from "@/components/seo/ProductTail";
 
 const tagPageMap: Record<string, string> = {
   "technology": "/blog?category=technical",
@@ -27,6 +29,17 @@ const bgFaqItems_ = (t: any) => [
   { question: t("howMuchDoesA"), answer: t("aCompleteCommercialSystem") },
 ];
 
+// Product shown inline in the opening excerpt paragraph of each article
+// (first paragraph on the page must carry a real product link).
+const EXCERPT_PICKS: Record<string, string[]> = {
+  "how-high-pressure-misting-works": ["mg-mist-pro-x200"],
+  "high-pressure-vs-low-pressure-misting": ["mg-mist-pro-x200"],
+  "outdoor-cooling-for-restaurants-guide": ["mg-mist-pro-x200"],
+  "factory-floor-cooling-productivity": ["mg-industrial-complete"],
+  "how-to-choose-misting-system": ["mg-mist-pro-x200"],
+  "misting-system-cost-breakdown": ["mg-pro-1500"],
+};
+
 export default function BlogDetailClient({
   slug,
   articles,
@@ -35,6 +48,7 @@ export default function BlogDetailClient({
   articles: Record<string, { title: string; excerpt: string; category: string; date: string; readTime: string; tags: string[]; content: string }>;
 }) {
   const ty = useTranslations("resid.blogDetail");
+  const locale = useLocale();
   const bgFaqItems = bgFaqItems_(ty);
   const t = useTranslations();
   const post = articles[slug];
@@ -47,13 +61,39 @@ export default function BlogDetailClient({
   const relatedPosts = [...relatedByCategory, ...relatedOther].slice(0, 3);
 
   const renderContent = (content: string) => {
-    return content.split('\n').filter(l => l.trim()).map(line => {
+    // Blog content is authored as markdown. Product links are written as
+    // `<InlineProductLink picks="['mg-...']" />` markers so the anchor text
+    // stays the product's own localized name (PRODUCT_NAMES) and a typo can
+    // never emit a broken link. Here they are expanded to real <a> tags so
+    // the resulting HTML carries real product-page internal links.
+    const expanded = content.replace(
+      /<InlineProductLink picks="?(\[[^\]]*\])"? \/>/g,
+      (_m, jsonArr) => {
+        let picks: string[] = [];
+        try { picks = JSON.parse(jsonArr.replace(/\\/g, "")); } catch { return ""; }
+        const names = picks
+          .filter((s) => PRODUCT_NAMES[s])
+          .map(
+            (s) =>
+              `<a href="/${locale}/products/${s}" class="text-spray-400 hover:text-spray-300 underline decoration-spray-500/40 underline-offset-2">${PRODUCT_NAMES[s][locale] ?? PRODUCT_NAMES[s].en}</a>`
+          )
+          .join(", ");
+        return names;
+      }
+    );
+    return expanded.split('\n').filter(l => l.trim()).map(line => {
       if (line.startsWith('## ')) return `<h2 class="text-white text-xl font-bold mt-10 mb-4">${line.slice(3)}</h2>`;
       if (line.startsWith('### ')) return `<h3 class="text-white text-lg font-semibold mt-8 mb-3">${line.slice(4)}</h3>`;
       if (line.startsWith('- ')) return `<li class="ml-4 mb-1">${line.slice(2)}</li>`;
       if (line.startsWith('**') && line.includes('**', 2)) {
-        const match = line.match(/\*\*(.+?)\*\*/);
-        return `<p class="font-semibold text-white mt-6 mb-2">${match ? match[1] : line.slice(2, -2)}</p>`;
+        const end = line.indexOf('**', 2);
+        const lead = line.slice(2, end);
+        const rest = line.slice(end + 2);
+        // Only a standalone bold label becomes a bold heading paragraph; a
+        // line that continues with body copy keeps the copy as a normal
+        // paragraph so it is not dropped and its product links survive.
+        if (rest.trim()) return `<p class="mb-3"><strong class="font-semibold text-white">${lead}</strong>${rest}</p>`;
+        return `<p class="font-semibold text-white mt-6 mb-2">${lead}</p>`;
       }
       return `<p class="mb-3">${line}</p>`;
     }).join('');
@@ -74,7 +114,7 @@ export default function BlogDetailClient({
             <span className="text-gray-600 text-xs">{post.date}</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">{post.title}</h1>
-          <p className="text-gray-400 text-lg mb-8">{post.excerpt}</p>
+          <p className="text-gray-400 text-lg mb-8">{post.excerpt}<ProductTail picks={EXCERPT_PICKS[slug] ?? []} /></p>
           <div className="flex flex-wrap gap-2 mb-10">
             {post.tags.map(tag => (
               <Link key={tag} href={getTagHref(tag)} className="px-3 py-1 rounded-full bg-deep-800 text-gray-400 text-xs flex items-center gap-1 hover:bg-spray-500/10 hover:text-spray-400 transition-all">

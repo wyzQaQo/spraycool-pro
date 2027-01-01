@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { getProducts, getCategories } from "@/lib/data";
 import { ProductSchema, BreadcrumbSchema } from "@/lib/schema";
 import { buildSlugMetadata } from "@/lib/page-metadata";
 import ProductDetailClient from "./ProductDetailClient";
 
-/**
- * Category key -> hub URL segment, so the breadcrumb points at the hub that
- * actually lists this product instead of the generic /products index.
- * "accessories" has three hubs; the product's own category page is the
- * nozzles hub, which is where every accessories product is rendered.
- */
 const CATEGORY_HUB: Record<string, string> = {
+  "datacenter-precooling": "datacenter-precooling",
   "pump-station": "pump-stations",
   "misting-system": "complete-systems",
   control: "control-systems",
@@ -36,9 +33,9 @@ export async function generateMetadata({
     locale,
     prefix: "/products",
     slug,
-    // Product name + the spec that makes it findable, not a slogan.
-    title: `${product.name} — ${product.tagline} | 100Cooling`,
+    title: `${product.name} | 100mist.com`,
     description: product.answer_lead ?? product.description,
+    ogImage: product.mainImage || undefined,
   });
 }
 
@@ -48,9 +45,10 @@ export default async function ProductDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const allProducts = await getProducts(locale);
   const product = allProducts.find((p) => p.slug === slug);
-  if (!product) return null;
+  if (!product) notFound();
 
   const categories = await getCategories(locale);
   const categoryLabel =
@@ -58,8 +56,6 @@ export default async function ProductDetailPage({
 
   return (
     <>
-      {/* Product JSON-LD is emitted from the server component so it lands in
-          the initial HTML rather than a client-side script payload. */}
       <ProductSchema
         product={product}
         locale={locale}

@@ -7,9 +7,15 @@ export interface Product {
   slug: string;
   name: string;
   tagline: string;
-  category: "pump-station" | "misting-system" | "accessories" | "control";
+  category: "pump-station" | "misting-system" | "accessories" | "control" | "datacenter-precooling";
   description: string;
   answer_lead?: string;
+  use_cases?: { scenario: string; detail: string }[];
+  comparison?: {
+    ours_label: string;
+    alternative_label: string;
+    rows: { dimension: string; ours: string; alternative: string }[];
+  };
   features: string[];
   specs: ProductSpec[];
   images: string[];
@@ -51,8 +57,8 @@ export const products: Product[] = [
       { label: "Communication", value: "Modbus RTU, TCP/IP, 4G optional" },
       { label: "Operating Temp", value: "-10°C to 55°C" },
     ],
-    images: ["/images/products/1688/stainless-misting-pump.webp", "/images/products/1688/low-pressure-pump-kit.webp", "/images/products/pump-station.png"],
-    mainImage: "/images/products/1688/stainless-misting-pump.webp",
+    images: ["/images/products/mg-pro-1500-detail.webp", "/images/products/mg-pro-1500-pump.webp", "/images/industrial/industrial-motor-pump.webp"],
+    mainImage: "/images/products/mg-pro-1500-detail.webp",
     priceRange: "$8,500 - $12,000",
     leadTime: "4-6 weeks",
     warranty: "5 years",
@@ -88,8 +94,8 @@ export const products: Product[] = [
       { label: "Power", value: "380V 3-phase, 5.5 kW" },
       { label: "Repellent Compatible", value: "Yes, integrated dosing pump" },
     ],
-    images: ["/images/products/1688/outdoor-misting-fan.webp", "/images/products/1688/garden-misting-kit.webp", "/images/products/outdoor-installation.png"],
-    mainImage: "/images/products/1688/outdoor-misting-fan.webp",
+    images: ["/images/products/mg-mist-pro-x200-system.webp", "/images/products/mg-mist-pro-x200-kit.webp", "/images/products/mg-nozzle-c150-nozzle.webp"],
+    mainImage: "/images/products/mg-mist-pro-x200-system.webp",
     priceRange: "$15,000 - $25,000",
     leadTime: "6-8 weeks",
     warranty: "5 years (pump), 3 years (nozzles)",
@@ -123,8 +129,8 @@ export const products: Product[] = [
       { label: "Anti-Drip", value: "Spring-loaded check valve" },
       { label: "Weight", value: "28g per nozzle" },
     ],
-    images: ["/images/products/1688/ceramic-misting-nozzle.webp", "/images/products/1688/garden-misting-kit.webp", "/images/products/ceramic-nozzles.png"],
-    mainImage: "/images/products/1688/ceramic-misting-nozzle.webp",
+    images: ["/images/products/mg-nozzle-c150-nozzle.webp", "/images/industrial/rotating-nozzle-head.webp"],
+    mainImage: "/images/products/mg-nozzle-c150-nozzle.webp",
     priceRange: "$18 - $35 per nozzle",
     leadTime: "2-3 weeks",
     warranty: "3 years",
@@ -162,8 +168,8 @@ export const products: Product[] = [
       { label: "Operating Temp", value: "-20°C to 60°C" },
       { label: "Dimensions", value: "220 x 145 x 45 mm" },
     ],
-    images: ["/images/products/iot-controller.png"],
-    mainImage: "/images/products/iot-controller.png",
+    images: ["/images/products/mg-iot-hub-controller.webp"],
+    mainImage: "/images/products/mg-iot-hub-controller.webp",
     priceRange: "$2,500 - $4,500",
     leadTime: "2-4 weeks",
     warranty: "3 years",
@@ -197,8 +203,8 @@ export const products: Product[] = [
       { label: "Dimensions", value: "400 x 300 x 500 mm" },
       { label: "Weight (empty)", value: "8 kg" },
     ],
-    images: [],
-    mainImage: "",
+    images: ["/images/products/mg-repellent-kit.webp", "/images/problems/mosquito-resort-pool.jpg"],
+    mainImage: "/images/products/mg-repellent-kit.webp",
     priceRange: "$1,200 - $2,000",
     leadTime: "2-3 weeks",
     warranty: "2 years",
@@ -234,16 +240,164 @@ export const products: Product[] = [
       { label: "Duty Cycle", value: "24/7 continuous rated" },
       { label: "Installation", value: "Engineer-supervised, 2-3 weeks" },
     ],
-    images: ["/images/products/1688/industrial-dust-suppression-pump-station.webp", "/images/products/1688/low-pressure-misting-pump-kit.webp"],
-    mainImage: "/images/products/1688/industrial-dust-suppression-pump-station.webp",
+    images: ["/images/products/mg-industrial-factory-mist.webp", "/images/industrial/industrial-motor-pump.webp", "/images/industrial/dust-suppression-site.webp"],
+    mainImage: "/images/products/mg-industrial-factory-mist.webp",
     priceRange: "$35,000 - $55,000",
     leadTime: "8-12 weeks",
     warranty: "5 years (pumps), 3 years (nozzles)",
+  },
+  {
+    slug: "mg-dc-adiabatic-700",
+    name: "MG-DC 700 Data Center Chiller Adiabatic Pre-Cooling Skid",
+    tagline: "70–100 bar VFD fogging skid cutting air-cooled chiller peak power by 15–28%",
+    category: "datacenter-precooling",
+    description:
+      "Engineered for hyperscale, colocation, and enterprise data centers running air-cooled chillers or dry coolers in hot ambient climates. The MG-DC 700 atomizes demineralized water into 5–10 micron droplets ahead of condenser coils, dropping entering air dry-bulb temperature by 8–14°C before evaporation completes—preventing coil wetting, eliminating head-pressure trips above 42°C, and lowering summer peak PUE.",
+    answer_lead:
+      "The MG-DC 700 is a 70–100 bar variable-frequency adiabatic pre-cooling skid for data center air-cooled chillers and dry coolers. Producing 5–10 micron flash-evaporating fog ahead of condenser coils, it reduces intake air temperature by 8–14°C, cuts peak chiller compressor power by 15–28%, and integrates natively with DCIM/BMS via BACnet IP and Modbus TCP.",
+    features: [
+      "70–100 bar VFD-controlled 316L stainless steel triplex plunger pump (optional N+1 standby)",
+      "5–10 micron dry-evaporation misting prevents carryover water droplets on micro-channel coils",
+      "Dynamic psychrometric staging based on outdoor dry-bulb, wet-bulb, and relative humidity",
+      "Native BACnet IP, Modbus TCP/RTU, and dry-contact alarm telemetry for DCIM/BMS integration",
+      "Automatic line purge and UV/drain cycle prevents stagnant water per ASHRAE 188 practices",
+      "IP65 sound-attenuated 304/316L enclosure rated for -10°C to 55°C rooftop plant operation",
+      "Zero mechanical airflow restriction when inactive—zero static pressure penalty in winter",
+      "Factory hydrostatically tested at 1.5x rated pressure with serialized QA test sheets",
+    ],
+    specs: [
+      { label: "Operating Pressure", value: "70–100 bar (1,015–1,450 PSI)" },
+      { label: "Flow Capacity", value: "6–36 L/min (VFD proportional)" },
+      { label: "Droplet Diameter (Dv90)", value: "5–10 micron (flash evaporation)" },
+      { label: "Cooling Load Supported", value: "500 kW – 6 MW chiller plant per skid" },
+      { label: "Intake Temp Reduction", value: "8–14°C dry-bulb depression" },
+      { label: "Peak Power Savings", value: "15–28% chiller compressor reduction" },
+      { label: "Wetted Metallurgy", value: "316L Stainless Steel & ceramic plungers" },
+      { label: "Water Quality Required", value: "RO demineralized (< 15 µS/cm)" },
+      { label: "BMS / DCIM Protocols", value: "BACnet IP, Modbus TCP/RTU, SNMP" },
+      { label: "Redundancy Option", value: "N+1 dual pump with auto failover" },
+      { label: "Power Supply", value: "380–480V 3-phase, 50/60 Hz, 4.0–7.5 kW" },
+      { label: "Enclosure Rating", value: "IP65 / NEMA 4X outdoor rooftop" },
+    ],
+    images: ["/images/products/dc-adiabatic-skid.webp", "/images/products/mg-pro-1500-detail.webp", "/images/products/dc-ro-demin-skid.webp"],
+    mainImage: "/images/products/dc-adiabatic-skid.webp",
+    priceRange: "$14,500 - $28,000",
+    leadTime: "4-6 weeks",
+    warranty: "5 years (pump skid), 3 years (controls)",
+    use_cases: [
+      { scenario: "Air-cooled chiller retrofit for AI & colocation data centers", detail: "Eliminates high-head-pressure derating during 40–50°C summer heatwaves without replacing existing rooftop chillers." },
+      { scenario: "Dry-cooler free-cooling extension", detail: "Extends annual economizer hours by 1,200–2,400 hours per year by depressing condenser approach temperature." },
+      { scenario: "Middle East, Southwest US & Mediterranean mission-critical sites", detail: "Delivers maximum wet-bulb depression in arid and semi-arid climates while consuming far less water than open cooling towers." },
+    ],
+    comparison: {
+      ours_label: "MG-DC 700 High-Pressure Adiabatic Fogging",
+      alternative_label: "Wetted Cellulose Adiabatic Pads",
+      rows: [
+        { dimension: "Static air-pressure drop (dry mode)", ours: "0 Pa (open nozzles, zero fan power penalty year-round)", alternative: "35–80 Pa continuous fan penalty even in winter" },
+        { dimension: "Media replacement & fouling", ours: "No pads to replace; 316L nozzles last 3–5+ years with RO water", alternative: "Annual pad replacement due to dust, algae, and mineral buildup" },
+        { dimension: "Water efficiency", ours: "100% evaporated in air stream; zero sump bleed-off", alternative: "Requires continuous recirculation & blowdown waste" },
+        { dimension: "Hygiene & Legionella control", ours: "No open basin; automatic purge & UV-treated RO feed", alternative: "Open wet media sump requires chemical biocide dosing" },
+      ],
+    },
+  },
+  {
+    slug: "mg-dc-coil-manifold-316",
+    name: "MG-DC 316L Condenser Coil Mist Manifold & Ruby Nozzle Array",
+    tagline: "Zero-pressure-drop stainless steel fogging manifold for chiller & dry-cooler coils",
+    category: "datacenter-precooling",
+    description:
+      "Modular 316L stainless steel high-pressure nozzle manifolds engineered specifically for V-bank, flat-bed, and rooftop air-cooled chiller condensers. Precision 0.10–0.15 mm ruby-orifice anti-drip nozzles mount 400–600 mm upwind of condenser fins so every droplet evaporates in the airstream without mineral carry-over or airflow obstruction.",
+    answer_lead:
+      "The MG-DC 316L Condenser Coil Mist Manifold is a modular stainless steel spray header with 0.10–0.15 mm ruby anti-drip nozzles built for data center chillers and dry coolers. Mounted upwind of condenser coils, it delivers uniform 5–10 micron adiabatic cooling with zero winter static pressure drop and multi-stage zone modulation.",
+    features: [
+      "Pre-engineered 316L orbital-welded or compression-fit manifolds for Trane, York, Carrier, Vertiv & Stulz frames",
+      "0.10 mm and 0.15 mm ruby-orifice anti-drip check valves prevent coil dripping on shutoff",
+      "Multi-stage solenoid bank (25% / 50% / 75% / 100% capacity steps) tracks real-time wet-bulb load",
+      "Quick-clamp vibration-isolated brackets install without drilling condenser headers",
+      "Integrated high-pressure drain solenoid automatically depressurizes and purges lines",
+      "Compatible with epoxy-coated, copper-fin, and aluminum micro-channel heat exchangers",
+    ],
+    specs: [
+      { label: "Manifold Material", value: "ASTM A269 316L Seamless SS (9.52 / 12.7 mm)" },
+      { label: "Nozzle Orifice", value: "0.10 mm / 0.15 mm Synthetic Ruby" },
+      { label: "Flow per Nozzle", value: "0.025–0.055 L/min at 80 bar" },
+      { label: "Anti-Drip Cracking Pressure", value: "22 bar spring-loaded Viton check valve" },
+      { label: "Capacity Staging", value: "2 to 4 independent solenoid stages per chiller" },
+      { label: "Recommended Standoff", value: "400–600 mm upwind of condenser intake" },
+      { label: "Burst Pressure Rating", value: "350 bar (5,075 PSI)" },
+      { label: "Airflow Penalty (Off)", value: "< 1 Pa (negligible)" },
+    ],
+    images: ["/images/products/dc-condenser-manifold.webp", "/images/products/mg-nozzle-c150-nozzle.webp", "/images/industrial/rotating-nozzle-head.webp"],
+    mainImage: "/images/products/dc-condenser-manifold.webp",
+    priceRange: "$3,200 - $7,800 per chiller",
+    leadTime: "2-4 weeks",
+    warranty: "3 years",
+    use_cases: [
+      { scenario: "V-coil rooftop air-cooled chillers", detail: "Dual-side manifold headers match each V-bank face with staged 25–100% modulation." },
+      { scenario: "Horizontal dry coolers for liquid-cooled AI racks", detail: "Pre-cools intake air beneath high-capacity adiabatic dry coolers to keep warm-water loop temperatures within SLA." },
+      { scenario: "Coastal high-salt data center environments", detail: "Full 316L stainless metallurgy and Viton seals resist coastal chloride corrosion." },
+    ],
+    comparison: {
+      ours_label: "MG-DC 316L Ruby Nozzle Manifold",
+      alternative_label: "Brass Low-Pressure Coil Sprayers",
+      rows: [
+        { dimension: "Coil scaling & wetting risk", ours: "Zero coil wetting at 80–100 bar with RO feed", alternative: "Large 60+ micron droplets flood fins and cause white scale" },
+        { dimension: "Orifice wear life", ours: "Synthetic ruby insert rated > 10,000 hours", alternative: "Brass orifice erodes within 1–2 seasons" },
+        { dimension: "Load modulation", ours: "2–4 independent solenoid stages per chiller", alternative: "Single on/off valve causes over-humidification" },
+      ],
+    },
+  },
+  {
+    slug: "mg-dc-ro-demin-400",
+    name: "MG-DC RO-400 Adiabatic Pre-Cooling Demineralization & UV Skid",
+    tagline: "Scale-free < 15 µS/cm RO water treatment with 254 nm UV disinfection for chiller fogging",
+    category: "datacenter-precooling",
+    description:
+      "Water chemistry is the #1 reliability factor in data center adiabatic pre-cooling. The MG-DC RO-400 combines multi-stage sediment and activated carbon pre-filtration, high-recovery reverse osmosis membranes, inline conductivity monitoring, and 254 nm UV-C disinfection on a single stainless steel skid to keep condenser fins completely free of calcium scale and biofilm.",
+    answer_lead:
+      "The MG-DC RO-400 is a skid-mounted reverse osmosis and 254 nm UV disinfection package engineered for data center adiabatic pre-cooling. By lowering feedwater conductivity below 15 µS/cm (TDS < 10 ppm) with continuous conductivity interlock and automated flush cycles, it protects aluminum micro-channel condenser coils from white mineral scale.",
+    features: [
+      "Reduces municipal feedwater TDS by > 98% to < 10 ppm (< 15 µS/cm conductivity)",
+      "Inline conductivity sensor with automatic divert valve protects chillers from off-spec water",
+      "316L stainless steel 254 nm UV-C sterilizer (40 mJ/cm² dose) for microbial control",
+      "Integrated 500–2,000 L closed HDPE permeate buffer tank with automated dump/flush cycle",
+      "Pre-wired Modbus TCP / BACnet alarm outputs for membrane differential pressure and UV lamp hours",
+      "Compact plug-and-play stainless frame connects directly upstream of MG-DC 700 pump skids",
+    ],
+    specs: [
+      { label: "Permeate Output", value: "400–1,500 L/hour (scalable)" },
+      { label: "Output Conductivity", value: "< 15 µS/cm (TDS < 10 ppm)" },
+      { label: "Salt Rejection", value: "> 98.5% polyamide TFC membranes" },
+      { label: "UV-C Sterilization", value: "254 nm, 40 mJ/cm² 316L reactor" },
+      { label: "Pre-Filtration", value: "20 µm sediment + carbon + 5 µm + antiscalant" },
+      { label: "Recovery Rate", value: "65–75% high-recovery array" },
+      { label: "Buffer Tank", value: "500–2,000 L closed UV-shielded HDPE" },
+      { label: "Power Supply", value: "220–240V / 380V, 1.5–3.0 kW" },
+    ],
+    images: ["/images/products/dc-ro-demin-skid.webp", "/images/products/dc-adiabatic-skid.webp"],
+    mainImage: "/images/products/dc-ro-demin-skid.webp",
+    priceRange: "$6,800 - $14,500",
+    leadTime: "3-5 weeks",
+    warranty: "3 years (skid), 1 year (consumable membranes/lamps)",
+    use_cases: [
+      { scenario: "Hard-water urban & desert data center campuses", detail: "Eliminates calcium carbonate dust deposition on high-density micro-channel chiller coils." },
+      { scenario: "Mission-critical Tier III / IV hygiene compliance", detail: "Closed permeate storage plus 254 nm UV disinfection and scheduled tank auto-drain support ASHRAE 188 water management plans." },
+    ],
+    comparison: {
+      ours_label: "MG-DC RO-400 Demineralization + UV",
+      alternative_label: "Basic Water Softener Only",
+      rows: [
+        { dimension: "Total Dissolved Solids (TDS)", ours: "Removes > 98% of all dissolved salts (< 10 ppm)", alternative: "Replaces calcium with sodium—still leaves white salt residue on coils" },
+        { dimension: "Condenser warranty protection", ours: "Meets OEM coil water-quality guidelines (< 15 µS/cm)", alternative: "Sodium chloride mist can accelerate aluminum fin pitting" },
+        { dimension: "Microbial control", ours: "Built-in 254 nm UV-C reactor + auto tank purge", alternative: "No microbial barrier" },
+      ],
+    },
   },
 ];
 
 export const categories = [
   { key: "all", label: "All Products" },
+  { key: "datacenter-precooling", label: "Data Center Pre-Cooling" },
   { key: "misting-system", label: "Complete Systems" },
   { key: "pump-station", label: "Pump Stations" },
   { key: "control", label: "Control Systems" },

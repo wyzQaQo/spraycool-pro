@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
@@ -121,7 +122,7 @@ export default async function HowMistingWorksPage({
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-spray-500/20 bg-spray-500/5 text-spray-400 text-xs font-medium tracking-wider mb-6">
               <Drop size={14} weight="fill" />{tx("tECHNICALGuide")}</div>
 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("how-misting-systems-work")}</h1>
-            <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-3xl">{tx("theScienceIsSimple")}</p>
+            <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-3xl">{tx("theScienceIsSimple")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
             <div className="flex flex-wrap gap-4">
               <div className="glass-card rounded-xl px-5 py-3 flex items-center gap-3">
                 <Drop size={20} className="text-spray-400" />
@@ -153,7 +154,7 @@ export default async function HowMistingWorksPage({
             <div className="glass-card-strong rounded-2xl p-8 border-spray-500/20 mb-8">
               <p className="text-gray-400 leading-relaxed mb-4">
                 {tx("evaporativeCoolingWorksOn")}{" "}
-                <strong className="text-white">2,257 kJ (537 kcal)</strong>{tx("ofHeatEnergy")}</p>
+                <strong className="text-white">2,257 kJ (537 kcal)</strong>{tx("ofHeatEnergy")}<ProductTail picks={["mg-mist-pro-x200"]} lead="start" /></p>
               <p className="text-gray-400 leading-relaxed mb-4">{tx("theCoolingEfficiencyDepends")}</p>
               <p className="text-gray-400 leading-relaxed">
                 The <strong className="text-white">{tx("sweetSpotIs5")}</strong>{tx("smallEnoughToFlash")}</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import ProductTail from "@/components/seo/ProductTail";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Plant, ArrowRight, CheckCircle, Barn } from "@phosphor-icons/react/dist/ssr";
@@ -50,7 +51,7 @@ export default async function GreenhousePage({ params }: { params: Promise<{ loc
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white mb-6">{h1("greenhouse-humidity")}</h1>
 
-          <p className="text-gray-400 text-lg leading-relaxed mb-10">{tx("greenhouseTemperaturesCanSpike")}</p>
+          <p className="text-gray-400 text-lg leading-relaxed mb-10">{tx("greenhouseTemperaturesCanSpike")}<ProductTail picks={["mg-mist-pro-x200", "mg-nozzle-c150"]} /></p>
 
           <div className="glass-card rounded-2xl p-6 md:p-8 border-emerald-500/10 mb-10">
             <h2 className="text-2xl font-bold text-white mb-4">{tx("theProblem")}</h2>
@@ -72,7 +73,7 @@ export default async function GreenhousePage({ params }: { params: Promise<{ loc
 
           <div className="glass-card-strong rounded-2xl p-6 md:p-8 border-spray-500/20 mb-10">
             <h2 className="text-2xl font-bold text-white mb-4">{tx("the100coolingSolution")}</h2>
-            <p className="text-gray-400 leading-relaxed mb-6">{tx("ourHighPressureMisting")}</p>
+            <p className="text-gray-400 leading-relaxed mb-6">{tx("ourHighPressureMisting")}<ProductTail picks={["mg-iot-hub", "mg-pro-1500"]} lead="start" /></p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
                 tc("preciseTemperatureAndHumidity"),

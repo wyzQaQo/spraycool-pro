@@ -19,7 +19,7 @@ export default function Technology() {
   const tu = useTranslations("comp.technology");
   const stats = stats_(tu);
   return (
-    <section id="technology" className="relative py-32 md:py-40 overflow-hidden">
+    <section id="technology" className="relative py-32 md:py-40 overflow-hidden section-auto-vis">
       {/* Waves background */}
       <div className="absolute inset-0">
         <Waves
