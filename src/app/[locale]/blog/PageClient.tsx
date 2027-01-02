@@ -10,13 +10,15 @@ import { useTranslations } from "next-intl";
 import ProductTail from "@/components/seo/ProductTail";
 
 
-const blogPosts_ = (t: any) => [
+const blogPosts_ = (t: any, tx: any) => [
   { slug: "how-high-pressure-misting-works", title: t("howHighPressureMisting"), excerpt: t("understandThePhysicsBehind"), category: "technical", date: "2026-05-15", readTime: "8 min", tags: ["technology",t("coolingScience")] },
   { slug: "high-pressure-vs-low-pressure-misting", title: t("highPressureVsLow"), excerpt: t("pressureMattersWeBreak"), category: "technical", date: "2026-05-10", readTime: "6 min", tags: ["technology","comparison"] },
   { slug: "outdoor-cooling-for-restaurants-guide", title: t("outdoorCoolingSolutionsFor"), excerpt: t("howLeadingRestaurantChains"), category: "application", date: "2026-04-28", readTime: "10 min", tags: ["restaurants","hospitality","ROI"] },
   { slug: "factory-floor-cooling-productivity", title: t("factoryFloorCoolingReducing"), excerpt: t("heatStressCostsFactories"), category: "application", date: "2026-04-20", readTime: "7 min", tags: ["industrial","productivity","ROI"] },
   { slug: "how-to-choose-misting-system", title: t("howToChooseThe"), excerpt: t("pressureCoverageAreaNozzle"), category: "buyers-guide", date: "2026-04-12", readTime: "9 min", tags: ["buyers guide","evaluation"] },
   { slug: "misting-system-cost-breakdown", title: t("mistingSystemCostBreakdown"), excerpt: t("whatShouldACommercial"), category: "buyers-guide", date: "2026-04-05", readTime: "7 min", tags: ["pricing","ROI",t("buyersGuide")] },
+  // Standalone guide that was not listed on the index (0 inbound links before).
+  { slug: "restaurant-outdoor-cooling-guide", title: tx("blog.postH1.restaurant-outdoor-cooling-guide"), excerpt: tx("pages.blog.restaurantGuide.howRestaurantsUseHigh"), category: "application", date: "2026-01-10", readTime: "10 min", tags: ["restaurants","hospitality","ROI"] },
 ];
 
 const categories = ["all", "technical", "application", "buyers-guide"];
@@ -24,8 +26,8 @@ const categories = ["all", "technical", "application", "buyers-guide"];
 export default function BlogPage() {
   const tc = useTranslations("pages.blogIndex");
   const tx = useTranslations("jx.blogIndex");
-  const blogPosts = blogPosts_(tc);
   const t = useTranslations();
+  const blogPosts = blogPosts_(tc, t);
   return (
     <>
       <Navbar />

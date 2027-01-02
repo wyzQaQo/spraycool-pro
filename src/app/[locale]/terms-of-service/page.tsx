@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { getTranslations } from "next-intl/server";
+import ProductTail from "@/components/seo/ProductTail";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -32,9 +33,9 @@ export default async function TermsPage({
         <div className="max-w-3xl mx-auto px-6">
           <h1 className="text-3xl font-bold text-white mb-8">{t("title")}</h1>
           <div className="text-gray-300 space-y-6 text-sm leading-relaxed">
-            <p>{tx("theseTermsOfService")}</p>
+            <p>{tx("theseTermsOfService")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("websiteUse")}</h2>
-            <p>{tx("contentOnThisWebsite")}</p>
+            <p>{tx("contentOnThisWebsite")}<ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("intellectualProperty")}</h2>
             <p>{tx("allContentTrademarksAnd")}</p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("productSales")}</h2>

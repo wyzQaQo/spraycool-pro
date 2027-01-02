@@ -86,9 +86,9 @@ export default function IndustryDetailClient({
 
             <div className="glass-card rounded-2xl p-6 md:p-8 text-center">
               <p className="text-gray-400 italic text-lg mb-4">"{industry.caseStudy}"</p>
-              <a href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-all">
+              <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-all">
                 {t("nav.requestQuote")} <ArrowRight size={16} weight="bold" />
-              </a>
+              </Link>
             </div>
           </div>
 
