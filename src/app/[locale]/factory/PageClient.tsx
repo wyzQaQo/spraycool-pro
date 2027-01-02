@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlurText from "@/components/effects/BlurText";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import ProductTail from "@/components/seo/ProductTail";
 
 
@@ -50,7 +51,7 @@ export default function FactoryPage() {
             <Certificate size={40} weight="duotone" className="text-spray-400 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-white mb-2">{t("factory.tourAvailable")}</h2>
             <p className="text-gray-400 mb-6">{t("factory.tourDesc")}</p>
-            <a href="/#contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-all">{t("factory.scheduleVisit")}</a>
+            <Link href="/#contact" className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-all">{t("factory.scheduleVisit")}</Link>
           </div>
         </div>
       </section>

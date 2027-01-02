@@ -15,6 +15,7 @@ import BlurText from "@/components/effects/BlurText";
 import CountUp from "@/components/effects/CountUp";
 import Aurora from "@/components/effects/Aurora";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import ProductTail from "@/components/seo/ProductTail";
 
 
@@ -182,11 +183,11 @@ export default function AboutPage() {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">{tx("letSBuildSomething")}</h2>
           <p className="text-gray-400 mb-8">{tx("whetherYouReOutfitting")}</p>
-          <a
+          <Link
             href="/#contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-spray-500 text-black font-semibold hover:bg-spray-400 transition-all duration-300"
           >
-            <Buildings size={20} weight="fill" />{tz("requestAQuote")}</a>
+            <Buildings size={20} weight="fill" />{tz("requestAQuote")}</Link>
         </div>
       </section>
 

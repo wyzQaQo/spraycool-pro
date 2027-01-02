@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 
 import { buildPageMetadata, seo } from "@/lib/page-metadata";
 import { getTranslations } from "next-intl/server";
+import ProductTail from "@/components/seo/ProductTail";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -34,9 +35,9 @@ export default async function PrivacyPolicyPage({
           <h1 className="text-3xl font-bold text-white mb-8">{t("title")}</h1>
           <p className="text-gray-400 mb-4">{tx("lastUpdatedJune2026")}</p>
           <div className="text-gray-300 space-y-6 text-sm leading-relaxed">
-            <p>{tx("100CoolingWeOurOr")}</p>
+            <p>{tx("100CoolingWeOurOr")}<ProductTail picks={["mg-mist-pro-x200", "mg-pro-1500"]} /></p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("informationWeCollect")}</h2>
-            <p>{tx("weCollectInformationYou")}</p>
+            <p>{tx("weCollectInformationYou")}<ProductTail picks={["mg-industrial-complete", "mg-iot-hub"]} lead="start" /></p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("howWeUseYour")}</h2>
             <p>{tx("weUseYourInformation")}</p>
             <h2 className="text-white text-lg font-semibold mt-8 mb-3">{tx("dataProtection")}</h2>
